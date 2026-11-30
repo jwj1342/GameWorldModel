@@ -86,6 +86,28 @@ test('柜门开不过限位', () => {
   assert.ok(yaw <= 0.5, `限位是 0.4 弧度，不该超过，实际 ${yaw.toFixed(3)}`);
 });
 
+test('铰链松手后仍保持在轴上，再抓能关回原位', () => {
+  const w = world({ grab: 'hinge', axis: [0, 1, 0], pivot: [-0.3, 0.5, 0], limit: [0, Math.PI / 2] });
+  const initial = w.part.group.position.clone();
+  const initialQuat = w.part.group.quaternion.clone();
+  assert.ok(w.manipulator.grab(w.part, initial.clone()));
+  w.manipulator.dragToPoint(-0.3, 0.5, -0.3);
+  w.step(150);
+  w.manipulator.release();
+  w.step(150);
+  const opened = w.part.group.position.clone();
+  assert.ok(opened.distanceTo(new THREE.Vector3(-0.3, 0.5, -0.3)) < 0.02);
+  assert.ok(w.part.group.quaternion.angleTo(initialQuat) > 1.5);
+
+  assert.ok(w.manipulator.grab(w.part, opened));
+  w.manipulator.dragToPoint(...initial.toArray());
+  w.step(150);
+  w.manipulator.release();
+  w.step(150);
+  assert.ok(w.part.group.position.distanceTo(initial) < 0.02);
+  assert.ok(w.part.group.quaternion.angleTo(initialQuat) < 0.05);
+});
+
 test('关掉抓取的关节件抓不动', () => {
   const w = world({ grab: 'none', axis: [0, 0, 1] });
   assert.equal(canGrab(w.part), false);

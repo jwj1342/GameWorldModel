@@ -98,8 +98,10 @@ export class Manipulator {
     entry.dynamic = true; entry.simulated = true; entry.grabbed = true;
     const offset = entry.group.position.clone().sub(point);
     const constraint = interactionOf(entry);
-    // 抽屉和柜门要记住静止状态：行程和角度都是相对它量的，松手再抓也不该漂移
-    const rest = { pos: entry.group.position.clone(), quat: entry.group.quaternion.clone() };
+    // 铰链的零位与物理关节共用场景初始位姿，反复抓取时限位不重置。
+    const rest = constraint?.mode === 'hinge'
+      ? { pos: new THREE.Vector3(...entry.base.pos), quat: new THREE.Quaternion(...entry.base.quat).normalize() }
+      : { pos: entry.group.position.clone(), quat: entry.group.quaternion.clone() };
     this.grabbed = { entry, offset, distance: this.camera.position.distanceTo(point),
                      restore, constraint, rest };
     this.target.copy(entry.group.position);

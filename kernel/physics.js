@@ -1,6 +1,7 @@
 // physics.js — Rapier：静态碰撞体、运动学刚体（跟随 pose(t)）、玩家胶囊 + KinematicCharacterController、平台携带
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
+import { interactionOf } from './manipulate.js';
 
 const DEG = Math.PI / 180;
 let rapierReady = null;
@@ -35,6 +36,7 @@ export class Physics {
     this.world.timestep = dt;
     this.bodyToEntry = new Map(); // body handle -> entry
     this.colliderToEntry = new Map();
+    this.hingeAnchors = new Map();
     this.player = null;
   }
   addEntry(entry) {
@@ -79,6 +81,26 @@ export class Physics {
       body.recomputeMassPropertiesFromColliders();
     }
     this.bodyToEntry.set(body.handle, entry);
+    const constraint = entry.kind === 'object' ? interactionOf(entry) : null;
+    if (constraint?.mode === 'hinge') {
+      const position = new THREE.Vector3(...entry.base.pos);
+      const orientation = new THREE.Quaternion(...entry.base.quat).normalize();
+      const pivot = constraint.pivot ?? position;
+      const toLocal = orientation.clone().invert();
+      const localPivot = pivot.clone().sub(position).applyQuaternion(toLocal);
+      const localAxis = constraint.axis.clone().applyQuaternion(toLocal);
+      // Shared rest orientation makes the joint's zero angle the scene's original pose.
+      const support = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed()
+        .setTranslation(pivot.x, pivot.y, pivot.z).setRotation(orientation));
+      const joint = this.world.createImpulseJoint(
+        RAPIER.JointData.revolute(new THREE.Vector3(), localPivot, localAxis), support, body, true,
+      );
+      if (constraint.limit) {
+        const [a, b] = constraint.limit;
+        joint.setLimits(Math.min(a, b), Math.max(a, b));
+      }
+      this.hingeAnchors.set(body.handle, support);
+    }
   }
 
   // 物理驱动的物体：仿真之后把位姿读回 three.js，方向和 syncKinematic 相反
@@ -105,9 +127,13 @@ export class Physics {
   }
   removeEntry(entry) {
     if (!entry.body) return;
-    this.world.removeRigidBody(entry.body); // removes attached colliders too
+    const handle = entry.body.handle;
+    const support = this.hingeAnchors.get(handle);
+    this.world.removeRigidBody(entry.body); // removes attached colliders and joints
+    if (support) this.world.removeRigidBody(support);
+    this.hingeAnchors.delete(handle);
     for (const h of entry.colliderHandles) this.colliderToEntry.delete(h);
-    this.bodyToEntry.delete(entry.body.handle); entry.body = null;
+    this.bodyToEntry.delete(handle); entry.body = null;
   }
   // 让这个物体交给物理：重力照常、阻尼很小。用于「把场景放下来自己稳一稳」——
   // 感知给的位姿是按可见表面拟合的包围盒中心，物体常常半悬空或者互相穿插，
