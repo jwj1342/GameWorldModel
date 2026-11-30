@@ -1,0 +1,25 @@
+scene: berlin-living-room
+
+data:
+  root: data/zipnerf/berlin-living-room
+  image_dir: images_4
+  camera_height_m: 1.4
+  floor_band: 0.15
+  agent_views: 24
+  agent_view_width: 1024
+  max_points: 20000
+  seed: 0
+
+paths:
+  out: out/bench
+  weights: models
+
+fidelity:
+  lpips_net: vgg
+
+agent:
+  preview_views: 6
+
+checklist: configs/bench/berlin.checklist.json
+anchors: configs/bench/berlin.anchors.json
+sequence: configs/bench/berlin.sequence.json

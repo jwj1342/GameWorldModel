@@ -1,0 +1,32 @@
+{
+  "scene": "berlin-living-room",
+  "note": "闭合柜门与窗扇及照片中处于打开状态的客厅门。坐标取可动部件内一点，单位沿用场景包。",
+  "annotated_by": "Codex 对照 Berlin 实拍和 COLMAP 相机位姿标注，待实际候选场景验证匹配。",
+  "anchors": {
+    "wall_cabinet_middle_door": [
+      2.1029,
+      1.6685,
+      3.3338
+    ],
+    "tv_console_left_door": [
+      -3.4015,
+      0.4901,
+      1.3161
+    ],
+    "sideboard_right_door": [
+      1.5522,
+      0.5084,
+      -1.0206
+    ],
+    "living_room_door": [
+      -3.668,
+      1.1934,
+      3.1134
+    ],
+    "dining_right_lower_window_sash": [
+      2.9967,
+      1.6052,
+      1.7446
+    ]
+  }
+}

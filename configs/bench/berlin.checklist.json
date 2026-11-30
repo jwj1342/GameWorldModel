@@ -1,0 +1,12 @@
+{
+  "scene": "berlin-living-room",
+  "note": "五个独立物体各取一个可动部件。合页位置、转角及电视柜门的开启方式待候选场景复核。该清单仅供评测侧使用。",
+  "annotated_by": "Codex 对照 Zip-NeRF Berlin 原始照片和相机位姿标注",
+  "items": [
+    { "target": "wall_cabinet_middle_door", "expect": "hinge" },
+    { "target": "tv_console_left_door", "expect": "hinge" },
+    { "target": "sideboard_right_door", "expect": "hinge" },
+    { "target": "living_room_door", "expect": "hinge" },
+    { "target": "dining_right_lower_window_sash", "expect": "hinge" }
+  ]
+}
