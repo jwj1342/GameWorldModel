@@ -1,0 +1,126 @@
+{
+  "scene": "berlin-living-room",
+  "steps": [
+    {
+      "action": "turn",
+      "target": "living_room_door",
+      "angle": 1.5707963267948966,
+      "expect": [
+        {
+          "turned": "living_room_door",
+          "min_deg": 83
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "wall_cabinet_middle_door",
+      "angle": 1.4660765716752369,
+      "expect": [
+        {
+          "turned": "wall_cabinet_middle_door",
+          "min_deg": 74
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "tv_console_left_door",
+      "angle": 1.4311699866353502,
+      "expect": [
+        {
+          "turned": "tv_console_left_door",
+          "min_deg": 75
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "sideboard_right_door",
+      "angle": 1.4311699866353502,
+      "expect": [
+        {
+          "turned": "sideboard_right_door",
+          "min_deg": 75
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "dining_right_lower_window_sash",
+      "angle": 1.2217304763960306,
+      "expect": [
+        {
+          "turned": "dining_right_lower_window_sash",
+          "min_deg": 64
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "dining_right_lower_window_sash",
+      "angle": -1.2217304763960306,
+      "expect": [
+        {
+          "turned": "dining_right_lower_window_sash",
+          "min_deg": 64
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "sideboard_right_door",
+      "angle": -1.4311699866353502,
+      "expect": [
+        {
+          "turned": "sideboard_right_door",
+          "min_deg": 75
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "tv_console_left_door",
+      "angle": -1.4311699866353502,
+      "expect": [
+        {
+          "turned": "tv_console_left_door",
+          "min_deg": 75
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "wall_cabinet_middle_door",
+      "angle": -1.4660765716752369,
+      "expect": [
+        {
+          "turned": "wall_cabinet_middle_door",
+          "min_deg": 74
+        }
+      ]
+    },
+    {
+      "action": "turn",
+      "target": "living_room_door",
+      "angle": -1.5707963267948966,
+      "expect": [
+        {
+          "turned": "living_room_door",
+          "min_deg": 83
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "stayed": [
+        "living_room_door",
+        "wall_cabinet_middle_door",
+        "tv_console_left_door",
+        "sideboard_right_door",
+        "dining_right_lower_window_sash"
+      ]
+    }
+  ]
+}
