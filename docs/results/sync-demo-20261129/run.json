@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "git_commit": "010dd6f409758adf0b93523c8e273364ae8bcea6",
+  "working_tree": "在这个提交上加了未提交的改动：kernel/live_edit.js、kernel/physics.js（运行中加减碰撞体、碰撞盒带朝向）、kernel/bench_view.js（按部件摆位姿）、harness/world_sync.mjs、consolidate.mjs、sync_render.mjs、export_world.mjs、score_replay.mjs、scripts/isaac/、configs/sync/room_demo.json",
+  "cluster": "Vulcan",
+  "scene": "docs/results/bench-room-20261125（Mip-NeRF 360 room，31 个物体、292 个部件）",
+  "scenario": "configs/sync/room_demo.json",
+  "kernel": {
+    "node": "rack05-09（8 核 16 GB 的交互式分配，作业 2667460，只用 CPU）",
+    "environment": "module load StdEnv/2023 nodejs/24.22.3；three 与 rapier 取自 work/bench/node/node_modules",
+    "command": "node harness/world_sync.mjs --cand docs/results/bench-room-20261125 --scenario configs/sync/room_demo.json --out DIR",
+    "determinism": "不含随机数，同一输入重跑逐位相同"
+  },
+  "isaac": {
+    "image": "nvcr.io/nvidia/isaac-sim:6.2.0，经 scripts/stage_isaac_image.sh 和 jobs/isaac_build.sh 做成 work/isaac/isaac-sim_6.2.0.sif",
+    "environment": "scripts/setup_isaac_env.sh（apptainer/1.3.5，--nv，ACCEPT_EULA=Y）",
+    "gpu": "NVIDIA L40S，驱动 595.112.07",
+    "jobs": { "录现实并同步": "jobs/isaac_record.sh（2667716，rack01-03；重构后复核 2667882，录像逐部件相同）", "回放": "jobs/isaac_replay.sh（修补 2667736，只对齐位姿 2668129）", "运行中改结构的探针": "jobs/isaac_probe.sh（2667717）" }
+  },
+  "consolidate": {
+    "command": "NODE_USE_ENV_PROXY=1 node harness/consolidate.mjs --cand docs/results/bench-room-20261125 --run DIR --model ID --out DIR",
+    "models": ["anthropic/claude-fable-5.2", "google/gemini-4-carbon"],
+    "via": "OpenRouter，流式，max_tokens 64000，reasoning effort high；每家两次运行",
+    "note": "模型输出不保证可复现"
+  }
+}

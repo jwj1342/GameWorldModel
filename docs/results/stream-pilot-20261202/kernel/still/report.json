@@ -1,0 +1,9599 @@
+{
+ "scenario": "work/routes/20261202-stream-pilot/streams/still.json",
+ "hidden": [],
+ "interventions": [],
+ "changes": [],
+ "variants": {
+  "never": {
+   "plan_error_cm": 0,
+   "heldout_error_cm": null,
+   "heldout_mismatch_share": null,
+   "events": 100,
+   "events_right": 100,
+   "learned": [],
+   "structure_matches_reality": true,
+   "rollouts": 0,
+   "replay_from_timeline_max_cm": 0,
+   "seconds": 2.781,
+   "log": [
+    {
+     "step": "initial",
+     "changes": []
+    },
+    {
+     "step": 0,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 1,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "piano_bench#0",
+      "by": [
+       -0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 2,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 3,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 4,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 5,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 6,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 17,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 7,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 8,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_left#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 9,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 10,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 54,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 11,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "bowl#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 4,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 12,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "sofa#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 13,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 14,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 15,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 16,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "slipper_right#0",
+      "by": [
+       0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 17,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano_bench#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 18,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 19,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 20,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 21,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 22,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 55,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 23,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv_stand#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 24,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 25,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 26,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 15,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 27,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 28,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 29,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 30,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 31,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 32,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 33,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "subwoofer#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 34,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 35,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 36,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 37,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 38,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 39,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 40,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 41,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 42,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 43,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 44,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 45,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 16,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 46,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 47,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 48,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "door#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 49,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 50,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 51,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 52,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 53,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 54,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 55,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 56,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 57,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 58,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 59,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 60,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 61,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 62,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 63,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 64,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 65,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 66,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 67,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 68,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 69,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 70,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 71,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 72,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 73,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 74,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 75,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 76,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 77,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 78,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 79,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 80,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 13,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 81,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 82,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "carafe#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 83,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 84,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "plant#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 85,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 86,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 87,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 49,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 88,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "bowl#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 89,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 90,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 91,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 92,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 93,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 94,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 95,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 96,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 97,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 98,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 99,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    }
+   ]
+  },
+  "pose_only": {
+   "plan_error_cm": 0,
+   "heldout_error_cm": null,
+   "heldout_mismatch_share": null,
+   "events": 100,
+   "events_right": 100,
+   "learned": [],
+   "structure_matches_reality": true,
+   "rollouts": 0,
+   "replay_from_timeline_max_cm": 0,
+   "seconds": 2.832,
+   "log": [
+    {
+     "step": "initial",
+     "changes": []
+    },
+    {
+     "step": 0,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 1,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "piano_bench#0",
+      "by": [
+       -0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 2,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 3,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 4,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 5,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 6,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 17,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 7,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 8,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_left#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 9,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 10,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 54,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 11,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "bowl#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 4,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 12,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "sofa#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 13,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 14,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 15,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 16,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "slipper_right#0",
+      "by": [
+       0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 17,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano_bench#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 18,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 19,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 20,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 21,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 22,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 55,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 23,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv_stand#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 24,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 25,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 26,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 15,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 27,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 28,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 29,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 30,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 31,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 32,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 33,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "subwoofer#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 34,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 35,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 36,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 37,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 38,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 39,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 40,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 41,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 42,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 43,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 44,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 45,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 16,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 46,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 47,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 48,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "door#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 49,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 50,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 51,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 52,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 53,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 54,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 55,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 56,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 57,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 58,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 59,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 60,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 61,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 62,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 63,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 64,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 65,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 66,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 67,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 68,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 69,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 70,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 71,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 72,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 73,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 74,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 75,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 76,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 77,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 78,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 79,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 80,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 13,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 81,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 82,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "carafe#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 83,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 84,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "plant#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 85,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 86,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 87,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 49,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 88,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "bowl#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 89,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 90,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 91,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 92,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 93,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 94,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 95,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 96,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 97,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 98,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 99,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    }
+   ]
+  },
+  "part_poses": {
+   "plan_error_cm": 0,
+   "heldout_error_cm": null,
+   "heldout_mismatch_share": null,
+   "events": 100,
+   "events_right": 100,
+   "learned": [],
+   "structure_matches_reality": true,
+   "rollouts": 0,
+   "replay_from_timeline_max_cm": 0,
+   "seconds": 2.825,
+   "log": [
+    {
+     "step": "initial",
+     "changes": []
+    },
+    {
+     "step": 0,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 1,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "piano_bench#0",
+      "by": [
+       -0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 2,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 3,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 4,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 5,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 6,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 17,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 7,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 8,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_left#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 9,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 10,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 54,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 11,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "bowl#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 4,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 12,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "sofa#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 13,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 14,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 15,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 16,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "slipper_right#0",
+      "by": [
+       0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 17,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano_bench#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 18,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 19,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 20,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 21,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 22,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 55,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 23,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv_stand#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 24,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 25,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 26,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 15,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 27,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 28,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 29,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 30,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 31,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 32,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 33,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "subwoofer#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 34,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 35,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 36,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 37,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 38,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 39,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 40,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 41,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 42,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 43,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 44,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 45,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 16,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 46,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 47,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 48,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "door#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 49,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 50,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 51,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 52,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 53,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 54,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 55,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 56,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 57,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 58,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 59,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 60,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 61,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 62,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 63,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 64,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 65,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 66,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 67,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 68,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 69,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 70,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 71,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 72,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 73,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 74,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 75,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 76,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 77,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 78,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 79,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 80,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 13,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 81,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 82,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "carafe#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 83,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 84,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "plant#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 85,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 86,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 87,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 49,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 88,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "bowl#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 89,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 90,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 91,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 92,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 93,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 94,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 95,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 96,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 97,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 98,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 99,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    }
+   ]
+  },
+  "repair": {
+   "plan_error_cm": 0,
+   "heldout_error_cm": null,
+   "heldout_mismatch_share": null,
+   "events": 100,
+   "events_right": 100,
+   "learned": [],
+   "structure_matches_reality": true,
+   "rollouts": 0,
+   "replay_from_timeline_max_cm": 0,
+   "seconds": 2.898,
+   "log": [
+    {
+     "step": "initial",
+     "changes": []
+    },
+    {
+     "step": 0,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 1,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "piano_bench#0",
+      "by": [
+       -0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 2,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 3,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 4,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 5,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 6,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 17,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 7,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 8,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_left#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 9,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 10,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 54,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 11,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "bowl#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 4,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 12,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "sofa#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 13,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 14,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 15,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 16,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "slipper_right#0",
+      "by": [
+       0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 17,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano_bench#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 18,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 19,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 20,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 21,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 22,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 55,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 23,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv_stand#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 24,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 25,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 26,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 15,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 27,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 28,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 29,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 30,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 31,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 32,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 33,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "subwoofer#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 34,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 35,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 36,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 37,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 38,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 39,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 40,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 41,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 42,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 43,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 44,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 45,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 16,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 46,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 47,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 48,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "door#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 49,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 50,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 51,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 52,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 53,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 54,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 55,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 56,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 57,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 58,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 59,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 60,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 61,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 62,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 63,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 64,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 65,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 66,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 67,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 68,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 69,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 70,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 71,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 72,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 73,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 74,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 75,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 76,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 77,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 78,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 79,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 80,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 13,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 81,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 82,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "carafe#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 83,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 84,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "plant#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 85,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 86,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 87,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 49,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 88,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "bowl#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 89,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 90,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 91,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 92,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 93,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 94,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 95,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 96,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 97,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 98,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 99,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    }
+   ]
+  },
+  "told": {
+   "plan_error_cm": 0,
+   "heldout_error_cm": null,
+   "heldout_mismatch_share": null,
+   "events": 100,
+   "events_right": 100,
+   "learned": [],
+   "structure_matches_reality": true,
+   "rollouts": 0,
+   "replay_from_timeline_max_cm": 0,
+   "seconds": 2.831,
+   "log": [
+    {
+     "step": "initial",
+     "changes": []
+    },
+    {
+     "step": 0,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 1,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "piano_bench#0",
+      "by": [
+       -0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 2,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 3,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 4,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 5,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 6,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 17,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 7,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 8,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_left#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 9,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 10,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 54,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 11,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "bowl#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 4,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 12,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "sofa#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 13,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 14,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 15,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 16,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "slipper_right#0",
+      "by": [
+       0.3,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 17,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano_bench#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 18,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 19,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 20,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 21,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 22,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 55,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 23,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "tv_stand#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 24,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 25,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 26,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 15,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 27,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 28,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 29,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 30,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 31,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 32,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 33,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "subwoofer#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 34,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 35,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 36,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 37,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 38,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 39,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 40,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 41,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 42,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 43,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 44,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 45,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 16,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 46,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 47,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 48,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "door#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 49,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 50,
+     "phase": "plan",
+     "action": {
+      "kind": "carry",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       0.3
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 51,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 52,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "sofa#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 53,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 54,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "slipper_right#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 55,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair_cushion#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 56,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 57,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 58,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 59,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 60,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       -0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 61,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 62,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 63,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 64,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 65,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "armchair#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 5,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 66,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 67,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 68,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 69,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 70,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 71,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 72,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "alcove_shelves#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 73,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "door#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 10,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 74,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 75,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "speaker_left#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 7,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 76,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 77,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 78,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "wine_glass#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 79,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "cardboard_boxes#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 80,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "footstool#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 13,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 81,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "wine_glass#0",
+      "by": [
+       0,
+       -0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 1,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 82,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "carafe#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 83,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 84,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "plant#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 85,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "fireplace#0",
+      "by": [
+       0.25,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 86,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 8,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 87,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 49,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 88,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "bowl#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 89,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "fireplace#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 90,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 91,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_left#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 92,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 93,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "carafe#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 2,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 94,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 0,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 95,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "slipper_right#0",
+      "by": [
+       0,
+       -0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 3,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 96,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "piano_bench#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 6,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 97,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "plant#0",
+      "by": [
+       0,
+       0.2
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 42,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 98,
+     "phase": "plan",
+     "action": {
+      "kind": "shove",
+      "part": "coffee_table#0",
+      "by": [
+       0,
+       0.25
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 12,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    },
+    {
+     "step": 99,
+     "phase": "plan",
+     "action": {
+      "kind": "push",
+      "part": "speaker_left#0",
+      "by": [
+       -0.2,
+       0
+      ]
+     },
+     "drift": [],
+     "predicted_error_cm": 0,
+     "mismatch_share": 0,
+     "moved": 11,
+     "right": true,
+     "implicated": [],
+     "changes": []
+    }
+   ]
+  }
+ },
+ "seconds": 16.717
+}

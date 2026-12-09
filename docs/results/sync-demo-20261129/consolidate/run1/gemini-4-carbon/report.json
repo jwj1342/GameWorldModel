@@ -1,0 +1,29 @@
+{
+ "model": "google/gemini-4-carbon",
+ "findings": 4,
+ "attempts": [
+  {
+   "attempt": 1,
+   "seconds": 326.7,
+   "finish": "stop",
+   "parses": true,
+   "applies": true,
+   "builds": true,
+   "geometry_preserved": true,
+   "structure_matches": true,
+   "loop_learns_nothing": true,
+   "edits": 4,
+   "notes": "Changed `sofa` from `'static'` to `'movable'` with `mass_kg: 60`. Changed `tv` from `'movable'` to `'static'`. Split `speaker_right#7`–`#9` (wooden tray, pot, and orchid) out of `speaker_right` into a new `'movable'` entry `orchid` with `mass_kg: 0.8`. Merged the five meshes of `armchair_cushion` into `armchair` at their exact world coordinates and dropped the `armchair_cushion` entry.",
+   "heldout_error_cm": 0.1496,
+   "relearned": [],
+   "failure": null
+  }
+ ],
+ "passed": true,
+ "usage": {
+  "prompt_tokens": 15024,
+  "completion_tokens": 25580,
+  "cost": 0.285848
+ },
+ "seconds": 326.701
+}

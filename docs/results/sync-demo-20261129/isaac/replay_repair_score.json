@@ -1,0 +1,120 @@
+{
+ "plan_error_cm": 0.9723,
+ "heldout_error_cm": 0.3156,
+ "heldout_mismatch_share": 0.0257,
+ "structure_matches_reality": false,
+ "steps": [
+  {
+   "step": 0,
+   "phase": "plan",
+   "action": "push coffee_table#0",
+   "error_cm": 0.011,
+   "mismatch_share": 0
+  },
+  {
+   "step": 1,
+   "phase": "plan",
+   "action": "push sofa#0",
+   "error_cm": 3.4853,
+   "mismatch_share": 0.1678
+  },
+  {
+   "step": 2,
+   "phase": "plan",
+   "action": "push tv#0",
+   "error_cm": 1.7405,
+   "mismatch_share": 0.1815
+  },
+  {
+   "step": 3,
+   "phase": "plan",
+   "action": "carry speaker_right#9",
+   "error_cm": 1.1003,
+   "mismatch_share": 0.0342
+  },
+  {
+   "step": 4,
+   "phase": "plan",
+   "action": "carry armchair_cushion#0",
+   "error_cm": 1.2494,
+   "mismatch_share": 0.0548
+  },
+  {
+   "step": 5,
+   "phase": "plan",
+   "action": "shove footstool#0",
+   "error_cm": 0.1614,
+   "mismatch_share": 0.0274
+  },
+  {
+   "step": 6,
+   "phase": "plan",
+   "action": "push piano_bench#0",
+   "error_cm": 0.0107,
+   "mismatch_share": 0
+  },
+  {
+   "step": 7,
+   "phase": "plan",
+   "action": "push plant#0",
+   "error_cm": 0.0198,
+   "mismatch_share": 0
+  },
+  {
+   "step": 8,
+   "phase": "heldout",
+   "action": "push sofa#0",
+   "error_cm": 0.0843,
+   "mismatch_share": 0
+  },
+  {
+   "step": 9,
+   "phase": "heldout",
+   "action": "push tv#0",
+   "error_cm": 0.0207,
+   "mismatch_share": 0
+  },
+  {
+   "step": 10,
+   "phase": "heldout",
+   "action": "push speaker_right#0",
+   "error_cm": 1.8468,
+   "mismatch_share": 0.1644
+  },
+  {
+   "step": 11,
+   "phase": "heldout",
+   "action": "push armchair#0",
+   "error_cm": 0.06,
+   "mismatch_share": 0
+  },
+  {
+   "step": 12,
+   "phase": "heldout",
+   "action": "carry armchair_cushion#0",
+   "error_cm": 0.0116,
+   "mismatch_share": 0
+  },
+  {
+   "step": 13,
+   "phase": "heldout",
+   "action": "shove footstool#0",
+   "error_cm": 0.0219,
+   "mismatch_share": 0
+  },
+  {
+   "step": 14,
+   "phase": "heldout",
+   "action": "push coffee_table#0",
+   "error_cm": 0.3914,
+   "mismatch_share": 0.0377
+  },
+  {
+   "step": 15,
+   "phase": "heldout",
+   "action": "push subwoofer#0",
+   "error_cm": 0.0884,
+   "mismatch_share": 0.0034
+  }
+ ]
+}

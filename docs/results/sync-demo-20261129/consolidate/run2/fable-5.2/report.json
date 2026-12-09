@@ -1,0 +1,29 @@
+{
+ "model": "anthropic/claude-fable-5.2",
+ "findings": 4,
+ "attempts": [
+  {
+   "attempt": 1,
+   "seconds": 60.728,
+   "finish": "stop",
+   "parses": true,
+   "applies": true,
+   "builds": true,
+   "geometry_preserved": true,
+   "structure_matches": true,
+   "loop_learns_nothing": true,
+   "edits": 10,
+   "notes": "1. `sofa` is now `kind: 'movable'` with `mass_kg: 45`. 2. `tv` is now `kind: 'static'` and its `mass_kg` is dropped. 3. In `speaker()`, the tray, pot and orchid (`speaker_right#7`–`#9`) are built in their own group at the same origin and added as a new movable entry `speaker_right_flowers` with `mass_kg: 0.7`; the speaker keeps its other seven meshes. 4. The five `armchair_cushion` meshes are now created inside the `armchair` group at the same world coordinates, the `armchair_cushion` entry is dropped, and the armchair's mass goes from 25 to 25.6 kg to include the cushion.",
+   "heldout_error_cm": 0.1431,
+   "relearned": [],
+   "failure": null
+  }
+ ],
+ "passed": true,
+ "usage": {
+  "prompt_tokens": 15836,
+  "completion_tokens": 6344,
+  "cost": 0.380448
+ },
+ "seconds": 60.728
+}

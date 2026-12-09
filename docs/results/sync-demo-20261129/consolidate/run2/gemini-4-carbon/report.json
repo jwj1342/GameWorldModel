@@ -1,0 +1,43 @@
+{
+ "model": "google/gemini-4-carbon",
+ "findings": 4,
+ "attempts": [
+  {
+   "attempt": 1,
+   "seconds": 300.75,
+   "finish": "stop",
+   "parses": true,
+   "applies": true,
+   "builds": false,
+   "geometry_preserved": false,
+   "structure_matches": false,
+   "loop_learns_nothing": false,
+   "edits": 4,
+   "notes": "Changed `sofa` from static to movable with `mass_kg: 60`. Changed `tv` from movable to static. Split the tray, pot, and flower meshes (`speaker_right#7`–`#9`) out of `speaker_right` into a separate movable body `orchid` with `mass_kg: 0.5`. Merged the five meshes of `armchair_cushion` into `armchair` at the same world coordinates and dropped the `armchair_cushion` entry.",
+   "failure": "the patched file does not build: a mesh at 910,933,395/200,25,160 (centre/size in mm) does not exist in the original file: meshes must not be moved, resized or added"
+  },
+  {
+   "attempt": 2,
+   "seconds": 408.461,
+   "finish": "stop",
+   "parses": true,
+   "applies": true,
+   "builds": true,
+   "geometry_preserved": true,
+   "structure_matches": true,
+   "loop_learns_nothing": true,
+   "edits": 4,
+   "notes": "Changed `sofa` from static to movable with `mass_kg: 60`. Changed `tv` from movable to static. Split the tray, pot, and flower meshes (`speaker_right#7`–`#9`) out of `speaker_right` into a separate movable body `orchid` with `mass_kg: 0.5`, preserving exact coordinates. Merged the five meshes of `armchair_cushion` into `armchair` at the same world coordinates and dropped the `armchair_cushion` entry.",
+   "heldout_error_cm": 0.1431,
+   "relearned": [],
+   "failure": null
+  }
+ ],
+ "passed": true,
+ "usage": {
+  "prompt_tokens": 32294,
+  "completion_tokens": 57208,
+  "cost": 0.6081205000000001
+ },
+ "seconds": 709.211
+}

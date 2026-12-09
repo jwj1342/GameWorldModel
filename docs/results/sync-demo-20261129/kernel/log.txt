@@ -1,0 +1,111 @@
+
+== pose_only
+initial
+0 plan push coffee_table#0  predicted off by 0.0073 cm
+1 plan push sofa#0  predicted off by 3.2631 cm
+    after: {"op":"set_pose","layer":"state","target":"sofa","moved_m":0.1995}
+    after: {"op":"set_pose","layer":"state","target":"footstool","moved_m":0.1979}
+    after: {"op":"set_pose","layer":"state","target":"coffee_table","moved_m":0.1519}
+    after: {"op":"set_pose","layer":"state","target":"bowl","moved_m":0.1966}
+    after: {"op":"set_pose","layer":"state","target":"carafe","moved_m":0.209}
+    after: {"op":"set_pose","layer":"state","target":"wine_glass","moved_m":0.2068}
+    after: {"op":"set_pose","layer":"state","target":"slipper_left","moved_m":0.0802}
+2 plan push tv#0  predicted off by 1.2526 cm
+    after: {"op":"set_pose","layer":"state","target":"tv","moved_m":0.1971}
+    after: {"op":"set_pose","layer":"state","target":"speaker_right","moved_m":0.0891}
+    after: {"op":"set_pose","layer":"state","target":"plant","moved_m":0.043}
+3 plan carry speaker_right#9  predicted off by 0.5119 cm
+    after: {"op":"set_pose","layer":"state","target":"speaker_right","moved_m":0.0461}
+4 plan carry armchair_cushion#0  predicted off by 3.7552 cm
+    after: {"op":"set_pose","layer":"state","target":"sofa","moved_m":0.0477}
+    after: {"op":"set_pose","layer":"state","target":"armchair","moved_m":0.3979}
+    after: {"op":"set_pose","layer":"state","target":"footstool","moved_m":0.6304}
+    after: {"op":"set_pose","layer":"state","target":"coffee_table","moved_m":0.0458}
+    after: {"op":"set_pose","layer":"state","target":"bowl","moved_m":0.0997}
+    after: {"op":"set_pose","layer":"state","target":"carafe","moved_m":0.0839}
+    after: {"op":"set_pose","layer":"state","target":"wine_glass","moved_m":0.2921}
+    after: {"op":"set_pose","layer":"state","target":"slipper_left","moved_m":0.0431}
+5 plan shove footstool#0  predicted off by 0.5053 cm
+    after: {"op":"set_pose","layer":"state","target":"footstool","moved_m":0.0473}
+6 plan push piano_bench#0  predicted off by 0.3715 cm
+7 plan push plant#0  predicted off by 0.3731 cm
+    before: {"op":"set_pose","layer":"state","target":"slipper_left","moved_m":0.1458,"when":"before"}
+8 heldout push sofa#0  predicted off by 2.5841 cm
+    after: {"op":"set_pose","layer":"state","target":"sofa","moved_m":0.2}
+    after: {"op":"set_pose","layer":"state","target":"coffee_table","moved_m":0.0492}
+    after: {"op":"set_pose","layer":"state","target":"bowl","moved_m":0.0676}
+    after: {"op":"set_pose","layer":"state","target":"carafe","moved_m":0.3149}
+    after: {"op":"set_pose","layer":"state","target":"wine_glass","moved_m":0.2}
+9 heldout push tv#0  predicted off by 0.6778 cm
+    after: {"op":"set_pose","layer":"state","target":"tv","moved_m":0.1992}
+    after: {"op":"set_pose","layer":"state","target":"speaker_left","moved_m":0.039}
+10 heldout push speaker_right#0  predicted off by 0.8286 cm
+    after: {"op":"set_pose","layer":"state","target":"piano_bench","moved_m":0.0362}
+11 heldout push armchair#0  predicted off by 0.9426 cm
+12 heldout carry armchair_cushion#0  predicted off by 1.0754 cm
+    after: {"op":"set_pose","layer":"state","target":"armchair","moved_m":0.199}
+    after: {"op":"set_pose","layer":"state","target":"armchair_cushion","moved_m":0.0879}
+    after: {"op":"set_pose","layer":"state","target":"subwoofer","moved_m":0.0585}
+    after: {"op":"set_pose","layer":"state","target":"speaker_left","moved_m":0.0248}
+13 heldout shove footstool#0  predicted off by 0.5782 cm
+    after: {"op":"set_pose","layer":"state","target":"footstool","moved_m":0.05}
+14 heldout push coffee_table#0  predicted off by 0.4602 cm
+    after: {"op":"set_pose","layer":"state","target":"bowl","moved_m":0.0226}
+15 heldout push subwoofer#0  predicted off by 0.494 cm
+plan 1.255 cm, held-out 0.9551 cm (share 0.0711), structure matches reality: false, rollouts 0, 0.476s
+
+== repair
+initial
+0 plan push coffee_table#0  predicted off by 0.0073 cm
+1 plan push sofa#0  predicted off by 3.2631 cm
+    after: {"op":"set_pose","layer":"state","target":"sofa","moved_m":0.1995}
+    after: {"op":"set_pose","layer":"state","target":"footstool","moved_m":0.1979}
+    after: {"op":"set_pose","layer":"state","target":"coffee_table","moved_m":0.1519}
+    after: {"op":"set_pose","layer":"state","target":"bowl","moved_m":0.1966}
+    after: {"op":"set_pose","layer":"state","target":"carafe","moved_m":0.209}
+    after: {"op":"set_pose","layer":"state","target":"wine_glass","moved_m":0.2068}
+    after: {"op":"set_pose","layer":"state","target":"slipper_left","moved_m":0.0802}
+    after: {"op":"to_movable","target":"sofa","layer":"structure","explains":"3.2631 -> 0.6219 cm","tried":27}
+    after: {"op":"unexplained","tried":27,"left_cm":0.6219}
+2 plan push tv#0  predicted off by 1.2514 cm
+    after: {"op":"set_pose","layer":"state","target":"tv","moved_m":0.1971}
+    after: {"op":"set_pose","layer":"state","target":"speaker_right","moved_m":0.0891}
+    after: {"op":"set_pose","layer":"state","target":"plant","moved_m":0.043}
+    after: {"op":"to_static","target":"tv","layer":"structure","explains":"1.2514 -> 0.0158 cm","tried":12}
+3 plan carry speaker_right#9  predicted off by 0.51 cm
+    after: {"op":"split","layer":"structure","target":"speaker_right","parts":["speaker_right#7","speaker_right#8","speaker_right#9"],"id":"speaker_right_7"}
+    after: {"op":"set_pose","layer":"state","target":"speaker_right","moved_m":0.0461}
+    after: {"op":"set_pose","layer":"state","target":"speaker_right_7","moved_m":0.309}
+    after: {"op":"friction","target":"speaker_right_7","value":0.02,"layer":"parameter","explains":"0.0741 -> 0.0318 cm","tried":5}
+4 plan carry armchair_cushion#0  predicted off by 3.3845 cm
+    after: {"op":"set_pose","layer":"state","target":"sofa","moved_m":0.0475}
+    after: {"op":"set_pose","layer":"state","target":"armchair","moved_m":0.3979}
+    after: {"op":"set_pose","layer":"state","target":"footstool","moved_m":0.6306}
+    after: {"op":"set_pose","layer":"state","target":"coffee_table","moved_m":0.0448}
+    after: {"op":"set_pose","layer":"state","target":"bowl","moved_m":0.0957}
+    after: {"op":"set_pose","layer":"state","target":"carafe","moved_m":0.0817}
+    after: {"op":"set_pose","layer":"state","target":"wine_glass","moved_m":0.2896}
+    after: {"op":"set_pose","layer":"state","target":"slipper_left","moved_m":0.0431}
+    after: {"op":"merge","target":"armchair_cushion","into":"armchair","layer":"structure","explains":"3.3845 -> 2.1618 cm","tried":31}
+    after: {"op":"unexplained","tried":31,"left_cm":2.1618}
+5 plan shove footstool#0  predicted off by 0.1383 cm
+    after: {"op":"set_pose","layer":"state","target":"footstool","moved_m":0.0474}
+    after: {"op":"friction","target":"footstool","value":0.02,"layer":"parameter","explains":"0.1383 -> 0.0191 cm","tried":4}
+6 plan push piano_bench#0  predicted off by 0.0065 cm
+7 plan push plant#0  predicted off by 0.0081 cm
+    before: {"op":"set_pose","layer":"state","target":"slipper_left","moved_m":0.1458,"when":"before"}
+8 heldout push sofa#0  predicted off by 0.4949 cm
+    after: {"op":"set_pose","layer":"state","target":"coffee_table","moved_m":0.0576}
+    after: {"op":"set_pose","layer":"state","target":"bowl","moved_m":0.0855}
+    after: {"op":"set_pose","layer":"state","target":"carafe","moved_m":0.2941}
+9 heldout push tv#0  predicted off by 0.0176 cm
+10 heldout push speaker_right#0  predicted off by 1.2511 cm
+    after: {"op":"set_pose","layer":"state","target":"plant","moved_m":0.0688}
+    after: {"op":"set_pose","layer":"state","target":"piano_bench","moved_m":0.0424}
+11 heldout push armchair#0  predicted off by 0.5007 cm
+12 heldout carry armchair_cushion#0  predicted off by 0.0156 cm
+13 heldout shove footstool#0  predicted off by 0.0254 cm
+14 heldout push coffee_table#0  predicted off by 0.0334 cm
+15 heldout push subwoofer#0  predicted off by 0.0754 cm
+    after: {"op":"set_pose","layer":"state","target":"subwoofer","moved_m":0.0228}
+plan 1.0712 cm, held-out 0.3018 cm (share 0.0428), structure matches reality: true, rollouts 85, 6.163s
