@@ -94,7 +94,7 @@ flowchart TD
 - **尺度会整体算错。** 牛顿摆那段的尺度因子偏了 3.6 倍，后果是拖一个物体会把旁边的东西甩出四十多米。
 - **从视频自己的开场视角看过去，点得到的物体过半是零。** 能不能点到和能不能拖是两回事，这一项在真实视频上比合成数据差得多。
 
-详细的排查记录、已经排除掉的假设和每一项的复现脚本在 [docs/design-notes.md](docs/design-notes.md) 和各个 issue 里。
+详细的排查记录、已经排除掉的假设和每一项的复现脚本在 [docs/geometry-pipeline-log.md](docs/geometry-pipeline-log.md) 和各个 issue 里。
 
 ## 上手
 
@@ -120,7 +120,7 @@ python3 -m gwm.run_clip --video data/clips/trimmed/我的视频.mp4 --clip 我�
 | 想改代码，PR 流程和代码约定 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 系统怎么搭的：模块、数据流、接口契约、场景程序 DSL | [docs/architecture.md](docs/architecture.md) |
 | 每一层为什么这么选：感知、模型、反馈、运行时、素材 | [docs/design-notes.md](docs/design-notes.md) |
-| 每一项指标现在是多少、怎么量的、排除过哪些假设 | [docs/design-notes.md](docs/design-notes.md) |
+| 每一项指标现在是多少、怎么量的、排除过哪些假设 | [docs/geometry-pipeline-log.md](docs/geometry-pipeline-log.md) |
 | 项目现在在做什么、哪些部分已经冻结 | [docs/status.md](docs/status.md) |
 | 三段视频的实际产物，报告和截图 | [docs/results/](docs/results/) |
 | 相关工作 | [related-work/](related-work/README.md)（定位、逐篇索引 index.csv；PDF 只在本地） |
