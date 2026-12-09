@@ -1,25 +1,110 @@
-/* 整套的字号和留白：页面上字少，图要大 */
-.slidev-layout { font-size: 1.22rem; padding: 2.2rem 3rem; }
-.slidev-layout h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; margin-bottom: 1rem; color: #1d2b36; }
-.slidev-layout p { line-height: 1.45; margin: 0.5rem 0; }
-.slidev-layout table { font-size: 0.98rem; }
-.slidev-layout th, .slidev-layout td { padding: 0.32rem 0.7rem; }
-.slidev-layout pre { font-size: 0.8rem; line-height: 1.45; }
-.shot { border-radius: 6px; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.2); }
-.crop { overflow: hidden; border-radius: 6px; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.2); }
-.crop img { max-width: none; }
-.who { font-weight: 600; color: #1d2b36; }
-.box { border: 2px solid #2b5c7a; border-radius: 10px; padding: 0.9rem 1.1rem; }
-.arrow { color: #2b5c7a; font-size: 0.95rem; text-align: center; }
-/* 默认主题把标题后面第一段当副标题调淡，这里不要 */
-.slidev-layout h1 + p { opacity: 1; margin-top: 0.5rem; margin-bottom: 0.5rem; }
-.slidev-layout th { font-weight: 600; }
-.slidev-layout .below { margin-top: 1.6rem; }
-.slidev-layout .cap { font-size: 1.05rem; margin-top: 0.5rem; }
-/* 字少的页把字放大，不让页面下半张空着 */
-.slidev-layout.big { font-size: 1.5rem; }
-.slidev-layout.big h1 { margin-bottom: 1.8rem; }
-.slidev-layout.big p { margin: 1.1rem 0; line-height: 1.5; }
-.slidev-layout.big table { font-size: 1.3rem; }
-.slidev-layout.big th, .slidev-layout.big td { padding: 0.55rem 0.8rem; }
-.slidev-layout.big .below { margin-top: 2.2rem; }
+/* 照 Overleaf 上那套 Jacquenetta 主题搬过来的样子：
+   白底、一圈粗黑边框、Helvetica、标题 14pt 加粗、正文 11pt、右下角加粗的页码、
+   图上方的灰色小标签、收尾那句带橙色竖条的话、三线表、细边浅底的圆角框。
+   画布宽 980 像素对应 beamer 的 16 厘米，所以 1pt 约合 2.16 像素。 */
+:root {
+  --jq-dark: #121212;
+  --jq-gray: #757575;
+  --jq-blue: #4a90e2;
+  --jq-orange: #e67e22;
+  --jq-green: #27ae60;
+  --jq-link: #3b73b5;
+}
+
+/* ---- 版心和字 ---- */
+.slidev-layout {
+  font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  color: var(--jq-dark);
+  font-size: 22px;
+  line-height: 1.32;
+  padding: 52px 74px 56px 74px;
+  -webkit-font-smoothing: antialiased;
+}
+.slidev-layout h1 {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--jq-dark);
+  margin: 0 0 24px 0;
+}
+.slidev-layout h1 + p { opacity: 1; margin-top: 0; }
+.slidev-layout p { margin: 0 0 10px 0; line-height: 1.32; }
+.slidev-layout strong { font-weight: 700; }
+.slidev-layout a { color: var(--jq-link); border-bottom: none; text-decoration: none; }
+.slidev-layout .small { font-size: 19.5px; }
+.slidev-layout .gap { height: 14px; }
+
+/* ---- 边框和页码 ---- */
+.jq-frame { position: absolute; inset: 19px; border: 11px solid var(--jq-dark); pointer-events: none; }
+.jq-page { position: absolute; right: 50px; bottom: 44px; font-size: 14.5px; font-weight: 700; color: var(--jq-dark); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+
+/* ---- 图上方、栏上方的灰色小标签；图下面的说明 ---- */
+.slidev-layout .eyebrow { color: var(--jq-gray); font-size: 19.5px; margin: 0 0 6px 0; }
+.slidev-layout .caption { font-size: 17.5px; text-align: center; margin: 5px 0 0 0; }
+.slidev-layout .caption.gray { color: var(--jq-gray); }
+
+/* ---- 收尾的那一句：左边一条橙色竖线 ---- */
+.slidev-layout .keymsg {
+  border-left: 5px solid var(--jq-orange);
+  margin: 16px 0 0 9px;
+  padding: 4px 0 4px 22px;
+  font-size: 19.5px;
+  line-height: 1.3;
+}
+
+/* ---- 图：小圆角，不加阴影 ---- */
+.slidev-layout img.pic, .slidev-layout .pic { border-radius: 4px; display: block; }
+.slidev-layout .clip { overflow: hidden; border-radius: 4px; }
+.slidev-layout .clip img { max-width: none; display: block; }
+
+/* ---- 三线表：线画在单元格上，整条线才是连着的 ---- */
+.slidev-layout table { width: 100%; border-collapse: collapse; border: none; font-size: 19px; line-height: 1.28; margin: 0; }
+.slidev-layout table tr, .slidev-layout table tbody tr:nth-child(2n) { border: none; background: none; }
+.slidev-layout th { font-weight: 700; text-align: left; padding: 8px 12px 8px 0; border: none; border-top: 1.8px solid var(--jq-dark); border-bottom: 1.1px solid var(--jq-dark); vertical-align: bottom; }
+.slidev-layout td { padding: 3.5px 12px 3.5px 0; border: none; vertical-align: top; }
+.slidev-layout tbody tr:first-child td { padding-top: 9px; }
+.slidev-layout tbody tr:last-child td { padding-bottom: 9px; border-bottom: 1.8px solid var(--jq-dark); }
+.slidev-layout table.num th:not(:first-child), .slidev-layout table.num td:not(:first-child) { text-align: center; }
+.slidev-layout table.tight { font-size: 18px; }
+.slidev-layout td.group { color: var(--jq-gray); padding-top: 8px; }
+.slidev-layout tr.ours td { background: #eef5fd; font-weight: 700; padding-top: 7px; padding-bottom: 7px; }
+.slidev-layout tr.ours td:first-child { padding-left: 10px; }
+.slidev-layout tr.rule td { border-top: 1.1px solid var(--jq-dark); }
+.slidev-layout .warn { color: #c5691a; }
+.slidev-layout .good { color: var(--jq-green); }
+
+
+/* ---- 示意图里的框：细边、浅底、小圆角 ---- */
+.slidev-layout .rbox { border: 1.5px solid var(--jq-gray); background: #f4f4f4; border-radius: 6px; padding: 12px 16px; }
+.slidev-layout .rbox.blue { border-color: var(--jq-blue); background: #eef5fd; }
+.slidev-layout .rbox.orange { border-color: var(--jq-orange); background: #fdf3ea; }
+.slidev-layout .rbox.green { border-color: var(--jq-green); background: #edf8f1; }
+.slidev-layout .rbox p { margin: 0 0 4px 0; }
+.slidev-layout .rbox .head { font-weight: 700; }
+
+/* ---- 代码：浅底，左边一条蓝色竖线，和 beamer 的 block 一个样子 ---- */
+.slidev-layout pre, .slidev-layout .slidev-code {
+  font-family: Menlo, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+  background: #f7f9fc !important;
+  border-left: 5px solid var(--jq-blue);
+  border-radius: 0 4px 4px 0;
+  padding: 12px 16px !important;
+  margin: 0;
+}
+.slidev-layout code { font-family: Menlo, 'SF Mono', Consolas, 'Liberation Mono', monospace; }
+.slidev-layout :not(pre) > code { font-size: 0.88em; background: #f1f1f1; padding: 1px 5px; border-radius: 3px; }
+
+/* ---- 对话那一页的角色名 ---- */
+.slidev-layout .resident { color: var(--jq-link); font-weight: 700; }
+.slidev-layout .builder { color: #1f8a4c; font-weight: 700; }
+
+/* 第一列和最后一列不折行，中间那一列拿剩下的宽度 */
+.slidev-layout table.fit td:first-child, .slidev-layout table.fit td:last-child { white-space: nowrap; }
+.slidev-layout table.fit td, .slidev-layout table.fit th { padding-right: 22px; }
+
+/* 示意图下面的括号：标出哪一段是别人做的、哪一段是我们的 */
+.slidev-layout .brace { height: 9px; border: 1.5px solid var(--jq-gray); border-top: none; border-radius: 0 0 7px 7px; margin: 0 3px; }
+.slidev-layout .brace.green { border-color: var(--jq-green); }

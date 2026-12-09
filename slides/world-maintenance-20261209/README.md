@@ -1,6 +1,6 @@
 # 居民闭环的组会材料（Slidev）
 
-15 页。页面上是英文的图和一两句话，中文逐字稿在每页的演讲者备注里，另抽了一份 `transcript.md`。每个数的出处在 `docs/results/resident-loop-20261209/README.md`。
+18 页。页面上是英文的图和一两句话，中文逐字稿在每页的演讲者备注里，另抽了一份 `transcript.md`。每个数的出处在 `docs/results/resident-loop-20261209/README.md`。
 
 ## 在自己电脑上
 
@@ -18,14 +18,26 @@ npm run dev        # 边改边看，浏览器自动刷新
 
 ## 改内容
 
-内容都在 `slides.md` 一个文件里：`---` 分页，每页最后的 `<!-- -->` 是备注。图和动图在 `public/`，字号和留白在 `styles/index.css`。字少的页在页头写 `class: big` 把字放大。改了备注之后 `transcript.md` 要跟着改。
+内容都在 `slides.md` 一个文件里：`---` 分页，每页最后的 `<!-- -->` 是备注。图和动图在 `public/`。改了备注之后 `transcript.md` 要跟着改。
+
+## 样子是怎么定的
+
+照 Overleaf 上那套 Jacquenetta 主题搬的：白底、一圈粗黑边框、Helvetica、右下角加粗的页码。边框和页码在 `slide-bottom.vue`，其余都在 `styles/index.css`。页面里用到的几个类：
+
+- `eyebrow`：图上方、栏上方的灰色小标签。
+- `caption`：图下面居中的说明。
+- `keymsg`：每页收尾的那一句，左边一条橙色竖线，写成一行。
+- `rbox`（可加 `blue`、`green`、`orange`）：示意图里细边浅底的圆角框；框之间的箭头是 `<Arrow :w="54" />`。
+- 表格默认是三线表；`class="num"` 把数字列居中，`tr class="ours"` 是浅蓝底的「我们」那一行，`td class="group"` 是灰色的分组行，`warn` 把字标成橙色。
+- `clip`：裁图用的外框。动图顶上那条英文标签是这样裁掉的。
 
 ## 图是怎么来的
 
 - `public/a_*.gif`、`public/c_*.gif`：从运行记录里重放出来的，同一个动作在两版代码里各做一遍。文件名开头的字母是哪一条轨迹，后面是第几轮。
 - `public/a_round13_footstool_end.png`：同一段动图的最后一帧。
-- `public/photo_*.jpg`、`public/room_1.jpg`：Mip-NeRF 360 数据集（Barron 等，CVPR 2022，https://jonbarron.info/mipnerf360/）room 场景的 DSCF4667，一张缩小的全图和三处裁剪。数据集主页没有写许可；这四张只在这套汇报里用。
+- `public/photo_*.jpg`、`public/room_1.jpg`：Mip-NeRF 360 数据集（Barron 等，CVPR 2022，https://jonbarron.info/mipnerf360/）room 场景的两张照片：DSCF4667（一张缩小的全图和三处裁剪）和 DSCF4699（`photo_piano.jpg`）。数据集主页没有写许可；这几张只在这套汇报里用。
+- `public/code_piano.png`：我们的场景代码按 DSCF4699 的机位渲染出来的样子，来自 `docs/results/bench-room-20261125/renders/`。
 
 ## 在集群上编
 
-`jobs/` 不进 git，脚本只在集群上：`DECK=world-maintenance-20261209 PAGES=15 sbatch jobs/slides_build.sh`。它跑 `slidev build`，再用 `slides/shoot.mjs` 把每页截到 `shots/`，用来逐页检查版面。
+`jobs/` 不进 git，脚本只在集群上：`DECK=world-maintenance-20261209 PAGES=18 sbatch jobs/slides_build.sh`。它跑 `slidev build`，再用 `slides/shoot.mjs` 把每页截到 `shots/`，用来逐页检查版面。
