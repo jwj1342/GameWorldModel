@@ -108,3 +108,11 @@
 /* 示意图下面的括号：标出哪一段是别人做的、哪一段是我们的 */
 .slidev-layout .brace { height: 9px; border: 1.5px solid var(--jq-gray); border-top: none; border-radius: 0 0 7px 7px; margin: 0 3px; }
 .slidev-layout .brace.green { border-color: var(--jq-green); }
+.slidev-layout table.nowrap td, .slidev-layout table.nowrap th { white-space: nowrap; }
+
+/* 示意图框里的第二行小字；标题后面灰色的「第几类」；没有表头的表顶上那条线；代码多的页面用小一号的代码字 */
+.slidev-layout .rbox .sub { font-size: 17.5px; line-height: 1.25; }
+.slidev-layout h1 .tag { color: var(--jq-gray); font-weight: 400; font-size: 19.5px; margin-left: 10px; }
+.slidev-layout table.topline tbody tr:first-child td { border-top: 1.8px solid var(--jq-dark); }
+.slidev-layout .code-sm pre, .slidev-layout .code-sm .slidev-code { font-size: 13.5px !important; }
+.slidev-layout td.gray { color: var(--jq-gray); }

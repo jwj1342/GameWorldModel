@@ -1,6 +1,8 @@
 # 居民闭环的组会材料（Slidev）
 
-18 页。页面上是英文的图和一两句话，中文逐字稿在每页的演讲者备注里，另抽了一份 `transcript.md`。每个数的出处在 `docs/results/resident-loop-20261209/README.md`。
+24 页。页面上是英文的图和一两句话，中文逐字稿在每页的演讲者备注里，另抽了一份 `transcript.md`。这一轮的数出自 `docs/results/resident-loop-20261209/README.md`，之前那一轮（第 6 页）的数出自 `docs/results/maintenance-instrument-20261205/README.md`。
+
+顺序是：前三页讲任务（副本是什么、世界维护是什么、难在哪和有什么用），两页讲别人做到了哪（其中一页单讲 SlopCodeBench），一页讲之前那一轮的结果，然后是这一轮的做法（四页）、结果（五页）、哪里变坏了（一页总的加四页例子）、钱花在哪、一页小结、三个讨论的问题、下周的计划。
 
 ## 在自己电脑上
 
@@ -30,6 +32,7 @@ npm run dev        # 边改边看，浏览器自动刷新
 - `rbox`（可加 `blue`、`green`、`orange`）：示意图里细边浅底的圆角框；框之间的箭头是 `<Arrow :w="54" />`。
 - 表格默认是三线表；`class="num"` 把数字列居中，`tr class="ours"` 是浅蓝底的「我们」那一行，`td class="group"` 是灰色的分组行，`warn` 把字标成橙色。
 - `clip`：裁图用的外框。动图顶上那条英文标签是这样裁掉的。
+- `sub`：示意图框里的第二行小字。标题里的 `<span class="tag">` 是标题后面灰色的「第几类」。`table class="topline"` 给没有表头的表顶上加一条线。`code-sm` 包住的代码用小一号的字。
 
 ## 图是怎么来的
 
@@ -40,4 +43,4 @@ npm run dev        # 边改边看，浏览器自动刷新
 
 ## 在集群上编
 
-`jobs/` 不进 git，脚本只在集群上：`DECK=world-maintenance-20261209 PAGES=18 sbatch jobs/slides_build.sh`。它跑 `slidev build`，再用 `slides/shoot.mjs` 把每页截到 `shots/`，用来逐页检查版面。
+`jobs/` 不进 git，脚本只在集群上：`DECK=world-maintenance-20261209 PAGES=24 sbatch jobs/slides_build.sh`。它跑 `slidev build`，再用 `slides/shoot.mjs` 把每页截到 `shots/`，用来逐页检查版面。
