@@ -110,7 +110,7 @@ GameWorldModel/
 | 感知几何 | `GeometryBackend.estimate(frames, indices, cfg) -> Geometry`（内参、cam→world、深度、可选动态掩码、scale 标记） | VGGT / 静态相机 + 单目深度 / 真值（合成片段） |
 | 感知分割 | `SegmentationBackend.segment(frames, indices, phrases, cfg) -> Tracks`（逐帧掩码 + 跨帧 ID） | Grounding DINO + SAM 2.1 / 真值（合成片段） |
 | 证据 | `evidence.json`（字段见 `architecture.md` 5.1） | 只依赖上面两个协议 |
-| 程序合成 | `VLMClient.chat(system, text, images, json_schema, temperature)` | OpenRouter（默认）/ 自托管 vLLM / 假模型 mock |
+| 程序合成 | `VLMClient.chat(system, user_text, images, json_schema, temperature, max_tokens, seed)` | OpenRouter（默认）/ 自托管 vLLM / 假模型 mock |
 | 程序 | `program.json` + JSON Schema + 语义校验 | Writer / Critic / 直译（`synthesis/direct.py`） |
 | 编译 | `validate → resolve_assets → bundle` 三个纯函数 | `resolve_assets` 里的策略链：素材库检索，分数不够退回基本体 |
 | 运行时 | 内核解释 `program.json`；对外只有 `window.__game` | 模板（`templates/*.js`）与运动节点注册表可扩展 |

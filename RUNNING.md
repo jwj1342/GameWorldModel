@@ -134,7 +134,7 @@ sbatch scripts/pipeline.sh 片段名 "toy train,train track,floor" --config conf
 
 | 项目 | 登录节点 vulcan1 | 计算节点（CPU compute[1-2] / GPU rack*-*） |
 |---|---|---|
-| 允许的负载 | 编译、npm install、打包、提交作业；禁止渲染与模型推理 | 全部重负载：感知模型、VLM、无头渲染 |
+| 允许的负载 | npm install、打包、提交作业；不编译、不跑 Python，禁止渲染与模型推理 | 全部重负载：感知模型、VLM、无头渲染 |
 | Node.js | 模块 nodejs/18.17.1、20.16.0、24.15.0 | 同一套 CVMFS 模块：`module load StdEnv/2023 nodejs/20.16.0` |
 | Python | 模块 python/3.10.13 ~ 3.14.2 | 同上；虚拟环境建在 `/project` |
 | 互联网 | 直连，无代理 | 无直连；squid 代理 `http://squid:3128`（prolog 自动注入 `http_proxy` / `https_proxy`） |
