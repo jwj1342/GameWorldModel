@@ -5,10 +5,10 @@
 `index.csv` 每行一篇，各列的意思：
 
 - `name`、`title`、`year`、`arxiv`、`url`：简称、标题、年份、arXiv 编号和链接。标题和年份取自 arXiv。
-- `cited_in`：在哪里引用过。`slides` 是汇报 slides，`paper` 是论文 bib，`storyline` 是故事线文档（在本地的 `../notes/storyline/`，不进 git），`issue99` 是 #99，`survey` 是 `../survey/` 里的调研报告，`agent-survey` 是本目录的 `coding-agent-scene-programs.md`，`readme` 是这份 README。
+- `cited_in`：在哪里引用过。`slides` 是汇报 slides，`paper` 是论文 bib，`storyline` 是故事线文档（在本地的 `../notes/storyline/`，不进 git），`issue99` 是 #99，`routes` 是 `../docs/routes.md`（四条候选路线），`survey` 是 `../survey/` 里的调研报告，`agent-survey` 是本目录的 `coding-agent-scene-programs.md`，`readme` 是这份 README。
 - `readme_section`：这份 README 里的哪一节。空着的是 README 还没写进去的工作。
 - `bibkey`：在 `paper/main.bib` 里的键。
-- `match`：编号是怎么来的。`原有编号` 是来源里本来就写了编号；`标题精确匹配` 是按 bib 标题在 arXiv 上查到的；`名字自动匹配（待核）` 是只按 README 里的名字在 arXiv 上找到的，用之前要核一下是不是那篇；`未找到`、`多个候选` 是没找到或找到不止一篇，要手动补；`产品或网页`、`网页` 是本来就没有论文。
+- `match`：编号是怎么来的。`原有编号` 是来源里本来就写了编号；`标题精确匹配` 是按 bib 标题在 arXiv 上查到的；`名字自动匹配（待核）` 是只按 README 里的名字在 arXiv 上找到的，用之前要核一下是不是那篇；`未找到`、`多个候选` 是没找到或找到不止一篇，要手动补；`产品或网页`、`网页` 是本来就没有论文；`调研子任务读过原文` 或 `读过摘要` 是 2026-11-27 那轮调研里由子任务打开过对应页面，主线没有逐篇再核。带日期的 `读过原文…`、`读过摘要`、`评审子任务的搜索片段` 是 2026-12-01 之后加的，写明了读到哪一层和哪天读的；标了待核的在引用前要打开原文确认。
 - `pdf`：`pdf/` 里的文件名，格式是「编号-简称.pdf」。
 
 新加一篇：把 PDF 按这个格式放进 `pdf/`，在 `index.csv` 里加一行；要写进定位的，再在下面对应的节里补一句。索引最初（2026-11-27）由脚本从上面这些来源批量汇总、去 arXiv 查的标题和年份，之后手动维护。

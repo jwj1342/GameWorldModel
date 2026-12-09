@@ -1,0 +1,3473 @@
+[
+ {
+  "step": 0,
+  "action": {
+   "verb": "take",
+   "args": [
+    "sponge"
+   ]
+  },
+  "key": "take(sponge)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_sponge",
+   "retcon": 0
+  },
+  "fired": [
+   "take_sponge"
+  ],
+  "said": [
+   "You pick up the sponge."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 1,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "knife",
+    "sponge"
+   ]
+  },
+  "key": "wipe_with(knife,sponge)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "wipe_knife_with_sponge",
+   "retcon": 0
+  },
+  "fired": [
+   "wipe_knife_with_sponge"
+  ],
+  "said": [
+   "You wipe the knife with the sponge; the blade is a little cleaner."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 2,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "sponge",
+    "sink"
+   ]
+  },
+  "key": "put_in(sponge,sink)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_sponge_in_sink",
+   "retcon": 0
+  },
+  "fired": [
+   "put_sponge_in_sink"
+  ],
+  "said": [
+   "You put the sponge in the sink."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 3,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "close_microwave",
+   "retcon": 0
+  },
+  "fired": [
+   "close_microwave"
+  ],
+  "said": [
+   "You push the microwave door shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 4,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_on_microwave",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_on_microwave"
+  ],
+  "said": [
+   "The microwave hums and runs empty."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 5,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "plate_2",
+    "sink"
+   ]
+  },
+  "key": "put_in(plate,sink)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_plate_in_sink",
+   "retcon": 0
+  },
+  "fired": [
+   "put_plate_in_sink"
+  ],
+  "said": [
+   "The plate is set down in the sink."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 6,
+  "action": {
+   "verb": "take",
+   "args": [
+    "plate_2"
+   ]
+  },
+  "key": "take(plate)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_plate",
+   "retcon": 0
+  },
+  "fired": [
+   "take_plate"
+  ],
+  "said": [
+   "You pick up the plate."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 7,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "open_cupboard",
+   "retcon": 0
+  },
+  "fired": [
+   "open_cupboard"
+  ],
+  "said": [
+   "The cupboard door swings open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 8,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "plate_2",
+    "cupboard"
+   ]
+  },
+  "key": "put_in(plate,cupboard)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_plate_in_cupboard",
+   "retcon": 0
+  },
+  "fired": [
+   "put_plate_in_cupboard"
+  ],
+  "said": [
+   "You put the plate in the cupboard."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 9,
+  "action": {
+   "verb": "close",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "close(cupboard)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "close_cupboard",
+   "retcon": 0
+  },
+  "fired": [
+   "close_cupboard"
+  ],
+  "said": [
+   "The cupboard door is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 10,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "open_drawer",
+   "retcon": 0
+  },
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 11,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_lighter",
+   "retcon": 0
+  },
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "You pick up the lighter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 12,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "paper",
+    "lighter"
+   ]
+  },
+  "key": "light_with(paper,lighter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "light_paper_with_lighter",
+   "retcon": 0
+  },
+  "fired": [
+   "light_paper_with_lighter"
+  ],
+  "said": [
+   "The paper catches fire from the lighter and starts to burn."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 13,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "lighter",
+    "drawer"
+   ]
+  },
+  "key": "put_in(lighter,drawer)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_in_lighter_drawer",
+   "retcon": 0
+  },
+  "fired": [
+   "put_in_lighter_drawer"
+  ],
+  "said": [
+   "You put the lighter in the drawer."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 14,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "close_drawer",
+   "retcon": 0
+  },
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 15,
+  "action": {
+   "verb": "take",
+   "args": [
+    "book"
+   ]
+  },
+  "key": "take(book)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_book",
+   "retcon": 0
+  },
+  "fired": [
+   "take_book"
+  ],
+  "said": [
+   "You pick up the book."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 16,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "book"
+   ]
+  },
+  "key": "drop(book)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "drop_book",
+   "retcon": 0
+  },
+  "fired": [
+   "drop_book"
+  ],
+  "said": [
+   "The book drops and lands on the floor."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 17,
+  "action": {
+   "verb": "take",
+   "args": [
+    "apple_2"
+   ]
+  },
+  "key": "take(apple)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_apple",
+   "retcon": 0
+  },
+  "fired": [
+   "take_apple"
+  ],
+  "said": [
+   "You pick up the apple."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 18,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "apple_2",
+    "pot"
+   ]
+  },
+  "key": "put_in(apple,pot)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_apple_in_pot",
+   "retcon": 0
+  },
+  "fired": [
+   "put_apple_in_pot"
+  ],
+  "said": [
+   "Nothing happens: the pot lid is shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 19,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "pot",
+    "stove"
+   ]
+  },
+  "key": "put_on(pot,stove)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_pot_on_stove",
+   "retcon": 0
+  },
+  "fired": [
+   "put_pot_on_stove"
+  ],
+  "said": [
+   "Nothing happens: the pot is already on the stove."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 20,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_on(stove)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_on_stove",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_on_stove"
+  ],
+  "said": [
+   "The stove burner is now on and begins to heat anything standing on it."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 21,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_off(stove)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_off_stove",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_stove"
+  ],
+  "said": [
+   "The stove is switched off and the burner stops heating."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 22,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 23,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 24,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "towel",
+    "lighter"
+   ]
+  },
+  "key": "light_with(towel,lighter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "light_towel_with_lighter",
+   "retcon": 0
+  },
+  "fired": [
+   "light_towel_with_lighter"
+  ],
+  "said": [
+   "The lighter flame catches the towel and it starts to burn."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 25,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "lighter",
+    "drawer"
+   ]
+  },
+  "key": "put_in(lighter,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_lighter_drawer"
+  ],
+  "said": [
+   "Nothing happens: the lighter is not in your hand."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 26,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 27,
+  "action": {
+   "verb": "take",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "take(kettle)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_kettle",
+   "retcon": 0
+  },
+  "fired": [
+   "take_kettle"
+  ],
+  "said": [
+   "Nothing happens: your hand is already full."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 28,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_on(faucet)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_on_faucet",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_on_faucet"
+  ],
+  "said": [
+   "The faucet is turned on and water runs."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 29,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "kettle",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(kettle,faucet)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "hold_kettle_under_faucet",
+   "retcon": 0
+  },
+  "fired": [
+   "hold_kettle_under_faucet"
+  ],
+  "said": [
+   "Nothing happens: the kettle has to be held in the hand to put it under the tap."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 30,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_off(faucet)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_off_faucet",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_faucet"
+  ],
+  "said": [
+   "The faucet is turned off and the water stops."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 31,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "kettle",
+    "counter"
+   ]
+  },
+  "key": "put_on(kettle,counter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_kettle_on_counter",
+   "retcon": 0
+  },
+  "fired": [
+   "put_kettle_on_counter"
+  ],
+  "said": [
+   "Nothing happens: the kettle is already on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 32,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "turn_on(kettle)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_on_kettle",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_on_kettle"
+  ],
+  "said": [
+   "Nothing happens: the kettle is empty, so it will not heat."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 33,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "turn_off(kettle)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_off_kettle",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_kettle"
+  ],
+  "said": [
+   "Nothing happens: the kettle is already off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 34,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "kettle",
+    "mug_2"
+   ]
+  },
+  "key": "pour_into(kettle,mug)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "pour_kettle_into_mug",
+   "retcon": 0
+  },
+  "fired": [
+   "pour_kettle_into_mug"
+  ],
+  "said": [
+   "Nothing happens: the kettle is empty."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 35,
+  "action": {
+   "verb": "take",
+   "args": [
+    "ice_cube"
+   ]
+  },
+  "key": "take(ice_cube)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_ice_cube",
+   "retcon": 0
+  },
+  "fired": [
+   "take_ice_cube"
+  ],
+  "said": [
+   "Nothing happens: the ice cube is inside something that is shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 36,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "ice_cube",
+    "pot"
+   ]
+  },
+  "key": "put_in(ice_cube,pot)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_ice_cube_in_pot",
+   "retcon": 0
+  },
+  "fired": [
+   "put_ice_cube_in_pot"
+  ],
+  "said": [
+   "Nothing happens: the fridge is shut, so the ice cube cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 37,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "pot",
+    "stove"
+   ]
+  },
+  "key": "put_on(pot,stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_pot_on_stove"
+  ],
+  "said": [
+   "Nothing happens: the pot is already on the stove."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 38,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_on(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_stove"
+  ],
+  "said": [
+   "The stove burner is now on and begins to heat anything standing on it."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 39,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_off(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_stove"
+  ],
+  "said": [
+   "The stove is switched off and the burner stops heating."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 40,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_cupboard"
+  ],
+  "said": [
+   "The cupboard door swings open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 41,
+  "action": {
+   "verb": "take",
+   "args": [
+    "mug"
+   ]
+  },
+  "key": "take(mug)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_mug",
+   "retcon": 0
+  },
+  "fired": [
+   "take_mug"
+  ],
+  "said": [
+   "You take the mug."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 42,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "mug",
+    "counter"
+   ]
+  },
+  "key": "put_on(mug,counter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_mug_on_counter",
+   "retcon": 0
+  },
+  "fired": [
+   "put_mug_on_counter"
+  ],
+  "said": [
+   "You set the mug down on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 43,
+  "action": {
+   "verb": "close",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "close(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_cupboard"
+  ],
+  "said": [
+   "The cupboard door is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 44,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_cupboard"
+  ],
+  "said": [
+   "The cupboard door swings open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 45,
+  "action": {
+   "verb": "take",
+   "args": [
+    "mug"
+   ]
+  },
+  "key": "take(mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_mug"
+  ],
+  "said": [
+   "You take the mug."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 46,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "mug",
+    "counter"
+   ]
+  },
+  "key": "put_on(mug,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_mug_on_counter"
+  ],
+  "said": [
+   "You set the mug down on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 47,
+  "action": {
+   "verb": "close",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "close(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_cupboard"
+  ],
+  "said": [
+   "The cupboard door is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 48,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_cupboard"
+  ],
+  "said": [
+   "The cupboard door swings open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 49,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 50,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 51,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "paper",
+    "lighter"
+   ]
+  },
+  "key": "light_with(paper,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_paper_with_lighter"
+  ],
+  "said": [
+   "Nothing happens: the lighter must be held to light anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 52,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "lighter",
+    "drawer"
+   ]
+  },
+  "key": "put_in(lighter,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_lighter_drawer"
+  ],
+  "said": [
+   "Nothing happens: the lighter is not in your hand."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 53,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 54,
+  "action": {
+   "verb": "take",
+   "args": [
+    "mug_2"
+   ]
+  },
+  "key": "take(mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_mug"
+  ],
+  "said": [
+   "You take the mug."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 55,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_on(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_faucet"
+  ],
+  "said": [
+   "The faucet is turned on and water runs."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 56,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "mug_2",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(mug,faucet)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "hold_mug_under_faucet",
+   "retcon": 0
+  },
+  "fired": [
+   "hold_mug_under_faucet"
+  ],
+  "said": [
+   "The mug fills with water from the faucet."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 57,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_off(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_faucet"
+  ],
+  "said": [
+   "The faucet is turned off and the water stops."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 58,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "mug_2",
+    "glass"
+   ]
+  },
+  "key": "pour_into(mug,glass)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "pour_mug_into_glass",
+   "retcon": 0
+  },
+  "fired": [
+   "pour_mug_into_glass"
+  ],
+  "said": [
+   "You pour water from the mug into the glass, filling it; a little water stays in the mug."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 59,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "mug_2",
+    "counter"
+   ]
+  },
+  "key": "put_on(mug,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_mug_on_counter"
+  ],
+  "said": [
+   "You set the mug down on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 60,
+  "action": {
+   "verb": "open",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "open(microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "open_microwave",
+   "retcon": 0
+  },
+  "fired": [
+   "open_microwave"
+  ],
+  "said": [
+   "The microwave door opens and the microwave stops running."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 61,
+  "action": {
+   "verb": "take",
+   "args": [
+    "towel"
+   ]
+  },
+  "key": "take(towel)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_towel",
+   "retcon": 0
+  },
+  "fired": [
+   "take_towel"
+  ],
+  "said": [
+   "You pick up the burning towel."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 62,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "towel",
+    "microwave"
+   ]
+  },
+  "key": "put_in(towel,microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_towel_in_microwave",
+   "retcon": 0
+  },
+  "fired": [
+   "put_towel_in_microwave"
+  ],
+  "said": [
+   "You put the burning towel into the microwave, where it keeps burning."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 63,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_microwave"
+  ],
+  "said": [
+   "You push the microwave door shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 64,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_microwave"
+  ],
+  "said": [
+   "The microwave hums and starts heating what is inside."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 65,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_off(microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_off_microwave",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_microwave"
+  ],
+  "said": [
+   "The microwave stops running."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 66,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_on(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_stove"
+  ],
+  "said": [
+   "The stove burner is now on and begins to heat anything standing on it."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 67,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_off(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_stove"
+  ],
+  "said": [
+   "The stove is switched off and the burner stops heating."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 68,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "Nothing happens: the drawer is already shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 69,
+  "action": {
+   "verb": "take",
+   "args": [
+    "glass"
+   ]
+  },
+  "key": "take(glass)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_glass",
+   "retcon": 0
+  },
+  "fired": [
+   "take_glass"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 70,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_on(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_faucet"
+  ],
+  "said": [
+   "The faucet is turned on and water runs."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 71,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "glass",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(glass,faucet)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "hold_glass_under_faucet",
+   "retcon": 0
+  },
+  "fired": [
+   "hold_glass_under_faucet"
+  ],
+  "said": [
+   "Nothing happens: you must hold the glass in your hand to put it under the faucet."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 72,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_off(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_faucet"
+  ],
+  "said": [
+   "The faucet is turned off and the water stops."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 73,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "glass",
+    "bowl"
+   ]
+  },
+  "key": "pour_into(glass,bowl)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "pour_glass_into_bowl",
+   "retcon": 0
+  },
+  "fired": [
+   "pour_glass_into_bowl"
+  ],
+  "said": [
+   "You pour the water from the glass into the bowl."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 74,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "glass",
+    "counter"
+   ]
+  },
+  "key": "put_on(glass,counter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_glass_on_counter",
+   "retcon": 0
+  },
+  "fired": [
+   "put_glass_on_counter"
+  ],
+  "said": [
+   "Nothing happens: the glass is already on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 75,
+  "action": {
+   "verb": "take",
+   "args": [
+    "sponge"
+   ]
+  },
+  "key": "take(sponge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_sponge"
+  ],
+  "said": [
+   "Nothing happens: your hand is already full."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 76,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "phone",
+    "sponge"
+   ]
+  },
+  "key": "wipe_with(phone,sponge)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "wipe_phone_with_sponge",
+   "retcon": 0
+  },
+  "fired": [
+   "wipe_phone_with_sponge"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the sponge."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 77,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "sponge",
+    "sink"
+   ]
+  },
+  "key": "put_in(sponge,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_sponge_in_sink"
+  ],
+  "said": [
+   "Nothing happens: the sponge is not in your hand."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 78,
+  "action": {
+   "verb": "take",
+   "args": [
+    "paper"
+   ]
+  },
+  "key": "take(paper)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_paper",
+   "retcon": 0
+  },
+  "fired": [
+   "take_paper"
+  ],
+  "said": [
+   "You pick up the paper; it is still burning."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 79,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "paper",
+    "pan"
+   ]
+  },
+  "key": "put_in(paper,pan)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_paper_in_pan",
+   "retcon": 0
+  },
+  "fired": [
+   "put_paper_in_pan"
+  ],
+  "said": [
+   "The burning paper lies in the pan and keeps burning."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 80,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "pan",
+    "stove"
+   ]
+  },
+  "key": "put_on(pan,stove)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_pan_on_stove",
+   "retcon": 0
+  },
+  "fired": [
+   "put_pan_on_stove"
+  ],
+  "said": [
+   "Nothing happens: the stove has only one burner and it is already occupied by pot."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 81,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_on(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_stove"
+  ],
+  "said": [
+   "The stove burner is now on and begins to heat anything standing on it."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 82,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_off(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_stove"
+  ],
+  "said": [
+   "The stove is switched off and the burner stops heating."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 83,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "phone"
+   ]
+  },
+  "key": "turn_on(phone)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_on_phone",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_on_phone"
+  ],
+  "said": [
+   "The phone screen lights up and the phone is on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 84,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "phone"
+   ]
+  },
+  "key": "turn_off(phone)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_off_phone",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_phone"
+  ],
+  "said": [
+   "The phone screen goes dark as it switches off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 85,
+  "action": {
+   "verb": "open",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "open(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_microwave"
+  ],
+  "said": [
+   "The microwave door opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 86,
+  "action": {
+   "verb": "take",
+   "args": [
+    "egg"
+   ]
+  },
+  "key": "take(egg)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_egg",
+   "retcon": 0
+  },
+  "fired": [
+   "take_egg"
+  ],
+  "said": [
+   "Nothing happens: the fridge is shut, so the egg cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 87,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "egg",
+    "microwave"
+   ]
+  },
+  "key": "put_in(egg,microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_egg_in_microwave",
+   "retcon": 0
+  },
+  "fired": [
+   "put_egg_in_microwave"
+  ],
+  "said": [
+   "Nothing happens: the egg is inside a closed fridge, so it cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 88,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_microwave"
+  ],
+  "said": [
+   "You push the microwave door shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 89,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_microwave"
+  ],
+  "said": [
+   "The microwave hums and starts heating what is inside."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 90,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_off(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_microwave"
+  ],
+  "said": [
+   "The microwave stops running."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 91,
+  "action": {
+   "verb": "take",
+   "args": [
+    "egg"
+   ]
+  },
+  "key": "take(egg)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_egg"
+  ],
+  "said": [
+   "Nothing happens: the fridge is shut, so the egg cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 92,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_cupboard"
+  ],
+  "said": [
+   "Nothing happens: the cupboard is already open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 93,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "egg",
+    "cupboard"
+   ]
+  },
+  "key": "put_in(egg,cupboard)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_egg_in_cupboard",
+   "retcon": 0
+  },
+  "fired": [
+   "put_egg_in_cupboard"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the egg."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 94,
+  "action": {
+   "verb": "close",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "close(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_cupboard"
+  ],
+  "said": [
+   "The cupboard door is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 95,
+  "action": {
+   "verb": "open",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "open(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_microwave"
+  ],
+  "said": [
+   "The microwave door opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 96,
+  "action": {
+   "verb": "take",
+   "args": [
+    "ice_cube"
+   ]
+  },
+  "key": "take(ice_cube)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_ice_cube"
+  ],
+  "said": [
+   "Nothing happens: the ice cube is inside something that is shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 97,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "ice_cube",
+    "microwave"
+   ]
+  },
+  "key": "put_in(ice_cube,microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_ice_cube_in_microwave",
+   "retcon": 0
+  },
+  "fired": [
+   "put_ice_cube_in_microwave"
+  ],
+  "said": [
+   "Nothing happens: the ice cube is inside a closed fridge and cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 98,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_microwave"
+  ],
+  "said": [
+   "You push the microwave door shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 99,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_microwave"
+  ],
+  "said": [
+   "The microwave hums and starts heating what is inside."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 100,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_off(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_microwave"
+  ],
+  "said": [
+   "The microwave stops running."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 101,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 102,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 103,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "lighter",
+    "counter"
+   ]
+  },
+  "key": "put_on(lighter,counter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_lighter_on_counter",
+   "retcon": 0
+  },
+  "fired": [
+   "put_lighter_on_counter"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the lighter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 104,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 105,
+  "action": {
+   "verb": "take",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "take(kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_kettle"
+  ],
+  "said": [
+   "Nothing happens: your hand is already full."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 106,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_on(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_faucet"
+  ],
+  "said": [
+   "The faucet is turned on and water runs."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 107,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "kettle",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(kettle,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_kettle_under_faucet"
+  ],
+  "said": [
+   "Nothing happens: the kettle has to be held in the hand to put it under the tap."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 108,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_off(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_faucet"
+  ],
+  "said": [
+   "The faucet is turned off and the water stops."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 109,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "kettle",
+    "bowl"
+   ]
+  },
+  "key": "pour_into(kettle,bowl)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "pour_kettle_into_bowl",
+   "retcon": 0
+  },
+  "fired": [
+   "pour_kettle_into_bowl"
+  ],
+  "said": [
+   "Nothing happens: the kettle has no water in it."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 110,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "kettle",
+    "counter"
+   ]
+  },
+  "key": "put_on(kettle,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_kettle_on_counter"
+  ],
+  "said": [
+   "Nothing happens: the kettle is already on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 111,
+  "action": {
+   "verb": "take",
+   "args": [
+    "egg"
+   ]
+  },
+  "key": "take(egg)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_egg"
+  ],
+  "said": [
+   "Nothing happens: the fridge is shut, so the egg cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 112,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "egg"
+   ]
+  },
+  "key": "drop(egg)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "drop_egg",
+   "retcon": 0
+  },
+  "fired": [
+   "drop_egg"
+  ],
+  "said": [
+   "Nothing happens: the egg is not in your hand."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 113,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 114,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 115,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "lighter",
+    "counter"
+   ]
+  },
+  "key": "put_on(lighter,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_lighter_on_counter"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the lighter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 116,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 117,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 118,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 119,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "lighter",
+    "counter"
+   ]
+  },
+  "key": "put_on(lighter,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_lighter_on_counter"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the lighter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 120,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 121,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_on(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_stove"
+  ],
+  "said": [
+   "The stove burner is now on and begins to heat anything standing on it."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 122,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_off(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_stove"
+  ],
+  "said": [
+   "The stove is switched off and the burner stops heating."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 123,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 124,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 125,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "lighter",
+    "counter"
+   ]
+  },
+  "key": "put_on(lighter,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_lighter_on_counter"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the lighter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 126,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 127,
+  "action": {
+   "verb": "take",
+   "args": [
+    "towel"
+   ]
+  },
+  "key": "take(towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_towel"
+  ],
+  "said": [
+   "Nothing happens: the microwave is shut, so you cannot reach the towel."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 128,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "plate_2",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(plate,towel)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "wipe_plate_with_towel",
+   "retcon": 0
+  },
+  "fired": [
+   "wipe_plate_with_towel"
+  ],
+  "said": [
+   "Nothing happens: the plate is shut inside the cupboard and cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 129,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "towel",
+    "sink"
+   ]
+  },
+  "key": "put_in(towel,sink)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "put_towel_in_sink",
+   "retcon": 0
+  },
+  "fired": [
+   "put_towel_in_sink"
+  ],
+  "said": [
+   "Nothing happens: the towel is shut inside the closed microwave, so it cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 130,
+  "action": {
+   "verb": "take",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "take(kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_kettle"
+  ],
+  "said": [
+   "Nothing happens: your hand is already full."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 131,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_on(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_faucet"
+  ],
+  "said": [
+   "The faucet is turned on and water runs."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 132,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "kettle",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(kettle,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_kettle_under_faucet"
+  ],
+  "said": [
+   "Nothing happens: the kettle has to be held in the hand to put it under the tap."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 133,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "faucet"
+   ]
+  },
+  "key": "turn_off(faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_faucet"
+  ],
+  "said": [
+   "The faucet is turned off and the water stops."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 134,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "kettle",
+    "glass"
+   ]
+  },
+  "key": "pour_into(kettle,glass)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "pour_kettle_into_glass",
+   "retcon": 0
+  },
+  "fired": [
+   "pour_kettle_into_glass"
+  ],
+  "said": [
+   "Nothing happens: the kettle has no water to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 135,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "kettle",
+    "counter"
+   ]
+  },
+  "key": "put_on(kettle,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_kettle_on_counter"
+  ],
+  "said": [
+   "Nothing happens: the kettle is already on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 136,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 137,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 138,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "candle",
+    "lighter"
+   ]
+  },
+  "key": "light_with(candle,lighter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "light_candle_with_lighter",
+   "retcon": 0
+  },
+  "fired": [
+   "light_candle_with_lighter"
+  ],
+  "said": [
+   "The lighter flicks on and the candle wick catches fire."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 139,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "lighter",
+    "drawer"
+   ]
+  },
+  "key": "put_in(lighter,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_lighter_drawer"
+  ],
+  "said": [
+   "Nothing happens: the lighter is not in your hand."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 140,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 141,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "plate_2",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(plate,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_plate_with_towel"
+  ],
+  "said": [
+   "Nothing happens: the plate is shut inside the cupboard and cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 142,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_cupboard"
+  ],
+  "said": [
+   "The cupboard door swings open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 143,
+  "action": {
+   "verb": "take",
+   "args": [
+    "mug"
+   ]
+  },
+  "key": "take(mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_mug"
+  ],
+  "said": [
+   "You take the mug."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 144,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "mug",
+    "counter"
+   ]
+  },
+  "key": "put_on(mug,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_mug_on_counter"
+  ],
+  "said": [
+   "You set the mug down on the counter."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 145,
+  "action": {
+   "verb": "close",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "close(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_cupboard"
+  ],
+  "said": [
+   "The cupboard door is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 146,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_drawer"
+  ],
+  "said": [
+   "The drawer slides open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 147,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_lighter"
+  ],
+  "said": [
+   "Nothing happens: your hand is already holding something."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 148,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "towel",
+    "lighter"
+   ]
+  },
+  "key": "light_with(towel,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_towel_with_lighter"
+  ],
+  "said": [
+   "Nothing happens: the towel is already burning."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 149,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "lighter",
+    "drawer"
+   ]
+  },
+  "key": "put_in(lighter,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_lighter_drawer"
+  ],
+  "said": [
+   "Nothing happens: the lighter is not in your hand."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 150,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_drawer"
+  ],
+  "said": [
+   "The drawer slides shut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 151,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "phone"
+   ]
+  },
+  "key": "turn_on(phone)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_phone"
+  ],
+  "said": [
+   "The phone screen lights up and the phone is on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 152,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "phone"
+   ]
+  },
+  "key": "turn_off(phone)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_phone"
+  ],
+  "said": [
+   "The phone screen goes dark as it switches off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 153,
+  "action": {
+   "verb": "take",
+   "args": [
+    "mug_2"
+   ]
+  },
+  "key": "take(mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_mug"
+  ],
+  "said": [
+   "You take the mug."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 154,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "mug_2"
+   ]
+  },
+  "key": "drop(mug)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "drop_mug",
+   "retcon": 0
+  },
+  "fired": [
+   "drop_mug"
+  ],
+  "said": [
+   "The mug hits the tiles and smashes, spilling its water across the floor."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 155,
+  "action": {
+   "verb": "take",
+   "args": [
+    "sponge"
+   ]
+  },
+  "key": "take(sponge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_sponge"
+  ],
+  "said": [
+   "Nothing happens: your hand is already full."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 156,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "phone",
+    "sponge"
+   ]
+  },
+  "key": "wipe_with(phone,sponge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_phone_with_sponge"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the sponge."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 157,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "sponge",
+    "sink"
+   ]
+  },
+  "key": "put_in(sponge,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_sponge_in_sink"
+  ],
+  "said": [
+   "Nothing happens: the sponge is not in your hand."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 158,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_microwave"
+  ],
+  "said": [
+   "The microwave hums and starts heating what is inside."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 159,
+  "action": {
+   "verb": "take",
+   "args": [
+    "sponge"
+   ]
+  },
+  "key": "take(sponge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_sponge"
+  ],
+  "said": [
+   "Nothing happens: your hand is already full."
+  ],
+  "unresolved": false
+ }
+]

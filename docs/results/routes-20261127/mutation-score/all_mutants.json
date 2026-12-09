@@ -1,0 +1,2277 @@
+[
+  {
+    "index": 0,
+    "class": "to_static",
+    "fault": "to_static(door)",
+    "target": "door",
+    "checklist": [
+      "door:hinge"
+    ],
+    "sequence_lazy": [
+      "10:turned:door"
+    ],
+    "sequence_settled": [
+      "10:turned:door"
+    ],
+    "relations": [],
+    "seconds": 11.224
+  },
+  {
+    "index": 1,
+    "class": "to_static",
+    "fault": "to_static(armchair)",
+    "target": "armchair",
+    "checklist": [
+      "armchair:movable"
+    ],
+    "sequence_lazy": [
+      "6:followed:armchair"
+    ],
+    "sequence_settled": [
+      "6:followed:armchair"
+    ],
+    "relations": [],
+    "seconds": 10.934
+  },
+  {
+    "index": 2,
+    "class": "to_static",
+    "fault": "to_static(armchair_cushion)",
+    "target": "armchair_cushion",
+    "checklist": [
+      "armchair:movable",
+      "armchair_cushion:movable",
+      "armchair_cushion:rests"
+    ],
+    "sequence_lazy": [
+      "6:followed:armchair"
+    ],
+    "sequence_settled": [
+      "6:followed:armchair"
+    ],
+    "relations": [
+      "immovable:armchair"
+    ],
+    "seconds": 10.531
+  },
+  {
+    "index": 3,
+    "class": "to_static",
+    "fault": "to_static(footstool)",
+    "target": "footstool",
+    "checklist": [
+      "footstool:movable",
+      "footstool:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 11.143
+  },
+  {
+    "index": 4,
+    "class": "to_static",
+    "fault": "to_static(coffee_table)",
+    "target": "coffee_table",
+    "checklist": [
+      "coffee_table:movable",
+      "coffee_table:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "11:followed:coffee_table"
+    ],
+    "sequence_settled": [
+      "11:followed:coffee_table"
+    ],
+    "relations": [],
+    "seconds": 9.754
+  },
+  {
+    "index": 5,
+    "class": "to_static",
+    "fault": "to_static(bowl)",
+    "target": "bowl",
+    "checklist": [
+      "bowl:movable",
+      "bowl:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "2:on:carafe",
+      "8:on:bowl",
+      "12:on:carafe",
+      "14:on:bowl"
+    ],
+    "sequence_settled": [
+      "2:on:carafe",
+      "8:on:bowl",
+      "14:on:bowl"
+    ],
+    "relations": [
+      "transport:coffee_table>carafe",
+      "reverse:coffee_table",
+      "reverse:wine_glass",
+      "lift:coffee_table"
+    ],
+    "seconds": 10.796
+  },
+  {
+    "index": 6,
+    "class": "to_static",
+    "fault": "to_static(carafe)",
+    "target": "carafe",
+    "checklist": [
+      "carafe:movable",
+      "carafe:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "1:on:bowl",
+      "9:upright:bowl",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "1:on:bowl"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass",
+      "reverse:coffee_table",
+      "lift:coffee_table"
+    ],
+    "seconds": 11.659
+  },
+  {
+    "index": 7,
+    "class": "to_static",
+    "fault": "to_static(wine_glass)",
+    "target": "wine_glass",
+    "checklist": [
+      "wine_glass:movable",
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "1:on:bowl",
+      "2:on:carafe",
+      "4:on:wine_glass",
+      "11:followed:coffee_table",
+      "12:on:carafe",
+      "13:on:wine_glass"
+    ],
+    "sequence_settled": [
+      "1:on:bowl",
+      "2:on:carafe",
+      "4:on:wine_glass",
+      "13:on:wine_glass"
+    ],
+    "relations": [
+      "transport:coffee_table>carafe",
+      "reverse:coffee_table",
+      "reverse:carafe",
+      "lift:coffee_table"
+    ],
+    "seconds": 10.701
+  },
+  {
+    "index": 8,
+    "class": "to_static",
+    "fault": "to_static(slipper_left)",
+    "target": "slipper_left",
+    "checklist": [
+      "slipper_left:movable",
+      "slipper_left:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 18.737
+  },
+  {
+    "index": 9,
+    "class": "to_static",
+    "fault": "to_static(slipper_right)",
+    "target": "slipper_right",
+    "checklist": [
+      "slipper_right:movable"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 17.936
+  },
+  {
+    "index": 10,
+    "class": "to_static",
+    "fault": "to_static(subwoofer)",
+    "target": "subwoofer",
+    "checklist": [
+      "subwoofer:movable",
+      "subwoofer:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 16.361
+  },
+  {
+    "index": 11,
+    "class": "to_static",
+    "fault": "to_static(tv)",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 16.301
+  },
+  {
+    "index": 12,
+    "class": "to_static",
+    "fault": "to_static(speaker_left)",
+    "target": "speaker_left",
+    "checklist": [
+      "speaker_left:movable"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 16.163
+  },
+  {
+    "index": 13,
+    "class": "to_static",
+    "fault": "to_static(speaker_right)",
+    "target": "speaker_right",
+    "checklist": [
+      "speaker_right:movable"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 15.831
+  },
+  {
+    "index": 14,
+    "class": "to_static",
+    "fault": "to_static(plant)",
+    "target": "plant",
+    "checklist": [
+      "plant:movable",
+      "plant:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 17.231
+  },
+  {
+    "index": 15,
+    "class": "to_static",
+    "fault": "to_static(piano_bench)",
+    "target": "piano_bench",
+    "checklist": [
+      "piano_bench:movable",
+      "piano_bench:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 19.008
+  },
+  {
+    "index": 16,
+    "class": "to_movable",
+    "fault": "to_movable(walls)",
+    "target": "walls",
+    "checklist": [
+      "walls:fixed"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "immovable:walls"
+    ],
+    "seconds": 23.857
+  },
+  {
+    "index": 17,
+    "class": "to_movable",
+    "fault": "to_movable(window)",
+    "target": "window",
+    "checklist": [
+      "window:fixed"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "immovable:window"
+    ],
+    "seconds": 18.374
+  },
+  {
+    "index": 18,
+    "class": "to_movable",
+    "fault": "to_movable(radiator)",
+    "target": "radiator",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:radiator"
+    ],
+    "seconds": 17.973
+  },
+  {
+    "index": 19,
+    "class": "to_movable",
+    "fault": "to_movable(cardboard_boxes)",
+    "target": "cardboard_boxes",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 17.309
+  },
+  {
+    "index": 20,
+    "class": "to_movable",
+    "fault": "to_movable(bay_window)",
+    "target": "bay_window",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 18.705
+  },
+  {
+    "index": 21,
+    "class": "to_movable",
+    "fault": "to_movable(alcove_shelves)",
+    "target": "alcove_shelves",
+    "checklist": [
+      "alcove_shelves:fixed"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "immovable:alcove_shelves"
+    ],
+    "seconds": 19.62
+  },
+  {
+    "index": 22,
+    "class": "to_movable",
+    "fault": "to_movable(fireplace)",
+    "target": "fireplace",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "immovable:fireplace"
+    ],
+    "seconds": 19.146
+  },
+  {
+    "index": 23,
+    "class": "to_movable",
+    "fault": "to_movable(rug_dark)",
+    "target": "rug_dark",
+    "checklist": [],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "1:on:bowl",
+      "2:on:carafe",
+      "4:on:wine_glass",
+      "12:on:carafe",
+      "13:on:wine_glass"
+    ],
+    "sequence_settled": [
+      "1:on:bowl",
+      "2:on:carafe",
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "rest:coffee_table",
+      "rest:bowl",
+      "rest:carafe",
+      "rest:wine_glass",
+      "transport:coffee_table>carafe",
+      "reverse:bowl",
+      "reverse:carafe",
+      "reverse:wine_glass",
+      "reverse:slipper_right",
+      "lift:carafe",
+      "lift:wine_glass"
+    ],
+    "seconds": 19.916
+  },
+  {
+    "index": 24,
+    "class": "to_movable",
+    "fault": "to_movable(rug_light)",
+    "target": "rug_light",
+    "checklist": [],
+    "sequence_lazy": [
+      "9:upright:bowl",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "transport:coffee_table>wine_glass",
+      "transport:rug_light>slipper_left",
+      "transport:rug_light>slipper_right",
+      "reverse:coffee_table",
+      "reverse:slipper_right",
+      "lift:footstool"
+    ],
+    "seconds": 23.198
+  },
+  {
+    "index": 25,
+    "class": "to_movable",
+    "fault": "to_movable(piano_rug)",
+    "target": "piano_rug",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "transport:piano_rug:stuck",
+      "immovable:piano_rug"
+    ],
+    "seconds": 22.882
+  },
+  {
+    "index": 26,
+    "class": "to_movable",
+    "fault": "to_movable(sofa)",
+    "target": "sofa",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "16:stayed:slipper_left"
+    ],
+    "relations": [],
+    "seconds": 21.095
+  },
+  {
+    "index": 27,
+    "class": "to_movable",
+    "fault": "to_movable(floor_lamp)",
+    "target": "floor_lamp",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 20.189
+  },
+  {
+    "index": 28,
+    "class": "to_movable",
+    "fault": "to_movable(tv_stand)",
+    "target": "tv_stand",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 21.736
+  },
+  {
+    "index": 29,
+    "class": "to_movable",
+    "fault": "to_movable(piano)",
+    "target": "piano",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 20.531
+  },
+  {
+    "index": 30,
+    "class": "merge",
+    "fault": "merge(armchair;into=\"floor\")",
+    "target": "armchair",
+    "checklist": [
+      "armchair:movable"
+    ],
+    "sequence_lazy": [
+      "6:followed:armchair",
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "sequence_settled": [
+      "6:followed:armchair",
+      "7:on:armchair_cushion",
+      "11:followed:coffee_table",
+      "15:on:armchair_cushion"
+    ],
+    "relations": [],
+    "seconds": 19.345
+  },
+  {
+    "index": 31,
+    "class": "merge",
+    "fault": "merge(armchair_cushion;into=\"armchair\")",
+    "target": "armchair_cushion",
+    "checklist": [
+      "armchair:movable",
+      "armchair_cushion:movable",
+      "armchair_cushion:rests"
+    ],
+    "sequence_lazy": [
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "sequence_settled": [
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "relations": [],
+    "seconds": 20.156
+  },
+  {
+    "index": 32,
+    "class": "merge",
+    "fault": "merge(footstool;into=\"rug_light\")",
+    "target": "footstool",
+    "checklist": [
+      "footstool:movable",
+      "footstool:rests"
+    ],
+    "sequence_lazy": [
+      "8:on:bowl",
+      "14:on:bowl"
+    ],
+    "sequence_settled": [
+      "8:on:bowl",
+      "14:on:bowl"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 21.174
+  },
+  {
+    "index": 33,
+    "class": "merge",
+    "fault": "merge(coffee_table;into=\"floor\")",
+    "target": "coffee_table",
+    "checklist": [
+      "coffee_table:movable",
+      "coffee_table:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "1:on:bowl",
+      "2:on:carafe",
+      "11:followed:coffee_table",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "1:on:bowl",
+      "2:on:carafe",
+      "11:followed:coffee_table"
+    ],
+    "relations": [],
+    "seconds": 19.207
+  },
+  {
+    "index": 34,
+    "class": "merge",
+    "fault": "merge(bowl;into=\"coffee_table\")",
+    "target": "bowl",
+    "checklist": [
+      "coffee_table:movable",
+      "bowl:movable",
+      "coffee_table:rests",
+      "bowl:rests"
+    ],
+    "sequence_lazy": [
+      "1:on:bowl"
+    ],
+    "sequence_settled": [
+      "1:on:bowl"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 19.546
+  },
+  {
+    "index": 35,
+    "class": "merge",
+    "fault": "merge(carafe;into=\"coffee_table\")",
+    "target": "carafe",
+    "checklist": [
+      "coffee_table:movable",
+      "carafe:movable",
+      "coffee_table:rests",
+      "carafe:rests"
+    ],
+    "sequence_lazy": [
+      "2:on:carafe",
+      "4:on:wine_glass",
+      "9:upright:bowl",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "2:on:carafe"
+    ],
+    "relations": [
+      "reverse:coffee_table",
+      "reverse:bowl"
+    ],
+    "seconds": 19.592
+  },
+  {
+    "index": 36,
+    "class": "merge",
+    "fault": "merge(wine_glass;into=\"coffee_table\")",
+    "target": "wine_glass",
+    "checklist": [
+      "coffee_table:movable",
+      "wine_glass:movable",
+      "coffee_table:rests",
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 20.285
+  },
+  {
+    "index": 37,
+    "class": "merge",
+    "fault": "merge(slipper_left;into=\"rug_light\")",
+    "target": "slipper_left",
+    "checklist": [
+      "slipper_left:movable",
+      "slipper_left:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 22.151
+  },
+  {
+    "index": 38,
+    "class": "merge",
+    "fault": "merge(slipper_right;into=\"rug_light\")",
+    "target": "slipper_right",
+    "checklist": [
+      "slipper_right:movable"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 22.505
+  },
+  {
+    "index": 39,
+    "class": "merge",
+    "fault": "merge(subwoofer;into=\"floor\")",
+    "target": "subwoofer",
+    "checklist": [
+      "subwoofer:movable",
+      "subwoofer:rests"
+    ],
+    "sequence_lazy": [
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:speaker_left"
+    ],
+    "seconds": 20.063
+  },
+  {
+    "index": 40,
+    "class": "merge",
+    "fault": "merge(tv;into=\"tv_stand\")",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 20.655
+  },
+  {
+    "index": 41,
+    "class": "merge",
+    "fault": "merge(speaker_left;into=\"floor\")",
+    "target": "speaker_left",
+    "checklist": [
+      "speaker_left:movable"
+    ],
+    "sequence_lazy": [
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 19.239
+  },
+  {
+    "index": 42,
+    "class": "merge",
+    "fault": "merge(speaker_right;into=\"floor\")",
+    "target": "speaker_right",
+    "checklist": [
+      "speaker_right:movable"
+    ],
+    "sequence_lazy": [
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 20.153
+  },
+  {
+    "index": 43,
+    "class": "merge",
+    "fault": "merge(plant;into=\"floor\")",
+    "target": "plant",
+    "checklist": [
+      "plant:movable",
+      "plant:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 19.869
+  },
+  {
+    "index": 44,
+    "class": "merge",
+    "fault": "merge(piano_bench;into=\"piano_rug\")",
+    "target": "piano_bench",
+    "checklist": [
+      "piano_bench:movable",
+      "piano_bench:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 23.417
+  },
+  {
+    "index": 45,
+    "class": "split",
+    "fault": "split(door)",
+    "target": "door",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:door__piece",
+      "reverse:door__piece",
+      "lift:door__piece"
+    ],
+    "seconds": 22.107
+  },
+  {
+    "index": 46,
+    "class": "split",
+    "fault": "split(armchair)",
+    "target": "armchair",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:armchair__piece",
+      "transport:armchair>armchair_cushion",
+      "reverse:armchair__piece",
+      "lift:armchair__piece"
+    ],
+    "seconds": 20.9
+  },
+  {
+    "index": 47,
+    "class": "split",
+    "fault": "split(armchair_cushion)",
+    "target": "armchair_cushion",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 20.32
+  },
+  {
+    "index": 48,
+    "class": "split",
+    "fault": "split(footstool)",
+    "target": "footstool",
+    "checklist": [],
+    "sequence_lazy": [
+      "8:on:bowl",
+      "14:on:bowl"
+    ],
+    "sequence_settled": [
+      "8:on:bowl",
+      "14:on:bowl"
+    ],
+    "relations": [],
+    "seconds": 22.877
+  },
+  {
+    "index": 49,
+    "class": "split",
+    "fault": "split(coffee_table)",
+    "target": "coffee_table",
+    "checklist": [],
+    "sequence_lazy": [
+      "9:upright:bowl",
+      "11:followed:coffee_table",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "rest:coffee_table__piece",
+      "reverse:wine_glass",
+      "lift:coffee_table__piece"
+    ],
+    "seconds": 24.342
+  },
+  {
+    "index": 50,
+    "class": "split",
+    "fault": "split(bowl)",
+    "target": "bowl",
+    "checklist": [],
+    "sequence_lazy": [
+      "1:on:bowl",
+      "2:on:carafe",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "4:on:wine_glass",
+      "13:on:wine_glass"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass",
+      "reverse:coffee_table"
+    ],
+    "seconds": 25.24
+  },
+  {
+    "index": 51,
+    "class": "split",
+    "fault": "split(carafe)",
+    "target": "carafe",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:coffee_table"
+    ],
+    "seconds": 23.257
+  },
+  {
+    "index": 52,
+    "class": "split",
+    "fault": "split(slipper_left)",
+    "target": "slipper_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:slipper_left__piece",
+      "transport:slipper_left>slipper_left__piece",
+      "reverse:slipper_left__piece"
+    ],
+    "seconds": 24.086
+  },
+  {
+    "index": 53,
+    "class": "split",
+    "fault": "split(slipper_right)",
+    "target": "slipper_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 21.852
+  },
+  {
+    "index": 54,
+    "class": "split",
+    "fault": "split(tv)",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "transport:tv>tv__piece",
+      "reverse:speaker_left",
+      "lift:tv"
+    ],
+    "seconds": 25.879
+  },
+  {
+    "index": 55,
+    "class": "split",
+    "fault": "split(speaker_left)",
+    "target": "speaker_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:speaker_left__piece",
+      "transport:speaker_left>speaker_left__piece",
+      "reverse:speaker_left",
+      "reverse:speaker_left__piece",
+      "lift:speaker_left__piece"
+    ],
+    "seconds": 23.41
+  },
+  {
+    "index": 56,
+    "class": "split",
+    "fault": "split(speaker_right)",
+    "target": "speaker_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "transport:speaker_right>speaker_right__piece",
+      "reverse:speaker_right__piece"
+    ],
+    "seconds": 43.535
+  },
+  {
+    "index": 57,
+    "class": "split",
+    "fault": "split(plant)",
+    "target": "plant",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "lift:plant__piece"
+    ],
+    "seconds": 22.922
+  },
+  {
+    "index": 58,
+    "class": "split",
+    "fault": "split(piano_bench)",
+    "target": "piano_bench",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:piano_bench__piece",
+      "lift:piano_bench__piece"
+    ],
+    "seconds": 22.169
+  },
+  {
+    "index": 59,
+    "class": "float",
+    "fault": "shift(armchair;by=[0,0.15,0])",
+    "target": "armchair",
+    "checklist": [
+      "armchair_cushion:rests"
+    ],
+    "sequence_lazy": [
+      "9:upright:bowl",
+      "12:on:carafe",
+      "21:stayed:plant"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "rest:armchair"
+    ],
+    "seconds": 21.781
+  },
+  {
+    "index": 60,
+    "class": "float",
+    "fault": "shift(armchair_cushion;by=[0,0.15,0])",
+    "target": "armchair_cushion",
+    "checklist": [
+      "armchair_cushion:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:armchair_cushion",
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 29.925
+  },
+  {
+    "index": 61,
+    "class": "float",
+    "fault": "shift(footstool;by=[0,0.15,0])",
+    "target": "footstool",
+    "checklist": [
+      "footstool:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:footstool",
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 25.068
+  },
+  {
+    "index": 62,
+    "class": "float",
+    "fault": "shift(coffee_table;by=[0,0.15,0])",
+    "target": "coffee_table",
+    "checklist": [
+      "coffee_table:movable",
+      "bowl:movable",
+      "coffee_table:rests",
+      "bowl:rests",
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [
+      "1:on:bowl",
+      "2:on:carafe",
+      "11:followed:coffee_table",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "1:on:bowl",
+      "2:on:carafe",
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "rest:coffee_table",
+      "rest:bowl",
+      "rest:carafe",
+      "rest:wine_glass",
+      "reverse:bowl",
+      "reverse:wine_glass",
+      "lift:bowl",
+      "lift:carafe",
+      "lift:wine_glass"
+    ],
+    "seconds": 38.919
+  },
+  {
+    "index": 63,
+    "class": "float",
+    "fault": "shift(bowl;by=[0,0.15,0])",
+    "target": "bowl",
+    "checklist": [
+      "coffee_table:movable",
+      "bowl:movable",
+      "coffee_table:rests",
+      "bowl:rests"
+    ],
+    "sequence_lazy": [
+      "1:on:bowl",
+      "9:upright:bowl",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "1:on:bowl"
+    ],
+    "relations": [
+      "rest:bowl",
+      "transport:coffee_table>wine_glass",
+      "reverse:bowl",
+      "reverse:wine_glass"
+    ],
+    "seconds": 25.738
+  },
+  {
+    "index": 64,
+    "class": "float",
+    "fault": "shift(carafe;by=[0,0.15,0])",
+    "target": "carafe",
+    "checklist": [
+      "bowl:movable",
+      "carafe:movable",
+      "bowl:rests",
+      "carafe:rests"
+    ],
+    "sequence_lazy": [
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "rest:carafe",
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 48.635
+  },
+  {
+    "index": 65,
+    "class": "float",
+    "fault": "shift(wine_glass;by=[0,0.15,0])",
+    "target": "wine_glass",
+    "checklist": [
+      "bowl:movable",
+      "wine_glass:movable",
+      "bowl:rests",
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [
+      "13:on:wine_glass"
+    ],
+    "sequence_settled": [
+      "13:on:wine_glass"
+    ],
+    "relations": [
+      "rest:wine_glass",
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 41.591
+  },
+  {
+    "index": 66,
+    "class": "float",
+    "fault": "shift(slipper_left;by=[0,0.15,0])",
+    "target": "slipper_left",
+    "checklist": [
+      "slipper_left:movable",
+      "slipper_left:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "17:stayed:slipper_right"
+    ],
+    "relations": [
+      "rest:slipper_left"
+    ],
+    "seconds": 50.402
+  },
+  {
+    "index": 67,
+    "class": "float",
+    "fault": "shift(slipper_right;by=[0,0.15,0])",
+    "target": "slipper_right",
+    "checklist": [
+      "slipper_right:movable"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:slipper_right"
+    ],
+    "seconds": 48.262
+  },
+  {
+    "index": 68,
+    "class": "float",
+    "fault": "shift(subwoofer;by=[0,0.15,0])",
+    "target": "subwoofer",
+    "checklist": [
+      "subwoofer:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:subwoofer"
+    ],
+    "seconds": 51.988
+  },
+  {
+    "index": 69,
+    "class": "float",
+    "fault": "shift(tv;by=[0,0.15,0])",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:tv"
+    ],
+    "seconds": 46.931
+  },
+  {
+    "index": 70,
+    "class": "float",
+    "fault": "shift(speaker_left;by=[0,0.15,0])",
+    "target": "speaker_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:speaker_left"
+    ],
+    "seconds": 48.062
+  },
+  {
+    "index": 71,
+    "class": "float",
+    "fault": "shift(speaker_right;by=[0,0.15,0])",
+    "target": "speaker_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:speaker_right"
+    ],
+    "seconds": 42.4
+  },
+  {
+    "index": 72,
+    "class": "float",
+    "fault": "shift(plant;by=[0,0.15,0])",
+    "target": "plant",
+    "checklist": [
+      "plant:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:plant"
+    ],
+    "seconds": 49.014
+  },
+  {
+    "index": 73,
+    "class": "float",
+    "fault": "shift(piano_bench;by=[0,0.15,0])",
+    "target": "piano_bench",
+    "checklist": [
+      "piano_bench:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:piano_bench"
+    ],
+    "seconds": 46.243
+  },
+  {
+    "index": 74,
+    "class": "sink",
+    "fault": "shift(armchair;by=[0,-0.04,0])",
+    "target": "armchair",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 44.809
+  },
+  {
+    "index": 75,
+    "class": "sink",
+    "fault": "shift(armchair_cushion;by=[0,-0.04,0])",
+    "target": "armchair_cushion",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 45.741
+  },
+  {
+    "index": 76,
+    "class": "sink",
+    "fault": "shift(footstool;by=[0,-0.04,0])",
+    "target": "footstool",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 41.469
+  },
+  {
+    "index": 77,
+    "class": "sink",
+    "fault": "shift(coffee_table;by=[0,-0.04,0])",
+    "target": "coffee_table",
+    "checklist": [
+      "coffee_table:movable",
+      "bowl:movable",
+      "coffee_table:rests",
+      "bowl:rests"
+    ],
+    "sequence_lazy": [
+      "2:on:carafe",
+      "9:upright:bowl",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "1:on:bowl",
+      "2:on:carafe"
+    ],
+    "relations": [
+      "rest:coffee_table",
+      "rest:bowl",
+      "rest:carafe",
+      "rest:wine_glass",
+      "reverse:bowl",
+      "reverse:carafe",
+      "reverse:wine_glass",
+      "lift:coffee_table",
+      "lift:bowl",
+      "lift:carafe",
+      "lift:wine_glass"
+    ],
+    "seconds": 36.954
+  },
+  {
+    "index": 78,
+    "class": "sink",
+    "fault": "shift(bowl;by=[0,-0.04,0])",
+    "target": "bowl",
+    "checklist": [
+      "coffee_table:movable",
+      "bowl:movable",
+      "coffee_table:rests",
+      "bowl:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "1:on:bowl",
+      "2:on:carafe",
+      "11:followed:coffee_table",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "2:on:carafe",
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass"
+    ],
+    "seconds": 36.47
+  },
+  {
+    "index": 79,
+    "class": "sink",
+    "fault": "shift(carafe;by=[0,-0.04,0])",
+    "target": "carafe",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass",
+      "lift:carafe"
+    ],
+    "seconds": 37.376
+  },
+  {
+    "index": 80,
+    "class": "sink",
+    "fault": "shift(wine_glass;by=[0,-0.04,0])",
+    "target": "wine_glass",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "transport:coffee_table>wine_glass",
+      "lift:coffee_table"
+    ],
+    "seconds": 48.404
+  },
+  {
+    "index": 81,
+    "class": "sink",
+    "fault": "shift(slipper_left;by=[0,-0.04,0])",
+    "target": "slipper_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 47.632
+  },
+  {
+    "index": 82,
+    "class": "sink",
+    "fault": "shift(slipper_right;by=[0,-0.04,0])",
+    "target": "slipper_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:slipper_right",
+      "lift:slipper_right"
+    ],
+    "seconds": 46.527
+  },
+  {
+    "index": 83,
+    "class": "sink",
+    "fault": "shift(subwoofer;by=[0,-0.04,0])",
+    "target": "subwoofer",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 46.87
+  },
+  {
+    "index": 84,
+    "class": "sink",
+    "fault": "shift(tv;by=[0,-0.04,0])",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "immovable:tv"
+    ],
+    "seconds": 50.513
+  },
+  {
+    "index": 85,
+    "class": "sink",
+    "fault": "shift(speaker_left;by=[0,-0.04,0])",
+    "target": "speaker_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 42.497
+  },
+  {
+    "index": 86,
+    "class": "sink",
+    "fault": "shift(speaker_right;by=[0,-0.04,0])",
+    "target": "speaker_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 46.274
+  },
+  {
+    "index": 87,
+    "class": "sink",
+    "fault": "shift(plant;by=[0,-0.04,0])",
+    "target": "plant",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 40.539
+  },
+  {
+    "index": 88,
+    "class": "sink",
+    "fault": "shift(piano_bench;by=[0,-0.04,0])",
+    "target": "piano_bench",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 47.926
+  },
+  {
+    "index": 89,
+    "class": "displace",
+    "fault": "shift(armchair;by=[0.2,0,0.2])",
+    "target": "armchair",
+    "checklist": [
+      "armchair_cushion:rests"
+    ],
+    "sequence_lazy": [
+      "7:on:armchair_cushion",
+      "9:upright:bowl",
+      "12:on:carafe",
+      "15:on:armchair_cushion",
+      "18:stayed:subwoofer"
+    ],
+    "sequence_settled": [
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion",
+      "18:stayed:subwoofer"
+    ],
+    "relations": [
+      "rest:armchair_cushion",
+      "transport:coffee_table>wine_glass",
+      "reverse:armchair_cushion",
+      "reverse:wine_glass",
+      "lift:armchair_cushion"
+    ],
+    "seconds": 43.826
+  },
+  {
+    "index": 90,
+    "class": "displace",
+    "fault": "shift(armchair_cushion;by=[0.2,0,0.2])",
+    "target": "armchair_cushion",
+    "checklist": [
+      "armchair:movable",
+      "armchair_cushion:movable",
+      "armchair_cushion:rests"
+    ],
+    "sequence_lazy": [
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "sequence_settled": [
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "relations": [
+      "rest:armchair_cushion",
+      "transport:armchair>armchair_cushion",
+      "transport:coffee_table>wine_glass",
+      "reverse:armchair_cushion",
+      "lift:armchair_cushion"
+    ],
+    "seconds": 47.634
+  },
+  {
+    "index": 91,
+    "class": "displace",
+    "fault": "shift(footstool;by=[0.2,0,0.2])",
+    "target": "footstool",
+    "checklist": [],
+    "sequence_lazy": [
+      "9:upright:bowl",
+      "11:followed:coffee_table",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 49.575
+  },
+  {
+    "index": 92,
+    "class": "displace",
+    "fault": "shift(coffee_table;by=[0.2,0,0.2])",
+    "target": "coffee_table",
+    "checklist": [
+      "coffee_table:movable",
+      "bowl:movable",
+      "coffee_table:rests",
+      "bowl:rests",
+      "carafe:rests",
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "1:on:bowl",
+      "2:on:carafe",
+      "9:upright:bowl",
+      "11:followed:coffee_table",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "1:on:bowl",
+      "2:on:carafe",
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "rest:bowl",
+      "rest:carafe",
+      "rest:wine_glass",
+      "reverse:bowl",
+      "reverse:carafe",
+      "lift:bowl",
+      "lift:carafe"
+    ],
+    "seconds": 45.845
+  },
+  {
+    "index": 93,
+    "class": "displace",
+    "fault": "shift(bowl;by=[0.2,0,0.2])",
+    "target": "bowl",
+    "checklist": [
+      "coffee_table:movable",
+      "bowl:movable",
+      "coffee_table:rests",
+      "bowl:rests"
+    ],
+    "sequence_lazy": [
+      "1:on:bowl"
+    ],
+    "sequence_settled": [
+      "1:on:bowl"
+    ],
+    "relations": [
+      "transport:coffee_table>wine_glass",
+      "lift:bowl"
+    ],
+    "seconds": 40.939
+  },
+  {
+    "index": 94,
+    "class": "displace",
+    "fault": "shift(carafe;by=[0.2,0,0.2])",
+    "target": "carafe",
+    "checklist": [
+      "bowl:movable",
+      "carafe:movable",
+      "bowl:rests",
+      "carafe:rests"
+    ],
+    "sequence_lazy": [
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "rest:carafe",
+      "reverse:coffee_table"
+    ],
+    "seconds": 43.255
+  },
+  {
+    "index": 95,
+    "class": "displace",
+    "fault": "shift(wine_glass;by=[0.2,0,0.2])",
+    "target": "wine_glass",
+    "checklist": [
+      "bowl:movable",
+      "wine_glass:movable",
+      "bowl:rests",
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [
+      "13:on:wine_glass"
+    ],
+    "sequence_settled": [
+      "13:on:wine_glass"
+    ],
+    "relations": [
+      "reverse:coffee_table",
+      "lift:bowl"
+    ],
+    "seconds": 49.819
+  },
+  {
+    "index": 96,
+    "class": "displace",
+    "fault": "shift(slipper_left;by=[0.2,0,0.2])",
+    "target": "slipper_left",
+    "checklist": [
+      "slipper_left:movable",
+      "slipper_left:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "11:followed:coffee_table"
+    ],
+    "relations": [
+      "lift:slipper_left"
+    ],
+    "seconds": 39.195
+  },
+  {
+    "index": 97,
+    "class": "displace",
+    "fault": "shift(slipper_right;by=[0.2,0,0.2])",
+    "target": "slipper_right",
+    "checklist": [
+      "slipper_right:movable"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 38.548
+  },
+  {
+    "index": 98,
+    "class": "displace",
+    "fault": "shift(subwoofer;by=[0.2,0,0.2])",
+    "target": "subwoofer",
+    "checklist": [
+      "subwoofer:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:subwoofer"
+    ],
+    "seconds": 51.004
+  },
+  {
+    "index": 99,
+    "class": "displace",
+    "fault": "shift(tv;by=[0.2,0,0.2])",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:tv",
+      "immovable:tv"
+    ],
+    "seconds": 40.988
+  },
+  {
+    "index": 100,
+    "class": "displace",
+    "fault": "shift(speaker_left;by=[0.2,0,0.2])",
+    "target": "speaker_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:tv",
+      "rest:speaker_left"
+    ],
+    "seconds": 50.852
+  },
+  {
+    "index": 101,
+    "class": "displace",
+    "fault": "shift(speaker_right;by=[0.2,0,0.2])",
+    "target": "speaker_right",
+    "checklist": [
+      "plant:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:speaker_right",
+      "rest:plant",
+      "reverse:speaker_right",
+      "reverse:plant"
+    ],
+    "seconds": 53.154
+  },
+  {
+    "index": 102,
+    "class": "displace",
+    "fault": "shift(plant;by=[0.2,0,0.2])",
+    "target": "plant",
+    "checklist": [
+      "plant:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "21:stayed:plant"
+    ],
+    "relations": [
+      "rest:plant",
+      "rest:piano_bench",
+      "reverse:plant",
+      "immovable:piano_bench"
+    ],
+    "seconds": 49.696
+  },
+  {
+    "index": 103,
+    "class": "displace",
+    "fault": "shift(piano_bench;by=[0.2,0,0.2])",
+    "target": "piano_bench",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 46.272
+  },
+  {
+    "index": 104,
+    "class": "tilt",
+    "fault": "tilt(armchair;deg=25)",
+    "target": "armchair",
+    "checklist": [
+      "armchair_cushion:rests"
+    ],
+    "sequence_lazy": [
+      "6:followed:armchair",
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "sequence_settled": [
+      "6:followed:armchair",
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "relations": [
+      "rest:armchair",
+      "rest:armchair_cushion",
+      "transport:armchair:stuck",
+      "transport:coffee_table>wine_glass",
+      "immovable:armchair",
+      "immovable:armchair_cushion",
+      "lift:armchair_cushion"
+    ],
+    "seconds": 50.016
+  },
+  {
+    "index": 105,
+    "class": "tilt",
+    "fault": "tilt(armchair_cushion;deg=25)",
+    "target": "armchair_cushion",
+    "checklist": [],
+    "sequence_lazy": [
+      "7:on:armchair_cushion",
+      "15:on:armchair_cushion"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "rest:armchair_cushion"
+    ],
+    "seconds": 42.514
+  },
+  {
+    "index": 106,
+    "class": "tilt",
+    "fault": "tilt(footstool;deg=25)",
+    "target": "footstool",
+    "checklist": [
+      "footstool:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:footstool"
+    ],
+    "seconds": 44.807
+  },
+  {
+    "index": 107,
+    "class": "tilt",
+    "fault": "tilt(coffee_table;deg=25)",
+    "target": "coffee_table",
+    "checklist": [
+      "coffee_table:rests",
+      "bowl:rests",
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [
+      "0:followed:coffee_table",
+      "1:on:bowl",
+      "2:on:carafe",
+      "9:upright:bowl",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [
+      "1:on:bowl",
+      "2:on:carafe"
+    ],
+    "relations": [
+      "rest:coffee_table",
+      "rest:bowl",
+      "rest:carafe",
+      "rest:wine_glass",
+      "reverse:bowl",
+      "reverse:carafe",
+      "reverse:wine_glass",
+      "lift:bowl",
+      "lift:carafe",
+      "lift:wine_glass"
+    ],
+    "seconds": 53.063
+  },
+  {
+    "index": 108,
+    "class": "tilt",
+    "fault": "tilt(bowl;deg=25)",
+    "target": "bowl",
+    "checklist": [
+      "bowl:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:bowl"
+    ],
+    "seconds": 46.393
+  },
+  {
+    "index": 109,
+    "class": "tilt",
+    "fault": "tilt(carafe;deg=25)",
+    "target": "carafe",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:coffee_table",
+      "reverse:carafe",
+      "lift:carafe"
+    ],
+    "seconds": 46.798
+  },
+  {
+    "index": 110,
+    "class": "tilt",
+    "fault": "tilt(wine_glass;deg=25)",
+    "target": "wine_glass",
+    "checklist": [
+      "wine_glass:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:wine_glass"
+    ],
+    "seconds": 40.212
+  },
+  {
+    "index": 111,
+    "class": "tilt",
+    "fault": "tilt(slipper_left;deg=25)",
+    "target": "slipper_left",
+    "checklist": [
+      "slipper_left:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:slipper_left"
+    ],
+    "seconds": 48.057
+  },
+  {
+    "index": 112,
+    "class": "tilt",
+    "fault": "tilt(slipper_right;deg=25)",
+    "target": "slipper_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:slipper_right"
+    ],
+    "seconds": 47.612
+  },
+  {
+    "index": 113,
+    "class": "tilt",
+    "fault": "tilt(subwoofer;deg=25)",
+    "target": "subwoofer",
+    "checklist": [
+      "subwoofer:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:subwoofer"
+    ],
+    "seconds": 45.158
+  },
+  {
+    "index": 114,
+    "class": "tilt",
+    "fault": "tilt(tv;deg=25)",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:tv",
+      "immovable:tv",
+      "reverse:speaker_right"
+    ],
+    "seconds": 45.938
+  },
+  {
+    "index": 115,
+    "class": "tilt",
+    "fault": "tilt(speaker_left;deg=25)",
+    "target": "speaker_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:speaker_left"
+    ],
+    "seconds": 40.05
+  },
+  {
+    "index": 116,
+    "class": "tilt",
+    "fault": "tilt(speaker_right;deg=25)",
+    "target": "speaker_right",
+    "checklist": [
+      "plant:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:speaker_right",
+      "rest:plant",
+      "immovable:speaker_right",
+      "reverse:plant"
+    ],
+    "seconds": 63.475
+  },
+  {
+    "index": 117,
+    "class": "tilt",
+    "fault": "tilt(plant;deg=25)",
+    "target": "plant",
+    "checklist": [
+      "plant:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "21:stayed:plant"
+    ],
+    "relations": [
+      "rest:plant",
+      "reverse:plant"
+    ],
+    "seconds": 48.944
+  },
+  {
+    "index": 118,
+    "class": "tilt",
+    "fault": "tilt(piano_bench;deg=25)",
+    "target": "piano_bench",
+    "checklist": [
+      "piano_bench:rests"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "rest:piano_bench",
+      "reverse:piano_bench"
+    ],
+    "seconds": 43.275
+  },
+  {
+    "index": 119,
+    "class": "mass",
+    "fault": "mass(armchair;factor=100)",
+    "target": "armchair",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 44.254
+  },
+  {
+    "index": 120,
+    "class": "mass",
+    "fault": "mass(armchair_cushion;factor=100)",
+    "target": "armchair_cushion",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 41.668
+  },
+  {
+    "index": 121,
+    "class": "mass",
+    "fault": "mass(footstool;factor=100)",
+    "target": "footstool",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 43.566
+  },
+  {
+    "index": 122,
+    "class": "mass",
+    "fault": "mass(coffee_table;factor=100)",
+    "target": "coffee_table",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 35.374
+  },
+  {
+    "index": 123,
+    "class": "mass",
+    "fault": "mass(bowl;factor=100)",
+    "target": "bowl",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 50.032
+  },
+  {
+    "index": 124,
+    "class": "mass",
+    "fault": "mass(carafe;factor=100)",
+    "target": "carafe",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 43.073
+  },
+  {
+    "index": 125,
+    "class": "mass",
+    "fault": "mass(wine_glass;factor=100)",
+    "target": "wine_glass",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 45.192
+  },
+  {
+    "index": 126,
+    "class": "mass",
+    "fault": "mass(slipper_left;factor=100)",
+    "target": "slipper_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 37.982
+  },
+  {
+    "index": 127,
+    "class": "mass",
+    "fault": "mass(slipper_right;factor=100)",
+    "target": "slipper_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 47.586
+  },
+  {
+    "index": 128,
+    "class": "mass",
+    "fault": "mass(subwoofer;factor=100)",
+    "target": "subwoofer",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 28.03
+  },
+  {
+    "index": 129,
+    "class": "mass",
+    "fault": "mass(tv;factor=100)",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 44.907
+  },
+  {
+    "index": 130,
+    "class": "mass",
+    "fault": "mass(speaker_left;factor=100)",
+    "target": "speaker_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 41.292
+  },
+  {
+    "index": 131,
+    "class": "mass",
+    "fault": "mass(speaker_right;factor=100)",
+    "target": "speaker_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 40.521
+  },
+  {
+    "index": 132,
+    "class": "mass",
+    "fault": "mass(plant;factor=100)",
+    "target": "plant",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 27.187
+  },
+  {
+    "index": 133,
+    "class": "mass",
+    "fault": "mass(piano_bench;factor=100)",
+    "target": "piano_bench",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 39.625
+  },
+  {
+    "index": 134,
+    "class": "hinge_free",
+    "fault": "hinge_free(door)",
+    "target": "door",
+    "checklist": [
+      "door:hinge"
+    ],
+    "sequence_lazy": [
+      "crash"
+    ],
+    "sequence_settled": [
+      "crash"
+    ],
+    "relations": [],
+    "seconds": 5.234
+  },
+  {
+    "index": 135,
+    "class": "hinge_axis",
+    "fault": "hinge_axis(door)",
+    "target": "door",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [
+      "10:turned:door"
+    ],
+    "relations": [
+      "hinge-range:door",
+      "hinge-attached:door"
+    ],
+    "seconds": 40.055
+  },
+  {
+    "index": 136,
+    "class": "hinge_limit_tight",
+    "fault": "hinge_limit(door;limit=[-0.2,0.3])",
+    "target": "door",
+    "checklist": [],
+    "sequence_lazy": [
+      "10:turned:door"
+    ],
+    "sequence_settled": [
+      "10:turned:door"
+    ],
+    "relations": [],
+    "seconds": 14.994
+  },
+  {
+    "index": 137,
+    "class": "hinge_limit_none",
+    "fault": "hinge_limit(door;limit=[-3.1,3.1])",
+    "target": "door",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "hinge-range:door",
+      "hinge-attached:door"
+    ],
+    "seconds": 29.987
+  },
+  {
+    "index": 138,
+    "class": "hinge_pivot",
+    "fault": "hinge_pivot(door;by=[0.6,0,0])",
+    "target": "door",
+    "checklist": [
+      "door:hinge"
+    ],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "hinge-range:door",
+      "hinge-attached:door"
+    ],
+    "seconds": 25.498
+  }
+]

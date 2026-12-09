@@ -1,0 +1,3627 @@
+[
+  {
+    "index": 0,
+    "level": "state",
+    "fault": "shift(armchair;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.014163495510303414,
+      "mismatch": 0.087473879730671
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "shift(armchair;by=[0.11405549154052746,0.013963489822251485,0.11254595818369799])",
+      "shift(armchair_cushion;by=[0.0696037739765091,0.0684351882132581,0.09822134226335617])",
+      "split(slipper_left)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.006060789736446728,
+      "mismatch": 0.06100534014395171
+    },
+    "implicated": [
+      "carafe",
+      "armchair_cushion",
+      "bowl",
+      "slipper_right",
+      "coffee_table",
+      "slipper_left"
+    ],
+    "rollouts": 42,
+    "held_none": {
+      "mean_m": 0.036186593900771676,
+      "mismatch": 0.09234966333875087
+    },
+    "held_state": {
+      "mean_m": 0.032544748656176195,
+      "mismatch": 0.1037264917576039
+    },
+    "held_chosen": {
+      "mean_m": 0.024903631835164152,
+      "mismatch": 0.07476201532389135
+    },
+    "seconds": 64.227
+  },
+  {
+    "index": 8,
+    "level": "state",
+    "fault": "shift(slipper_right;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0014388975901855144,
+      "mismatch": 0.015498026468539587
+    },
+    "chosen_level": "state",
+    "chosen_edit": [
+      "shift(slipper_right;by=[0.12005894074448338,0.000031301853913904644,0.08000263460614336])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.00017795241281361307,
+      "mismatch": 0.0033085674483399117
+    },
+    "implicated": [
+      "slipper_right"
+    ],
+    "rollouts": 9,
+    "held_none": {
+      "mean_m": 0.01756886147799637,
+      "mismatch": 0.06025075458555839
+    },
+    "held_state": {
+      "mean_m": 0.000010432808098411188,
+      "mismatch": 0
+    },
+    "held_chosen": {
+      "mean_m": 0.000010432808098411188,
+      "mismatch": 0
+    },
+    "seconds": 24.921
+  },
+  {
+    "index": 16,
+    "level": "parameter",
+    "fault": "friction(armchair_cushion;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.005735856315771365,
+      "mismatch": 0.04486881820292547
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.005735856315771365,
+      "mismatch": 0.04486881820292547
+    },
+    "implicated": [
+      "footstool",
+      "armchair_cushion",
+      "speaker_right",
+      "piano_bench",
+      "plant"
+    ],
+    "rollouts": 32,
+    "held_none": {
+      "mean_m": 0.028093006464644115,
+      "mismatch": 0.0599024843278384
+    },
+    "held_state": {
+      "mean_m": 0.028093006464644115,
+      "mismatch": 0.0599024843278384
+    },
+    "held_chosen": {
+      "mean_m": 0.028093006464644115,
+      "mismatch": 0.0599024843278384
+    },
+    "seconds": 69.433
+  },
+  {
+    "index": 24,
+    "level": "parameter",
+    "fault": "friction(subwoofer;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0024963406983571465,
+      "mismatch": 0.0175296029719062
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(subwoofer;value=0.02)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0003764101948278154,
+      "mismatch": 0.0008706756442999768
+    },
+    "implicated": [
+      "armchair_cushion",
+      "footstool",
+      "armchair",
+      "subwoofer"
+    ],
+    "rollouts": 26,
+    "held_none": {
+      "mean_m": 0.00045285690830549306,
+      "mismatch": 0.006268864638959833
+    },
+    "held_state": {
+      "mean_m": 0.00045285690830549306,
+      "mismatch": 0.006268864638959833
+    },
+    "held_chosen": {
+      "mean_m": 0.00024391786844382409,
+      "mismatch": 0.005630369166473183
+    },
+    "seconds": 59.633
+  },
+  {
+    "index": 32,
+    "level": "structure",
+    "fault": "to_static(armchair)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.014810100617292208,
+      "mismatch": 0.04556535871836545
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(armchair)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "slipper_right",
+      "armchair",
+      "footstool",
+      "slipper_left"
+    ],
+    "rollouts": 33,
+    "held_none": {
+      "mean_m": 0.0369637822771701,
+      "mismatch": 0.08178546552124448
+    },
+    "held_state": {
+      "mean_m": 0.0369637822771701,
+      "mismatch": 0.08178546552124448
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 62.944
+  },
+  {
+    "index": 40,
+    "level": "structure",
+    "fault": "to_static(slipper_right)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00256990922836691,
+      "mismatch": 0.006965405154399814
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(slipper_right)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "slipper_right",
+      "slipper_left"
+    ],
+    "rollouts": 14,
+    "held_none": {
+      "mean_m": 0.0370661191042432,
+      "mismatch": 0.11545159043417692
+    },
+    "held_state": {
+      "mean_m": 0.0370661191042432,
+      "mismatch": 0.11545159043417692
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 29.519
+  },
+  {
+    "index": 48,
+    "level": "structure",
+    "fault": "to_movable(radiator)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.000999014212547055,
+      "mismatch": 0.003424657534246575
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_movable(radiator)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "radiator"
+    ],
+    "rollouts": 3,
+    "held_none": {
+      "mean_m": 0.02856418191194835,
+      "mismatch": 0.0809147898769445
+    },
+    "held_state": {
+      "mean_m": 0.02856418191194835,
+      "mismatch": 0.0809147898769445
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 7.339
+  },
+  {
+    "index": 56,
+    "level": "structure",
+    "fault": "to_movable(sofa)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.059856537347771306,
+      "mismatch": 0.14250058045042954
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_movable(sofa)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "footstool",
+      "bowl",
+      "wine_glass",
+      "armchair_cushion",
+      "sofa"
+    ],
+    "rollouts": 32,
+    "held_none": {
+      "mean_m": 0.03445443978706742,
+      "mismatch": 0.1409333642906896
+    },
+    "held_state": {
+      "mean_m": 0.03445443978706742,
+      "mismatch": 0.1409333642906896
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 42.06
+  },
+  {
+    "index": 64,
+    "level": "structure",
+    "fault": "merge(bowl;into=\"coffee_table\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.005568238844782911,
+      "mismatch": 0.02664267471557929
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(bowl;into=\"coffee_table\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "coffee_table",
+      "wine_glass"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.048141083465241076,
+      "mismatch": 0.04353378221499884
+    },
+    "held_state": {
+      "mean_m": 0.048141083465241076,
+      "mismatch": 0.04353378221499884
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 30.566
+  },
+  {
+    "index": 72,
+    "level": "structure",
+    "fault": "merge(speaker_right;into=\"floor\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.042295464867523634,
+      "mismatch": 0.087125609472951
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(speaker_right;into=\"floor\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "carafe",
+      "footstool",
+      "armchair_cushion",
+      "tv"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.03540600536541584,
+      "mismatch": 0.1066287439052705
+    },
+    "held_state": {
+      "mean_m": 0.03540600536541584,
+      "mismatch": 0.1066287439052705
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 39.002
+  },
+  {
+    "index": 80,
+    "level": "structure",
+    "fault": "split(bowl)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0016512366324721395,
+      "mismatch": 0.022695611794752726
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(bowl)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "wine_glass",
+      "coffee_table"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.005419476714133705,
+      "mismatch": 0.02861620617599257
+    },
+    "held_state": {
+      "mean_m": 0.005419476714133705,
+      "mismatch": 0.02861620617599257
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 29.977
+  },
+  {
+    "index": 88,
+    "level": "structure",
+    "fault": "split(piano_bench)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0052256330776841746,
+      "mismatch": 0.028093800789412583
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(piano_bench)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "piano_bench",
+      "speaker_right",
+      "plant"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.0017166960923337032,
+      "mismatch": 0.015033666124912932
+    },
+    "held_state": {
+      "mean_m": 0.0017166960923337032,
+      "mismatch": 0.015033666124912932
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 20.214
+  },
+  {
+    "index": 1,
+    "level": "state",
+    "fault": "shift(armchair_cushion;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00822083733912193,
+      "mismatch": 0.06680984443928488
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "shift(armchair_cushion;by=[0.07247207424923671,-0.000010114995748755628,0.07803915457362334])",
+      "split(bowl)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0032629665382970584,
+      "mismatch": 0.02960297190619921
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "slipper_left",
+      "slipper_right",
+      "coffee_table",
+      "armchair_cushion"
+    ],
+    "rollouts": 42,
+    "held_none": {
+      "mean_m": 0.03274587373974584,
+      "mismatch": 0.0847457627118644
+    },
+    "held_state": {
+      "mean_m": 0.026460369908009696,
+      "mismatch": 0.05450429533317855
+    },
+    "held_chosen": {
+      "mean_m": 0.03336361897875293,
+      "mismatch": 0.05450429533317855
+    },
+    "seconds": 63.307
+  },
+  {
+    "index": 9,
+    "level": "state",
+    "fault": "shift(subwoofer;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.006559862767397763,
+      "mismatch": 0.04034130485256559
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "shift(subwoofer;by=[0.053698837757110596,0.01606769859790802,0.09105145931243896])",
+      "split(footstool)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0024551851105554796,
+      "mismatch": 0.032098908753192476
+    },
+    "implicated": [
+      "slipper_right",
+      "armchair_cushion",
+      "footstool",
+      "subwoofer",
+      "slipper_left",
+      "armchair"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.008057529615513054,
+      "mismatch": 0.03947062920826561
+    },
+    "held_state": {
+      "mean_m": 0.0074410656353971795,
+      "mismatch": 0.037497097747852336
+    },
+    "held_chosen": {
+      "mean_m": 0.02966255674329475,
+      "mismatch": 0.08468771766891107
+    },
+    "seconds": 79.751
+  },
+  {
+    "index": 17,
+    "level": "parameter",
+    "fault": "friction(footstool;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0056638178770625665,
+      "mismatch": 0.05676805200835849
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.0056638178770625665,
+      "mismatch": 0.05676805200835849
+    },
+    "implicated": [
+      "footstool",
+      "armchair_cushion",
+      "subwoofer",
+      "armchair",
+      "slipper_right",
+      "speaker_right"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.017354383289379664,
+      "mismatch": 0.07435570002321802
+    },
+    "held_state": {
+      "mean_m": 0.017354383289379664,
+      "mismatch": 0.07435570002321802
+    },
+    "held_chosen": {
+      "mean_m": 0.017354383289379664,
+      "mismatch": 0.07435570002321802
+    },
+    "seconds": 76.216
+  },
+  {
+    "index": 25,
+    "level": "parameter",
+    "fault": "friction(tv;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.003182501526654069,
+      "mismatch": 0.030067332249825864
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.003182501526654069,
+      "mismatch": 0.030067332249825864
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "piano_bench"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.0006871049810779207,
+      "mismatch": 0.004179243092639889
+    },
+    "held_state": {
+      "mean_m": 0.0006871049810779207,
+      "mismatch": 0.004179243092639889
+    },
+    "held_chosen": {
+      "mean_m": 0.0006871049810779207,
+      "mismatch": 0.004179243092639889
+    },
+    "seconds": 40.508
+  },
+  {
+    "index": 33,
+    "level": "structure",
+    "fault": "to_static(armchair_cushion)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.018952854678955612,
+      "mismatch": 0.06710006965405155
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(armchair_cushion)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "slipper_right",
+      "armchair",
+      "footstool",
+      "slipper_left",
+      "speaker_right"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.04365270536461577,
+      "mismatch": 0.07812862781518458
+    },
+    "held_state": {
+      "mean_m": 0.04365270536461577,
+      "mismatch": 0.07812862781518458
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 76.817
+  },
+  {
+    "index": 41,
+    "level": "structure",
+    "fault": "to_static(subwoofer)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0048633213356382,
+      "mismatch": 0.039760854423032274
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(subwoofer)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "subwoofer",
+      "footstool",
+      "armchair",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.0015227672869986286,
+      "mismatch": 0.006326909681913164
+    },
+    "held_state": {
+      "mean_m": 0.0015227672869986286,
+      "mismatch": 0.006326909681913164
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 37.774
+  },
+  {
+    "index": 49,
+    "level": "structure",
+    "fault": "to_movable(cardboard_boxes)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00019370256391024505,
+      "mismatch": 0.006036684467146506
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.00019370256391024505,
+      "mismatch": 0.006036684467146506
+    },
+    "implicated": [
+      "cardboard_boxes"
+    ],
+    "rollouts": 3,
+    "held_none": {
+      "mean_m": 0.0008151884731901219,
+      "mismatch": 0.006036684467146506
+    },
+    "held_state": {
+      "mean_m": 0.0008151884731901219,
+      "mismatch": 0.006036684467146506
+    },
+    "held_chosen": {
+      "mean_m": 0.0008151884731901219,
+      "mismatch": 0.006036684467146506
+    },
+    "seconds": 3.193
+  },
+  {
+    "index": 57,
+    "level": "structure",
+    "fault": "to_movable(floor_lamp)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.004998509021113594,
+      "mismatch": 0.03540747620153239
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_movable(floor_lamp)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "floor_lamp",
+      "carafe",
+      "wine_glass",
+      "bowl",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 32,
+    "held_none": {
+      "mean_m": 0.0002610290461131762,
+      "mismatch": 0.0020896215463199444
+    },
+    "held_state": {
+      "mean_m": 0.0002610290461131762,
+      "mismatch": 0.0020896215463199444
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 34.126
+  },
+  {
+    "index": 65,
+    "level": "structure",
+    "fault": "merge(carafe;into=\"coffee_table\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.002364641694997283,
+      "mismatch": 0.02339215231019271
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(carafe;into=\"coffee_table\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "coffee_table",
+      "wine_glass"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.012066391431106748,
+      "mismatch": 0.05142790805665196
+    },
+    "held_state": {
+      "mean_m": 0.012066391431106748,
+      "mismatch": 0.05142790805665196
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 30.074
+  },
+  {
+    "index": 73,
+    "level": "structure",
+    "fault": "merge(plant;into=\"floor\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.045774993327193356,
+      "mismatch": 0.07296261899233805
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(plant;into=\"floor\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "carafe",
+      "armchair_cushion",
+      "tv",
+      "footstool"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.04802655345884933,
+      "mismatch": 0.1037264917576039
+    },
+    "held_state": {
+      "mean_m": 0.04802655345884933,
+      "mismatch": 0.1037264917576039
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 36.015
+  },
+  {
+    "index": 81,
+    "level": "structure",
+    "fault": "split(carafe)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0017065804881152267,
+      "mismatch": 0.023856512653819363
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(carafe)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "coffee_table",
+      "wine_glass"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.03264266741194238,
+      "mismatch": 0.05322730438820525
+    },
+    "held_state": {
+      "mean_m": 0.03264266741194238,
+      "mismatch": 0.05322730438820525
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 22.976
+  },
+  {
+    "index": 89,
+    "level": "structure",
+    "fault": "hinge_free(door)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.04880751616996507,
+      "mismatch": 0.10349431158579057
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "hinge_free(door)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "door",
+      "carafe",
+      "armchair_cushion",
+      "speaker_right",
+      "subwoofer",
+      "wine_glass"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.07965626835809816,
+      "mismatch": 0.1340840492221964
+    },
+    "held_state": {
+      "mean_m": 0.07965626835809816,
+      "mismatch": 0.1340840492221964
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 29.846
+  },
+  {
+    "index": 2,
+    "level": "state",
+    "fault": "shift(footstool;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.011274423570459931,
+      "mismatch": 0.0947875551427908
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "shift(footstool;by=[0.11923634537313375,0.0015813720837878978,0.07981563749418638])",
+      "friction(slipper_left;value=0.3)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0021917530349619668,
+      "mismatch": 0.01886463895983283
+    },
+    "implicated": [
+      "slipper_left",
+      "slipper_right",
+      "armchair_cushion",
+      "speaker_right",
+      "piano_bench",
+      "plant"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.03231620150036625,
+      "mismatch": 0.08950545623403762
+    },
+    "held_state": {
+      "mean_m": 0.03407120611518077,
+      "mismatch": 0.05049918736939865
+    },
+    "held_chosen": {
+      "mean_m": 0.03418967838242199,
+      "mismatch": 0.053807754817738564
+    },
+    "seconds": 60.314
+  },
+  {
+    "index": 10,
+    "level": "state",
+    "fault": "shift(tv;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.016856135717402014,
+      "mismatch": 0.07185976317622475
+    },
+    "chosen_level": "state",
+    "chosen_edit": [
+      "shift(tv;by=[0.1006766957928092,0.014328720519929691,0.08423545921620845])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.005978109256897997,
+      "mismatch": 0.040689575110285585
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "tv",
+      "slipper_right"
+    ],
+    "rollouts": 27,
+    "held_none": {
+      "mean_m": 0.009552402620786705,
+      "mismatch": 0.0460297190619921
+    },
+    "held_state": {
+      "mean_m": 0.0012227945697123152,
+      "mismatch": 0.012421639192013003
+    },
+    "held_chosen": {
+      "mean_m": 0.0012227945697123152,
+      "mismatch": 0.012421639192013003
+    },
+    "seconds": 64.529
+  },
+  {
+    "index": 18,
+    "level": "parameter",
+    "fault": "friction(coffee_table;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00560229024181082,
+      "mismatch": 0.027513350359879268
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(carafe;value=0.1)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.002295525050256991,
+      "mismatch": 0.04335964708613884
+    },
+    "implicated": [
+      "carafe",
+      "wine_glass",
+      "bowl",
+      "coffee_table",
+      "armchair_cushion"
+    ],
+    "rollouts": 34,
+    "held_none": {
+      "mean_m": 0.016171337027299903,
+      "mismatch": 0.045042953331785464
+    },
+    "held_state": {
+      "mean_m": 0.016171337027299903,
+      "mismatch": 0.045042953331785464
+    },
+    "held_chosen": {
+      "mean_m": 0.019869885570191516,
+      "mismatch": 0.054446250290225214
+    },
+    "seconds": 78.003
+  },
+  {
+    "index": 26,
+    "level": "parameter",
+    "fault": "friction(speaker_left;value=0.05)",
+    "observable": false,
+    "observed_none": {
+      "mean_m": 0.000016824206001231942,
+      "mismatch": 0
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.000016824206001231942,
+      "mismatch": 0
+    },
+    "implicated": [],
+    "rollouts": 2,
+    "held_none": {
+      "mean_m": 0.0011914073199465799,
+      "mismatch": 0.005456234037613188
+    },
+    "held_state": {
+      "mean_m": 0.0011914073199465799,
+      "mismatch": 0.005456234037613188
+    },
+    "held_chosen": {
+      "mean_m": 0.0011914073199465799,
+      "mismatch": 0.005456234037613188
+    },
+    "seconds": 6.732
+  },
+  {
+    "index": 34,
+    "level": "structure",
+    "fault": "to_static(footstool)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.011268413144877299,
+      "mismatch": 0.06088925005804504
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(footstool)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "footstool",
+      "armchair_cushion",
+      "armchair",
+      "slipper_right",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.04161490780090722,
+      "mismatch": 0.07749013234269793
+    },
+    "held_state": {
+      "mean_m": 0.04161490780090722,
+      "mismatch": 0.07749013234269793
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 86.419
+  },
+  {
+    "index": 42,
+    "level": "structure",
+    "fault": "to_static(tv)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.036184346332891075,
+      "mismatch": 0.038309728349198977
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(tv)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "tv",
+      "piano_bench"
+    ],
+    "rollouts": 26,
+    "held_none": {
+      "mean_m": 0.0025091646645169978,
+      "mismatch": 0.006965405154399814
+    },
+    "held_state": {
+      "mean_m": 0.0025091646645169978,
+      "mismatch": 0.006965405154399814
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 36.827
+  },
+  {
+    "index": 50,
+    "level": "structure",
+    "fault": "to_movable(bay_window)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.006162298031895744,
+      "mismatch": 0.05560715114929185
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_movable(bay_window)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "footstool",
+      "bay_window",
+      "slipper_right",
+      "armchair"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.033633580718826744,
+      "mismatch": 0.112491293243557
+    },
+    "held_state": {
+      "mean_m": 0.033633580718826744,
+      "mismatch": 0.112491293243557
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 30.832
+  },
+  {
+    "index": 58,
+    "level": "structure",
+    "fault": "to_movable(tv_stand)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.01343560273510637,
+      "mismatch": 0.04080566519619225
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(piano_bench)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.011320860944642496,
+      "mismatch": 0.04115393545391224
+    },
+    "implicated": [
+      "speaker_right",
+      "piano_bench",
+      "plant",
+      "slipper_right",
+      "tv"
+    ],
+    "rollouts": 32,
+    "held_none": {
+      "mean_m": 0.02847993801968075,
+      "mismatch": 0.05978639424193174
+    },
+    "held_state": {
+      "mean_m": 0.02847993801968075,
+      "mismatch": 0.05978639424193174
+    },
+    "held_chosen": {
+      "mean_m": 0.030030697054662894,
+      "mismatch": 0.05978639424193174
+    },
+    "seconds": 33.012
+  },
+  {
+    "index": 66,
+    "level": "structure",
+    "fault": "merge(wine_glass;into=\"coffee_table\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.011487780642070266,
+      "mismatch": 0.04951242163919201
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(wine_glass;into=\"coffee_table\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "bowl",
+      "carafe",
+      "coffee_table",
+      "wine_glass",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 40,
+    "held_none": {
+      "mean_m": 0.010991871118709364,
+      "mismatch": 0.050208962154632
+    },
+    "held_state": {
+      "mean_m": 0.010991871118709364,
+      "mismatch": 0.050208962154632
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 42.09
+  },
+  {
+    "index": 74,
+    "level": "structure",
+    "fault": "merge(piano_bench;into=\"piano_rug\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.004350168521956965,
+      "mismatch": 0.034362665428372415
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(piano_bench;into=\"piano_rug\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "piano_bench",
+      "speaker_right",
+      "plant"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.008538126251340103,
+      "mismatch": 0.024088692825632693
+    },
+    "held_state": {
+      "mean_m": 0.008538126251340103,
+      "mismatch": 0.024088692825632693
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 20.397
+  },
+  {
+    "index": 82,
+    "level": "structure",
+    "fault": "split(slipper_left)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0014600841744658798,
+      "mismatch": 0.0087648014859531
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(slipper_left)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "slipper_left",
+      "slipper_right",
+      "armchair_cushion"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.021714546281393087,
+      "mismatch": 0.03703273740422568
+    },
+    "held_state": {
+      "mean_m": 0.021714546281393087,
+      "mismatch": 0.03703273740422568
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 19.604
+  },
+  {
+    "index": 90,
+    "level": "structure",
+    "fault": "hinge_axis(door)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.028019634438400807,
+      "mismatch": 0.05891571859763176
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "hinge_axis(door)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "door",
+      "armchair_cushion",
+      "subwoofer",
+      "footstool",
+      "armchair",
+      "slipper_right"
+    ],
+    "rollouts": 41,
+    "held_none": {
+      "mean_m": 0.05721139320079041,
+      "mismatch": 0.12508706756443
+    },
+    "held_state": {
+      "mean_m": 0.05721139320079041,
+      "mismatch": 0.12508706756443
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 33.115
+  },
+  {
+    "index": 3,
+    "level": "state",
+    "fault": "shift(coffee_table;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.005911181583057438,
+      "mismatch": 0.05821917808219178
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "shift(coffee_table;by=[0.07791471052252133,0.013713428502628208,0.07642183363610372])",
+      "shift(bowl;by=[-0.08779570738473425,-0.017531336848530643,0.010544393602615939])",
+      "shift(carafe;by=[-0.09757759288643952,-0.0016451898348029403,0.0029881665814243744])",
+      "shift(wine_glass;by=[0.010197579860687256,-0.17635324597358704,-0.0018918365240097046])",
+      "friction(bowl;value=0.3)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.001456250589691941,
+      "mismatch": 0.025423728813559324
+    },
+    "implicated": [
+      "carafe",
+      "wine_glass",
+      "speaker_right",
+      "bowl",
+      "piano_bench",
+      "plant"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.0323356784909788,
+      "mismatch": 0.05821917808219178
+    },
+    "held_state": {
+      "mean_m": 0.024872227615047524,
+      "mismatch": 0.043127466914325514
+    },
+    "held_chosen": {
+      "mean_m": 0.025216546009266413,
+      "mismatch": 0.04782911539354539
+    },
+    "seconds": 50.917
+  },
+  {
+    "index": 11,
+    "level": "state",
+    "fault": "shift(speaker_left;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.005797727257671848,
+      "mismatch": 0.044404457859298814
+    },
+    "chosen_level": "state",
+    "chosen_edit": [
+      "shift(speaker_left;by=[-0.14855200422472312,0.010621845670821568,0.06704676401874947])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0038903886357634777,
+      "mismatch": 0.04202461109821221
+    },
+    "implicated": [
+      "subwoofer",
+      "speaker_left",
+      "footstool",
+      "armchair_cushion",
+      "slipper_right",
+      "armchair"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.016475045459068135,
+      "mismatch": 0.050441142326445323
+    },
+    "held_state": {
+      "mean_m": 0.0297041117784167,
+      "mismatch": 0.10488739261667053
+    },
+    "held_chosen": {
+      "mean_m": 0.0297041117784167,
+      "mismatch": 0.10488739261667053
+    },
+    "seconds": 80.821
+  },
+  {
+    "index": 19,
+    "level": "parameter",
+    "fault": "friction(bowl;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00551991515143551,
+      "mismatch": 0.024495008126306013
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(coffee_table;value=0.1)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.0013954218405681214,
+      "mismatch": 0.025133503598792663
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "coffee_table"
+    ],
+    "rollouts": 23,
+    "held_none": {
+      "mean_m": 0.012458246950403368,
+      "mismatch": 0.02693289993034595
+    },
+    "held_state": {
+      "mean_m": 0.012458246950403368,
+      "mismatch": 0.02693289993034595
+    },
+    "held_chosen": {
+      "mean_m": 0.015065863907775907,
+      "mismatch": 0.045042953331785464
+    },
+    "seconds": 55.653
+  },
+  {
+    "index": 27,
+    "level": "parameter",
+    "fault": "friction(speaker_right;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.005441517958052177,
+      "mismatch": 0.03471093568609241
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(plant;value=0.3)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.002976929420103841,
+      "mismatch": 0.034652890643139075
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "piano_bench"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.010692378566580629,
+      "mismatch": 0.02635244950081263
+    },
+    "held_state": {
+      "mean_m": 0.010692378566580629,
+      "mismatch": 0.02635244950081263
+    },
+    "held_chosen": {
+      "mean_m": 0.004085346820606298,
+      "mismatch": 0.02635244950081263
+    },
+    "seconds": 46.478
+  },
+  {
+    "index": 35,
+    "level": "structure",
+    "fault": "to_static(coffee_table)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.01161313893847831,
+      "mismatch": 0.049164151381472024
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(coffee_table)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "bowl",
+      "carafe",
+      "wine_glass",
+      "coffee_table",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 40,
+    "held_none": {
+      "mean_m": 0.029799620151370627,
+      "mismatch": 0.058683538425818436
+    },
+    "held_state": {
+      "mean_m": 0.029799620151370627,
+      "mismatch": 0.058683538425818436
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 89.557
+  },
+  {
+    "index": 43,
+    "level": "structure",
+    "fault": "to_static(speaker_left)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.003102884025468654,
+      "mismatch": 0.02733921523101927
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(speaker_left)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_left",
+      "speaker_right",
+      "piano_bench",
+      "armchair_cushion",
+      "plant"
+    ],
+    "rollouts": 32,
+    "held_none": {
+      "mean_m": 0.0018587383437487601,
+      "mismatch": 0.008590666357093104
+    },
+    "held_state": {
+      "mean_m": 0.0018587383437487601,
+      "mismatch": 0.008590666357093104
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 35.236
+  },
+  {
+    "index": 51,
+    "level": "structure",
+    "fault": "to_movable(alcove_shelves)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0015346909317507434,
+      "mismatch": 0.041502205711632226
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.0015346909317507434,
+      "mismatch": 0.041502205711632226
+    },
+    "implicated": [
+      "armchair_cushion",
+      "piano_bench",
+      "plant",
+      "speaker_right",
+      "footstool",
+      "speaker_left"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.0011875682608251802,
+      "mismatch": 0.0076619456698397955
+    },
+    "held_state": {
+      "mean_m": 0.0011875682608251802,
+      "mismatch": 0.0076619456698397955
+    },
+    "held_chosen": {
+      "mean_m": 0.0011875682608251802,
+      "mismatch": 0.0076619456698397955
+    },
+    "seconds": 39.154
+  },
+  {
+    "index": 59,
+    "level": "structure",
+    "fault": "to_movable(piano)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.002908376908158723,
+      "mismatch": 0.02733921523101927
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_movable(piano)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "piano",
+      "speaker_right",
+      "piano_bench",
+      "plant"
+    ],
+    "rollouts": 21,
+    "held_none": {
+      "mean_m": 0.0035042227776178303,
+      "mismatch": 0.020431855119572788
+    },
+    "held_state": {
+      "mean_m": 0.0035042227776178303,
+      "mismatch": 0.020431855119572788
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 22.118
+  },
+  {
+    "index": 67,
+    "level": "structure",
+    "fault": "merge(slipper_left;into=\"rug_light\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.009072885336457507,
+      "mismatch": 0.07841885302995125
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(slipper_left;into=\"rug_light\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "armchair_cushion",
+      "slipper_left",
+      "slipper_right",
+      "footstool",
+      "wine_glass"
+    ],
+    "rollouts": 37,
+    "held_none": {
+      "mean_m": 0.03183468190640811,
+      "mismatch": 0.07719990712793127
+    },
+    "held_state": {
+      "mean_m": 0.03183468190640811,
+      "mismatch": 0.07719990712793127
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 39.513
+  },
+  {
+    "index": 75,
+    "level": "structure",
+    "fault": "split(door)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.003970505944225226,
+      "mismatch": 0.02495936846993267
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.003970505944225226,
+      "mismatch": 0.02495936846993267
+    },
+    "implicated": [
+      "door",
+      "speaker_right",
+      "piano_bench",
+      "plant"
+    ],
+    "rollouts": 30,
+    "held_none": {
+      "mean_m": 0.0028962840915832126,
+      "mismatch": 0.003424657534246575
+    },
+    "held_state": {
+      "mean_m": 0.003454349567818523,
+      "mismatch": 0.017703738100766194
+    },
+    "held_chosen": {
+      "mean_m": 0.0028962840915832126,
+      "mismatch": 0.003424657534246575
+    },
+    "seconds": 26.336
+  },
+  {
+    "index": 83,
+    "level": "structure",
+    "fault": "split(slipper_right)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0011302685363422744,
+      "mismatch": 0.006791270025539819
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(slipper_right)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "slipper_right",
+      "slipper_left"
+    ],
+    "rollouts": 14,
+    "held_none": {
+      "mean_m": 0.02087550778919511,
+      "mismatch": 0.05525888089157186
+    },
+    "held_state": {
+      "mean_m": 0.02087550778919511,
+      "mismatch": 0.05525888089157186
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 11.164
+  },
+  {
+    "index": 91,
+    "level": "structure",
+    "fault": "hinge_pivot(door;by=[0.6,0,0])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.02138707170512009,
+      "mismatch": 0.0803343394474112
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "hinge_pivot(door;by=[0.6,0,0])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "door",
+      "armchair_cushion",
+      "subwoofer",
+      "footstool",
+      "armchair",
+      "slipper_right"
+    ],
+    "rollouts": 41,
+    "held_none": {
+      "mean_m": 0.017880038850877397,
+      "mismatch": 0.03366612491293244
+    },
+    "held_state": {
+      "mean_m": 0.017880038850877397,
+      "mismatch": 0.03366612491293244
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 31.577
+  },
+  {
+    "index": 4,
+    "level": "state",
+    "fault": "shift(bowl;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.012269725347658316,
+      "mismatch": 0.07458788019503135
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "shift(bowl;by=[0.12038307219699218,0.000012219500831189833,0.08030689083676502])",
+      "friction(carafe;value=0.02)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.001591517814647686,
+      "mismatch": 0.007603900626886464
+    },
+    "implicated": [
+      "carafe",
+      "wine_glass",
+      "bowl"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.03891466823459415,
+      "mismatch": 0.06036684467146506
+    },
+    "held_state": {
+      "mean_m": 0.03617291791474145,
+      "mismatch": 0.056303691664731835
+    },
+    "held_chosen": {
+      "mean_m": 0.024657319795977392,
+      "mismatch": 0.056942187137218485
+    },
+    "seconds": 28.554
+  },
+  {
+    "index": 12,
+    "level": "state",
+    "fault": "shift(speaker_right;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.1655827328830645,
+      "mismatch": 0.21261899233805434
+    },
+    "chosen_level": "state",
+    "chosen_edit": [
+      "shift(speaker_right;by=[-0.01813720821913357,0.0017284447339934283,0.004095182152120685])",
+      "shift(plant;by=[-1.242633855050169,-0.20716393640355046,0.4664129321021847])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.09493759230033957,
+      "mismatch": 0.19735314604132806
+    },
+    "implicated": [
+      "plant",
+      "armchair_cushion",
+      "carafe",
+      "footstool",
+      "slipper_right",
+      "slipper_left"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.1691466976169354,
+      "mismatch": 0.2408869282563269
+    },
+    "held_state": {
+      "mean_m": 0.12670403110175676,
+      "mismatch": 0.2218481541676341
+    },
+    "held_chosen": {
+      "mean_m": 0.12670403110175676,
+      "mismatch": 0.2218481541676341
+    },
+    "seconds": 77.073
+  },
+  {
+    "index": 20,
+    "level": "parameter",
+    "fault": "friction(carafe;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.007568607530257082,
+      "mismatch": 0.0474808451358254
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(carafe;value=0.02)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0010980919323513966,
+      "mismatch": 0.015033666124912932
+    },
+    "implicated": [
+      "bowl",
+      "carafe",
+      "coffee_table",
+      "wine_glass",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 40,
+    "held_none": {
+      "mean_m": 0.0055259661710792265,
+      "mismatch": 0.028093800789412583
+    },
+    "held_state": {
+      "mean_m": 0.0055259661710792265,
+      "mismatch": 0.028093800789412583
+    },
+    "held_chosen": {
+      "mean_m": 0.022187976361281073,
+      "mismatch": 0.057928952867425124
+    },
+    "seconds": 87.844
+  },
+  {
+    "index": 28,
+    "level": "parameter",
+    "fault": "friction(plant;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0035372355067038543,
+      "mismatch": 0.03447875551427908
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(speaker_right;value=0.1)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.0023229765432057964,
+      "mismatch": 0.031460413280705826
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "piano_bench"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.012721567359246396,
+      "mismatch": 0.02565590898537265
+    },
+    "held_state": {
+      "mean_m": 0.012721567359246396,
+      "mismatch": 0.02565590898537265
+    },
+    "held_chosen": {
+      "mean_m": 0.01201122715192948,
+      "mismatch": 0.02565590898537265
+    },
+    "seconds": 47.293
+  },
+  {
+    "index": 36,
+    "level": "structure",
+    "fault": "to_static(bowl)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0050620358519073245,
+      "mismatch": 0.026236359414905968
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(bowl)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "wine_glass",
+      "coffee_table"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.017865951407758523,
+      "mismatch": 0.043127466914325514
+    },
+    "held_state": {
+      "mean_m": 0.017865951407758523,
+      "mismatch": 0.043127466914325514
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 67.866
+  },
+  {
+    "index": 44,
+    "level": "structure",
+    "fault": "to_static(speaker_right)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.03598650400550872,
+      "mismatch": 0.038309728349198977
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(speaker_right)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "tv",
+      "piano_bench"
+    ],
+    "rollouts": 26,
+    "held_none": {
+      "mean_m": 0.05118237515071324,
+      "mismatch": 0.09774785233341073
+    },
+    "held_state": {
+      "mean_m": 0.05118237515071324,
+      "mismatch": 0.09774785233341073
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 38.285
+  },
+  {
+    "index": 52,
+    "level": "structure",
+    "fault": "to_movable(fireplace)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.013432710039037348,
+      "mismatch": 0.06860924077083817
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_movable(fireplace)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "piano_bench",
+      "plant",
+      "armchair_cushion",
+      "fireplace",
+      "slipper_right"
+    ],
+    "rollouts": 33,
+    "held_none": {
+      "mean_m": 0.005529542716121806,
+      "mismatch": 0.08074065474808452
+    },
+    "held_state": {
+      "mean_m": 0.005529542716121806,
+      "mismatch": 0.08074065474808452
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 34.381
+  },
+  {
+    "index": 60,
+    "level": "structure",
+    "fault": "merge(armchair;into=\"floor\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.01645930717524005,
+      "mismatch": 0.07325284420710472
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(armchair;into=\"floor\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "carafe",
+      "armchair",
+      "slipper_right",
+      "footstool",
+      "wine_glass"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.03710153677492342,
+      "mismatch": 0.0938588344555375
+    },
+    "held_state": {
+      "mean_m": 0.03710153677492342,
+      "mismatch": 0.0938588344555375
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 39.311
+  },
+  {
+    "index": 68,
+    "level": "structure",
+    "fault": "merge(slipper_right;into=\"rug_light\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.004189388191567655,
+      "mismatch": 0.03459484560018575
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(slipper_right;into=\"rug_light\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "slipper_right",
+      "armchair_cushion",
+      "slipper_left",
+      "speaker_right",
+      "piano_bench",
+      "plant"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.029585249290227503,
+      "mismatch": 0.07749013234269793
+    },
+    "held_state": {
+      "mean_m": 0.029585249290227503,
+      "mismatch": 0.07749013234269793
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 39.642
+  },
+  {
+    "index": 76,
+    "level": "structure",
+    "fault": "split(armchair)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.007587437312122437,
+      "mismatch": 0.043069421871372186
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "shift(armchair;by=[0.00008524524375427371,-0.006728412646001232,-0.017801551159805307])",
+      "split(armchair)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.003635358352630305,
+      "mismatch": 0.050208962154632
+    },
+    "implicated": [
+      "armchair",
+      "carafe",
+      "armchair_cushion",
+      "footstool",
+      "wine_glass",
+      "bowl"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.026249516369939403,
+      "mismatch": 0.07899930345948455
+    },
+    "held_state": {
+      "mean_m": 0.026038519713494298,
+      "mismatch": 0.074703970280938
+    },
+    "held_chosen": {
+      "mean_m": 0.02811167950398301,
+      "mismatch": 0.06506849315068493
+    },
+    "seconds": 35.18
+  },
+  {
+    "index": 84,
+    "level": "structure",
+    "fault": "split(tv)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.040571461789878166,
+      "mismatch": 0.06309496169027165
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(tv)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "tv",
+      "armchair_cushion",
+      "footstool",
+      "piano_bench"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.008604131946506676,
+      "mismatch": 0.03587183654515904
+    },
+    "held_state": {
+      "mean_m": 0.008604131946506676,
+      "mismatch": 0.03587183654515904
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 28.353
+  },
+  {
+    "index": 5,
+    "level": "state",
+    "fault": "shift(carafe;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.006381335819453618,
+      "mismatch": 0.02954492686324588
+    },
+    "chosen_level": "state",
+    "chosen_edit": [
+      "shift(carafe;by=[0.1207543916970904,-0.00006273681820645471,0.08006487054898255])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0010523326077569713,
+      "mismatch": 0.012769909449732993
+    },
+    "implicated": [
+      "carafe",
+      "wine_glass",
+      "bowl",
+      "coffee_table"
+    ],
+    "rollouts": 29,
+    "held_none": {
+      "mean_m": 0.011301864757578942,
+      "mismatch": 0.030125377292779195
+    },
+    "held_state": {
+      "mean_m": 0.021991019288382322,
+      "mismatch": 0.05322730438820525
+    },
+    "held_chosen": {
+      "mean_m": 0.021991019288382322,
+      "mismatch": 0.05322730438820525
+    },
+    "seconds": 41.214
+  },
+  {
+    "index": 13,
+    "level": "state",
+    "fault": "shift(plant;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.024000926306753573,
+      "mismatch": 0.1574181564894358
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "shift(plant;by=[0.03391273825457543,0.003002338741377384,0.07740752142081328])",
+      "to_static(piano_bench)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.009575722677446219,
+      "mismatch": 0.1344323194799164
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "piano_bench",
+      "slipper_right"
+    ],
+    "rollouts": 27,
+    "held_none": {
+      "mean_m": 0.020316498508016343,
+      "mismatch": 0.14998839099140934
+    },
+    "held_state": {
+      "mean_m": 0.012004228083079594,
+      "mismatch": 0.12665428372416995
+    },
+    "held_chosen": {
+      "mean_m": 0.022319738264656892,
+      "mismatch": 0.13048525655908985
+    },
+    "seconds": 49.214
+  },
+  {
+    "index": 21,
+    "level": "parameter",
+    "fault": "friction(wine_glass;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0010460609782783656,
+      "mismatch": 0.024088692825632693
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.0010460609782783656,
+      "mismatch": 0.024088692825632693
+    },
+    "implicated": [
+      "carafe",
+      "wine_glass",
+      "bowl",
+      "coffee_table"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.014115033210929627,
+      "mismatch": 0.04190852101230555
+    },
+    "held_state": {
+      "mean_m": 0.014115033210929627,
+      "mismatch": 0.04190852101230555
+    },
+    "held_chosen": {
+      "mean_m": 0.014115033210929627,
+      "mismatch": 0.04190852101230555
+    },
+    "seconds": 57.663
+  },
+  {
+    "index": 29,
+    "level": "parameter",
+    "fault": "friction(piano_bench;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.007677380765256141,
+      "mismatch": 0.027745530531692594
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(piano_bench)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.005631217261365995,
+      "mismatch": 0.02699094497329928
+    },
+    "implicated": [
+      "plant",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.0022070316029672472,
+      "mismatch": 0.022231251451126074
+    },
+    "held_state": {
+      "mean_m": 0.0022070316029672472,
+      "mismatch": 0.022231251451126074
+    },
+    "held_chosen": {
+      "mean_m": 0.0010273654997066345,
+      "mismatch": 0.017181332714186207
+    },
+    "seconds": 43.562
+  },
+  {
+    "index": 37,
+    "level": "structure",
+    "fault": "to_static(carafe)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0035175635012678623,
+      "mismatch": 0.021534710935686093
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(carafe)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "bowl",
+      "wine_glass",
+      "coffee_table"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.02550851681205689,
+      "mismatch": 0.051195727884838636
+    },
+    "held_state": {
+      "mean_m": 0.02550851681205689,
+      "mismatch": 0.051195727884838636
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 53.527
+  },
+  {
+    "index": 45,
+    "level": "structure",
+    "fault": "to_static(plant)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.03989006688372284,
+      "mismatch": 0.037555142790805664
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(plant)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "tv",
+      "piano_bench"
+    ],
+    "rollouts": 26,
+    "held_none": {
+      "mean_m": 0.027167460645821942,
+      "mismatch": 0.026236359414905968
+    },
+    "held_state": {
+      "mean_m": 0.027167460645821942,
+      "mismatch": 0.026236359414905968
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 53.015
+  },
+  {
+    "index": 53,
+    "level": "structure",
+    "fault": "to_movable(rug_dark)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.027559255919470164,
+      "mismatch": 0.1571859763176225
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.027559255919470164,
+      "mismatch": 0.1571859763176225
+    },
+    "implicated": [
+      "speaker_right",
+      "armchair_cushion",
+      "plant",
+      "carafe",
+      "slipper_left",
+      "bowl"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.06585020626005693,
+      "mismatch": 0.2264337125609473
+    },
+    "held_state": {
+      "mean_m": 0.06365519992676714,
+      "mismatch": 0.24169955885767355
+    },
+    "held_chosen": {
+      "mean_m": 0.06585020626005693,
+      "mismatch": 0.2264337125609473
+    },
+    "seconds": 57
+  },
+  {
+    "index": 61,
+    "level": "structure",
+    "fault": "merge(armchair_cushion;into=\"armchair\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.014407880361733672,
+      "mismatch": 0.06710006965405155
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(armchair_cushion;into=\"armchair\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "slipper_left",
+      "armchair_cushion",
+      "footstool",
+      "armchair",
+      "slipper_right",
+      "speaker_right"
+    ],
+    "rollouts": 39,
+    "held_none": {
+      "mean_m": 0.042238842564028,
+      "mismatch": 0.08370095193870443
+    },
+    "held_state": {
+      "mean_m": 0.042238842564028,
+      "mismatch": 0.08370095193870443
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 40.647
+  },
+  {
+    "index": 69,
+    "level": "structure",
+    "fault": "merge(subwoofer;into=\"floor\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.008566112441474963,
+      "mismatch": 0.07772231251451125
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(subwoofer;into=\"floor\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "armchair_cushion",
+      "subwoofer",
+      "speaker_right",
+      "footstool",
+      "armchair"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.04052480865648722,
+      "mismatch": 0.09815416763408405
+    },
+    "held_state": {
+      "mean_m": 0.04052480865648722,
+      "mismatch": 0.09815416763408405
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 38.661
+  },
+  {
+    "index": 77,
+    "level": "structure",
+    "fault": "split(armchair_cushion)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.006671397033556333,
+      "mismatch": 0.03923844903645229
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(armchair_cushion)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "carafe",
+      "footstool",
+      "wine_glass",
+      "bowl",
+      "slipper_right"
+    ],
+    "rollouts": 37,
+    "held_none": {
+      "mean_m": 0.021404519000245176,
+      "mismatch": 0.07749013234269793
+    },
+    "held_state": {
+      "mean_m": 0.021404519000245176,
+      "mismatch": 0.07749013234269793
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 37.214
+  },
+  {
+    "index": 85,
+    "level": "structure",
+    "fault": "split(speaker_left)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00726532430091494,
+      "mismatch": 0.028325980961225912
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.00726532430091494,
+      "mismatch": 0.028325980961225912
+    },
+    "implicated": [
+      "speaker_left",
+      "carafe",
+      "wine_glass",
+      "bowl",
+      "armchair_cushion",
+      "coffee_table"
+    ],
+    "rollouts": 41,
+    "held_none": {
+      "mean_m": 0.015390460433561135,
+      "mismatch": 0.033724169955885765
+    },
+    "held_state": {
+      "mean_m": 0.09839156876289142,
+      "mismatch": 0.1113884374274437
+    },
+    "held_chosen": {
+      "mean_m": 0.015390460433561135,
+      "mismatch": 0.033724169955885765
+    },
+    "seconds": 35.634
+  },
+  {
+    "index": 6,
+    "level": "state",
+    "fault": "shift(wine_glass;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0021800062368198146,
+      "mismatch": 0.023450197353146043
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.0021800062368198146,
+      "mismatch": 0.023450197353146043
+    },
+    "implicated": [
+      "wine_glass",
+      "carafe",
+      "bowl",
+      "coffee_table"
+    ],
+    "rollouts": 29,
+    "held_none": {
+      "mean_m": 0.021900460550860677,
+      "mismatch": 0.05462038541908521
+    },
+    "held_state": {
+      "mean_m": 0.024702082308957804,
+      "mismatch": 0.05293707917343859
+    },
+    "held_chosen": {
+      "mean_m": 0.021900460550860677,
+      "mismatch": 0.05462038541908521
+    },
+    "seconds": 41.93
+  },
+  {
+    "index": 14,
+    "level": "state",
+    "fault": "shift(piano_bench;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0036834596824008655,
+      "mismatch": 0.02803575574645925
+    },
+    "chosen_level": "state",
+    "chosen_edit": [
+      "shift(piano_bench;by=[0.12075991235096127,9.536740956291497e-7,0.0800289967777954])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.00001575670932565943,
+      "mismatch": 0
+    },
+    "implicated": [],
+    "rollouts": 3,
+    "held_none": {
+      "mean_m": 0.005088412089113732,
+      "mismatch": 0.03836777339215231
+    },
+    "held_state": {
+      "mean_m": 0.0010660680566631931,
+      "mismatch": 0.014046900394706291
+    },
+    "held_chosen": {
+      "mean_m": 0.0010660680566631931,
+      "mismatch": 0.014046900394706291
+    },
+    "seconds": 6.616
+  },
+  {
+    "index": 22,
+    "level": "parameter",
+    "fault": "friction(slipper_left;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00039666011323707983,
+      "mismatch": 0.003482702577199907
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.00039666011323707983,
+      "mismatch": 0.003482702577199907
+    },
+    "implicated": [
+      "slipper_right"
+    ],
+    "rollouts": 8,
+    "held_none": {
+      "mean_m": 0.009955387218800434,
+      "mismatch": 0.035001160900859064
+    },
+    "held_state": {
+      "mean_m": 0.009955387218800434,
+      "mismatch": 0.035001160900859064
+    },
+    "held_chosen": {
+      "mean_m": 0.009955387218800434,
+      "mismatch": 0.035001160900859064
+    },
+    "seconds": 15.575
+  },
+  {
+    "index": 30,
+    "level": "parameter",
+    "fault": "hinge_limit(door;limit=[-0.2,0.3])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.018072668868247536,
+      "mismatch": 0.08021824936150453
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "hinge_limit(door;limit=[-0.2,0.2])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0034539529208278525,
+      "mismatch": 0.055200835848618526
+    },
+    "implicated": [
+      "door",
+      "armchair_cushion",
+      "subwoofer",
+      "footstool",
+      "armchair",
+      "slipper_right"
+    ],
+    "rollouts": 41,
+    "held_none": {
+      "mean_m": 0.015097445422863436,
+      "mismatch": 0.03366612491293244
+    },
+    "held_state": {
+      "mean_m": 0.015097445422863436,
+      "mismatch": 0.03366612491293244
+    },
+    "held_chosen": {
+      "mean_m": 0.00256979859474266,
+      "mismatch": 0.03366612491293244
+    },
+    "seconds": 85.417
+  },
+  {
+    "index": 38,
+    "level": "structure",
+    "fault": "to_static(wine_glass)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.009030569466252547,
+      "mismatch": 0.046319944276758764
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(wine_glass)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "bowl",
+      "carafe",
+      "wine_glass",
+      "coffee_table",
+      "speaker_right",
+      "piano_bench"
+    ],
+    "rollouts": 40,
+    "held_none": {
+      "mean_m": 0.012467000571700502,
+      "mismatch": 0.043069421871372186
+    },
+    "held_state": {
+      "mean_m": 0.012467000571700502,
+      "mismatch": 0.043069421871372186
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 85.589
+  },
+  {
+    "index": 46,
+    "level": "structure",
+    "fault": "to_static(piano_bench)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.004206191043257655,
+      "mismatch": 0.03453680055723241
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(piano_bench)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "plant",
+      "piano_bench",
+      "speaker_right"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.008665377124063798,
+      "mismatch": 0.023972602739726026
+    },
+    "held_state": {
+      "mean_m": 0.008665377124063798,
+      "mismatch": 0.023972602739726026
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 41.852
+  },
+  {
+    "index": 54,
+    "level": "structure",
+    "fault": "to_movable(rug_light)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.012071120556354547,
+      "mismatch": 0.0836429068957511
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.012071120556354547,
+      "mismatch": 0.0836429068957511
+    },
+    "implicated": [
+      "armchair_cushion",
+      "slipper_left",
+      "slipper_right",
+      "carafe",
+      "footstool",
+      "rug_light"
+    ],
+    "rollouts": 34,
+    "held_none": {
+      "mean_m": 0.07162198592939678,
+      "mismatch": 0.1394822382168563
+    },
+    "held_state": {
+      "mean_m": 0.07517856505005995,
+      "mismatch": 0.12775713954028325
+    },
+    "held_chosen": {
+      "mean_m": 0.07162198592939678,
+      "mismatch": 0.1394822382168563
+    },
+    "seconds": 64.934
+  },
+  {
+    "index": 62,
+    "level": "structure",
+    "fault": "merge(footstool;into=\"rug_light\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.016341445594029,
+      "mismatch": 0.08521012305549105
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(footstool;into=\"rug_light\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "footstool",
+      "armchair_cushion",
+      "bowl",
+      "wine_glass",
+      "coffee_table"
+    ],
+    "rollouts": 40,
+    "held_none": {
+      "mean_m": 0.04237657248881132,
+      "mismatch": 0.07749013234269793
+    },
+    "held_state": {
+      "mean_m": 0.04237657248881132,
+      "mismatch": 0.07749013234269793
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 41.144
+  },
+  {
+    "index": 70,
+    "level": "structure",
+    "fault": "merge(tv;into=\"tv_stand\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.036184346332891075,
+      "mismatch": 0.038309728349198977
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(tv)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "tv",
+      "piano_bench"
+    ],
+    "rollouts": 26,
+    "held_none": {
+      "mean_m": 0.0025091646645169978,
+      "mismatch": 0.006965405154399814
+    },
+    "held_state": {
+      "mean_m": 0.0025091646645169978,
+      "mismatch": 0.006965405154399814
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 26.161
+  },
+  {
+    "index": 78,
+    "level": "structure",
+    "fault": "split(footstool)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00566713657256219,
+      "mismatch": 0.034304620385419086
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(footstool)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "footstool",
+      "slipper_right",
+      "armchair",
+      "slipper_left"
+    ],
+    "rollouts": 33,
+    "held_none": {
+      "mean_m": 0.029814906522318697,
+      "mismatch": 0.07749013234269793
+    },
+    "held_state": {
+      "mean_m": 0.029814906522318697,
+      "mismatch": 0.07749013234269793
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 33.102
+  },
+  {
+    "index": 86,
+    "level": "structure",
+    "fault": "split(speaker_right)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0034826287080593973,
+      "mismatch": 0.029661016949152543
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(speaker_right)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "piano_bench"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.002242434808000478,
+      "mismatch": 0.01561411655444625
+    },
+    "held_state": {
+      "mean_m": 0.002242434808000478,
+      "mismatch": 0.01561411655444625
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 20.233
+  },
+  {
+    "index": 7,
+    "level": "state",
+    "fault": "shift(slipper_left;by=[0.12,0,0.08])",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00663168923858913,
+      "mismatch": 0.044694683074065475
+    },
+    "chosen_level": "state",
+    "chosen_edit": [
+      "shift(slipper_left;by=[0.12071368167850623,-0.00013869911032272456,0.0766720091575382])",
+      "shift(slipper_right;by=[0.0008224638487176195,0.03326300310866131,-0.00344262143673472])"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.0011190331657795294,
+      "mismatch": 0.014917576039006269
+    },
+    "implicated": [
+      "slipper_left",
+      "slipper_right",
+      "footstool",
+      "subwoofer"
+    ],
+    "rollouts": 26,
+    "held_none": {
+      "mean_m": 0.02849367474411341,
+      "mismatch": 0.10291386115625725
+    },
+    "held_state": {
+      "mean_m": 0.024147404798025986,
+      "mismatch": 0.06309496169027165
+    },
+    "held_chosen": {
+      "mean_m": 0.024147404798025986,
+      "mismatch": 0.06309496169027165
+    },
+    "seconds": 36.093
+  },
+  {
+    "index": 15,
+    "level": "parameter",
+    "fault": "friction(armchair;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00486338347681432,
+      "mismatch": 0.05200835848618528
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(armchair_cushion;value=0.1)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.003652586118617957,
+      "mismatch": 0.030996052937079174
+    },
+    "implicated": [
+      "armchair_cushion",
+      "footstool",
+      "slipper_right",
+      "speaker_right",
+      "piano_bench",
+      "plant"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.016990982051753947,
+      "mismatch": 0.07749013234269793
+    },
+    "held_state": {
+      "mean_m": 0.016990982051753947,
+      "mismatch": 0.07749013234269793
+    },
+    "held_chosen": {
+      "mean_m": 0.028531285738879638,
+      "mismatch": 0.0774320872997446
+    },
+    "seconds": 68.908
+  },
+  {
+    "index": 23,
+    "level": "parameter",
+    "fault": "friction(slipper_right;value=0.05)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.00023807420809909867,
+      "mismatch": 0.0026700719758532623
+    },
+    "chosen_level": "none",
+    "chosen_edit": [],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.00023807420809909867,
+      "mismatch": 0.0026700719758532623
+    },
+    "implicated": [
+      "slipper_right",
+      "slipper_left"
+    ],
+    "rollouts": 14,
+    "held_none": {
+      "mean_m": 0.01269874614403708,
+      "mismatch": 0.028964476433712562
+    },
+    "held_state": {
+      "mean_m": 0.01269874614403708,
+      "mismatch": 0.028964476433712562
+    },
+    "held_chosen": {
+      "mean_m": 0.01269874614403708,
+      "mismatch": 0.028964476433712562
+    },
+    "seconds": 28.466
+  },
+  {
+    "index": 31,
+    "level": "structure",
+    "fault": "to_static(door)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.025185038286063343,
+      "mismatch": 0.08103087996285117
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "shift(door;by=[0.0004783855314553165,0.020019119348611024,-0.00005728758944103518])",
+      "to_static(door)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0.000685784805868989,
+      "mismatch": 0.03424657534246575
+    },
+    "implicated": [
+      "door",
+      "armchair_cushion",
+      "subwoofer",
+      "footstool",
+      "armchair",
+      "slipper_right"
+    ],
+    "rollouts": 42,
+    "held_none": {
+      "mean_m": 0.021712286567172716,
+      "mismatch": 0.03424657534246575
+    },
+    "held_state": {
+      "mean_m": 0.021747955988039237,
+      "mismatch": 0.03424657534246575
+    },
+    "held_chosen": {
+      "mean_m": 0.000685784805868989,
+      "mismatch": 0.03424657534246575
+    },
+    "seconds": 90.828
+  },
+  {
+    "index": 39,
+    "level": "structure",
+    "fault": "to_static(slipper_left)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0064346541175708495,
+      "mismatch": 0.05078941258416531
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_static(slipper_left)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "armchair_cushion",
+      "slipper_left",
+      "slipper_right",
+      "subwoofer",
+      "footstool",
+      "armchair"
+    ],
+    "rollouts": 38,
+    "held_none": {
+      "mean_m": 0.03331360752934173,
+      "mismatch": 0.0765033666124913
+    },
+    "held_state": {
+      "mean_m": 0.03331360752934173,
+      "mismatch": 0.0765033666124913
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 81.945
+  },
+  {
+    "index": 47,
+    "level": "structure",
+    "fault": "to_movable(window)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0013182053086770824,
+      "mismatch": 0.028093800789412583
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "to_movable(window)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "piano_bench",
+      "plant",
+      "window"
+    ],
+    "rollouts": 21,
+    "held_none": {
+      "mean_m": 0.0004979900833265276,
+      "mismatch": 0.009925702345019735
+    },
+    "held_state": {
+      "mean_m": 0.0004979900833265276,
+      "mismatch": 0.009925702345019735
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 29.082
+  },
+  {
+    "index": 55,
+    "level": "structure",
+    "fault": "to_movable(piano_rug)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.013021968325395759,
+      "mismatch": 0.046900394706292085
+    },
+    "chosen_level": "parameter",
+    "chosen_edit": [
+      "friction(plant;value=0.02)"
+    ],
+    "exact": false,
+    "observed_chosen": {
+      "mean_m": 0.011147733331915278,
+      "mismatch": 0.04713257487810541
+    },
+    "implicated": [
+      "piano_bench",
+      "speaker_right",
+      "plant"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.05562012946819774,
+      "mismatch": 0.1090085906663571
+    },
+    "held_state": {
+      "mean_m": 0.05562012946819774,
+      "mismatch": 0.1090085906663571
+    },
+    "held_chosen": {
+      "mean_m": 0.05965003629773512,
+      "mismatch": 0.10906663570931042
+    },
+    "seconds": 23.212
+  },
+  {
+    "index": 63,
+    "level": "structure",
+    "fault": "merge(coffee_table;into=\"floor\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.015109086697898007,
+      "mismatch": 0.05549106106338519
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(coffee_table;into=\"floor\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "bowl",
+      "carafe",
+      "wine_glass",
+      "armchair_cushion",
+      "coffee_table",
+      "footstool"
+    ],
+    "rollouts": 40,
+    "held_none": {
+      "mean_m": 0.03276195565603945,
+      "mismatch": 0.08062456466217785
+    },
+    "held_state": {
+      "mean_m": 0.03276195565603945,
+      "mismatch": 0.08062456466217785
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 42.333
+  },
+  {
+    "index": 71,
+    "level": "structure",
+    "fault": "merge(speaker_left;into=\"floor\")",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.010204346461898113,
+      "mismatch": 0.05363361968887857
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "merge(speaker_left;into=\"floor\")"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "speaker_left",
+      "armchair_cushion",
+      "bowl",
+      "footstool",
+      "wine_glass"
+    ],
+    "rollouts": 37,
+    "held_none": {
+      "mean_m": 0.0338036113244097,
+      "mismatch": 0.08590666357093105
+    },
+    "held_state": {
+      "mean_m": 0.0338036113244097,
+      "mismatch": 0.08590666357093105
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 38.482
+  },
+  {
+    "index": 79,
+    "level": "structure",
+    "fault": "split(coffee_table)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.0015933627910875675,
+      "mismatch": 0.026468539586719294
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(coffee_table)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "carafe",
+      "coffee_table",
+      "wine_glass",
+      "bowl"
+    ],
+    "rollouts": 28,
+    "held_none": {
+      "mean_m": 0.015405856404635158,
+      "mismatch": 0.04097980032505224
+    },
+    "held_state": {
+      "mean_m": 0.015405856404635158,
+      "mismatch": 0.04097980032505224
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 29.394
+  },
+  {
+    "index": 87,
+    "level": "structure",
+    "fault": "split(plant)",
+    "observable": true,
+    "observed_none": {
+      "mean_m": 0.002201694048148099,
+      "mismatch": 0.0262944044578593
+    },
+    "chosen_level": "structure",
+    "chosen_edit": [
+      "split(plant)"
+    ],
+    "exact": true,
+    "observed_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "implicated": [
+      "speaker_right",
+      "plant",
+      "piano_bench"
+    ],
+    "rollouts": 20,
+    "held_none": {
+      "mean_m": 0.00962555098720274,
+      "mismatch": 0.025888089157185976
+    },
+    "held_state": {
+      "mean_m": 0.00962555098720274,
+      "mismatch": 0.025888089157185976
+    },
+    "held_chosen": {
+      "mean_m": 0,
+      "mismatch": 0
+    },
+    "seconds": 18.143
+  }
+]

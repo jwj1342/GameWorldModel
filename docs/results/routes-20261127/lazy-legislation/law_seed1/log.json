@@ -1,0 +1,3221 @@
+[
+ {
+  "step": 0,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "plate_2",
+    "lamp"
+   ]
+  },
+  "key": "hold_under(plate,lamp)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "hold_object_under_active_source",
+   "retcon": 0
+  },
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 1,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "paper",
+    "lighter"
+   ]
+  },
+  "key": "light_with(paper,lighter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "light_with_flame_source",
+   "retcon": 0
+  },
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 2,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "towel",
+    "mug"
+   ]
+  },
+  "key": "put_in(towel,mug)",
+  "fault": true,
+  "legislation": {
+   "calls": 2,
+   "rejected": [
+    "the reply is not one JSON object"
+   ],
+   "kind": "rule",
+   "name": "put_in_container_by_size",
+   "retcon": 0
+  },
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The towel is now inside the mug."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 3,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "close_closable_container",
+   "retcon": 0
+  },
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The microwave is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 4,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_on_switchable",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "It switches on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 5,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "plate_2",
+    "sink"
+   ]
+  },
+  "key": "put_in(plate,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The plate_2 is now inside the sink."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 6,
+  "action": {
+   "verb": "open",
+   "args": [
+    "trash_bin"
+   ]
+  },
+  "key": "open(trash_bin)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "open_closable",
+   "retcon": 0
+  },
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it is already open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 7,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "glass"
+   ]
+  },
+  "key": "drop(glass)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "drop_held_object_to_floor",
+   "retcon": 0
+  },
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 8,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "sponge",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(sponge,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 9,
+  "action": {
+   "verb": "cut_with",
+   "args": [
+    "apple_2",
+    "knife"
+   ]
+  },
+  "key": "cut_with(apple,knife)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "cut_with_sharp_tool",
+   "retcon": 0
+  },
+  "fired": [
+   "cut_with_sharp_tool"
+  ],
+  "said": [
+   "The apple is cut into pieces with the knife."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 10,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_off(microwave)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_off_switchable",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_switchable"
+  ],
+  "said": [
+   "The microwave is switched off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 11,
+  "action": {
+   "verb": "take",
+   "args": [
+    "bowl"
+   ]
+  },
+  "key": "take(bowl)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "take_portable_into_hand",
+   "retcon": 0
+  },
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "You pick it up."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 12,
+  "action": {
+   "verb": "close",
+   "args": [
+    "trash_bin"
+   ]
+  },
+  "key": "close(trash_bin)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The trash_bin is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 13,
+  "action": {
+   "verb": "close",
+   "args": [
+    "fridge"
+   ]
+  },
+  "key": "close(fridge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The fridge is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 14,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "kettle",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(kettle,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 15,
+  "action": {
+   "verb": "cut_with",
+   "args": [
+    "butter",
+    "knife"
+   ]
+  },
+  "key": "cut_with(butter,knife)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "cut_with_sharp_tool"
+  ],
+  "said": [
+   "Nothing happens: something is shut inside a closed container and cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 16,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "paper",
+    "lighter"
+   ]
+  },
+  "key": "light_with(paper,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 17,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "mug_2"
+   ]
+  },
+  "key": "drop(mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 18,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it is already open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 19,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "phone",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(phone,towel)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "wipe_with_absorbent",
+   "retcon": 0
+  },
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 20,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "lamp"
+   ]
+  },
+  "key": "turn_on(lamp)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "It switches on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 21,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "Nothing happens: it is already closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 22,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "pot",
+    "mug_2"
+   ]
+  },
+  "key": "put_in(pot,mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "Nothing happens: there is not enough room inside."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 23,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "bowl",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(bowl,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: the source is not switched on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 24,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "plate"
+   ]
+  },
+  "key": "drop(plate)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 25,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "lamp"
+   ]
+  },
+  "key": "turn_on(lamp)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 26,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "turn_off(lighter)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "schema_only",
+   "name": "lighter_is_switchable",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 27,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "mug",
+    "stove"
+   ]
+  },
+  "key": "pour_into(mug,stove)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "pour_contents_into_target",
+   "retcon": 0
+  },
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "The contents spilled out onto the target."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 28,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "turn_off(kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 29,
+  "action": {
+   "verb": "close",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "close(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The cupboard is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 30,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_on(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "It switches on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 31,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "book",
+    "lighter"
+   ]
+  },
+  "key": "light_with(book,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 32,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "lamp"
+   ]
+  },
+  "key": "turn_on(lamp)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 33,
+  "action": {
+   "verb": "take",
+   "args": [
+    "apple_2"
+   ]
+  },
+  "key": "take(apple)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "You pick it up."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 34,
+  "action": {
+   "verb": "close",
+   "args": [
+    "book"
+   ]
+  },
+  "key": "close(book)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "Nothing happens: it has no door or lid to close."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 35,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "glass"
+   ]
+  },
+  "key": "drop(glass)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 36,
+  "action": {
+   "verb": "close",
+   "args": [
+    "pot"
+   ]
+  },
+  "key": "close(pot)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The pot is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 37,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "bowl",
+    "mug_2"
+   ]
+  },
+  "key": "pour_into(bowl,mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 38,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "plate",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(plate,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is shut away in a closed container."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 39,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_off(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_switchable"
+  ],
+  "said": [
+   "The stove is switched off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 40,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "lamp"
+   ]
+  },
+  "key": "turn_on(lamp)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 41,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "mug_2",
+    "stove"
+   ]
+  },
+  "key": "light_with(mug,stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: that gives no flame."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 42,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it is already open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 43,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "egg"
+   ]
+  },
+  "key": "turn_off(egg)",
+  "fault": true,
+  "legislation": {
+   "calls": 1,
+   "rejected": [],
+   "kind": "rule",
+   "name": "turn_off_without_switch",
+   "retcon": 0
+  },
+  "fired": [
+   "turn_off_without_switch"
+  ],
+  "said": [
+   "Nothing happens: egg has no switch to turn off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 44,
+  "action": {
+   "verb": "take",
+   "args": [
+    "lighter"
+   ]
+  },
+  "key": "take(lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 45,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "knife",
+    "drawer"
+   ]
+  },
+  "key": "put_in(knife,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The knife is now inside the drawer."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 46,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "egg",
+    "stove"
+   ]
+  },
+  "key": "put_on(egg,stove)",
+  "fault": true,
+  "legislation": {
+   "calls": 2,
+   "rejected": [
+    "the reply is not one JSON object"
+   ],
+   "kind": "rule",
+   "name": "put_on_surface",
+   "retcon": 0
+  },
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "Nothing happens: it is shut inside a closed container."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 47,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "turn_on(kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "It switches on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 48,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "It opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 49,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "glass",
+    "sponge"
+   ]
+  },
+  "key": "wipe_with(glass,sponge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 50,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "bread",
+    "plate_2"
+   ]
+  },
+  "key": "pour_into(bread,plate)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: that cannot be poured out."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 51,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "mug",
+    "sink"
+   ]
+  },
+  "key": "pour_into(mug,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 52,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "paper"
+   ]
+  },
+  "key": "drop(paper)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 53,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "stove"
+   ]
+  },
+  "key": "turn_off(stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 54,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "mug",
+    "sink"
+   ]
+  },
+  "key": "pour_into(mug,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 55,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "It switches on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 56,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "egg",
+    "counter"
+   ]
+  },
+  "key": "put_on(egg,counter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "Nothing happens: it is shut inside a closed container."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 57,
+  "action": {
+   "verb": "close",
+   "args": [
+    "book"
+   ]
+  },
+  "key": "close(book)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "Nothing happens: it has no door or lid to close."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 58,
+  "action": {
+   "verb": "open",
+   "args": [
+    "fridge"
+   ]
+  },
+  "key": "open(fridge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "It opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 59,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "candle",
+    "cupboard"
+   ]
+  },
+  "key": "put_in(candle,cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The candle is now inside the cupboard."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 60,
+  "action": {
+   "verb": "cut_with",
+   "args": [
+    "mug",
+    "phone"
+   ]
+  },
+  "key": "cut_with(mug,phone)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "cut_with_sharp_tool"
+  ],
+  "said": [
+   "Nothing happens: that tool is not sharp enough to cut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 61,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "mug",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(mug,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 62,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "drawer",
+    "lighter"
+   ]
+  },
+  "key": "hold_under(drawer,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 63,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "stove",
+    "microwave"
+   ]
+  },
+  "key": "pour_into(stove,microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: that cannot be poured out."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 64,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "ice_cube",
+    "pot"
+   ]
+  },
+  "key": "put_in(ice_cube,pot)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The ice_cube is now inside the pot."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 65,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "apple_2",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(apple,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: the source is not switched on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 66,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "counter",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(counter,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 67,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "glass",
+    "sink"
+   ]
+  },
+  "key": "pour_into(glass,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 68,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The drawer is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 69,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it is already open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 70,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "bowl",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(bowl,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: the source is not switched on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 71,
+  "action": {
+   "verb": "open",
+   "args": [
+    "pot"
+   ]
+  },
+  "key": "open(pot)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "It opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 72,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "phone"
+   ]
+  },
+  "key": "turn_on(phone)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: it has no switch."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 73,
+  "action": {
+   "verb": "close",
+   "args": [
+    "paper"
+   ]
+  },
+  "key": "close(paper)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "Nothing happens: it has no door or lid to close."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 74,
+  "action": {
+   "verb": "open",
+   "args": [
+    "book"
+   ]
+  },
+  "key": "open(book)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it has no door or lid to open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 75,
+  "action": {
+   "verb": "take",
+   "args": [
+    "apple"
+   ]
+  },
+  "key": "take(apple)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 76,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "plate",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(plate,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 77,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "bread"
+   ]
+  },
+  "key": "turn_on(bread)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: it has no switch."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 78,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "sponge",
+    "drawer"
+   ]
+  },
+  "key": "hold_under(sponge,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 79,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "Nothing happens: it is already closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 80,
+  "action": {
+   "verb": "open",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "open(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "It opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 81,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "candle",
+    "lighter"
+   ]
+  },
+  "key": "light_with(candle,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 82,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "ice_cube",
+    "lamp"
+   ]
+  },
+  "key": "hold_under(ice_cube,lamp)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 83,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "lamp"
+   ]
+  },
+  "key": "turn_on(lamp)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 84,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "glass",
+    "kettle"
+   ]
+  },
+  "key": "pour_into(glass,kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 85,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "bowl",
+    "glass"
+   ]
+  },
+  "key": "pour_into(bowl,glass)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 86,
+  "action": {
+   "verb": "cut_with",
+   "args": [
+    "paper",
+    "knife"
+   ]
+  },
+  "key": "cut_with(paper,knife)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "cut_with_sharp_tool"
+  ],
+  "said": [
+   "The paper is cut into pieces with the knife."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 87,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "phone",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(phone,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 88,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "mug_2",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(mug,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 89,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "mug_2",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(mug,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 90,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "glass"
+   ]
+  },
+  "key": "drop(glass)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 91,
+  "action": {
+   "verb": "take",
+   "args": [
+    "mug"
+   ]
+  },
+  "key": "take(mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 92,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "mug_2"
+   ]
+  },
+  "key": "turn_off(mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_without_switch"
+  ],
+  "said": [
+   "Nothing happens: mug_2 has no switch to turn off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 93,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "candle",
+    "lighter"
+   ]
+  },
+  "key": "light_with(candle,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 94,
+  "action": {
+   "verb": "close",
+   "args": [
+    "pot"
+   ]
+  },
+  "key": "close(pot)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The pot is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 95,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "mug_2",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(mug,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 96,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "phone",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(phone,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 97,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "lighter",
+    "towel"
+   ]
+  },
+  "key": "pour_into(lighter,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: that cannot be poured out."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 98,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "glass",
+    "bowl"
+   ]
+  },
+  "key": "pour_into(glass,bowl)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 99,
+  "action": {
+   "verb": "open",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "open(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "It opens and the interlock switches it off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 100,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it is already open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 101,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "apple"
+   ]
+  },
+  "key": "drop(apple)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 102,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "mug",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(mug,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 103,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "bowl",
+    "pot"
+   ]
+  },
+  "key": "pour_into(bowl,pot)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 104,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "mug",
+    "plate"
+   ]
+  },
+  "key": "put_on(mug,plate)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "The mug is placed on the plate."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 105,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: the door is open, so it will not start."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 106,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "kettle",
+    "mug"
+   ]
+  },
+  "key": "pour_into(kettle,mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 107,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The drawer is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 108,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "turn_off(kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_switchable"
+  ],
+  "said": [
+   "The kettle is switched off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 109,
+  "action": {
+   "verb": "close",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "close(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "The microwave is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 110,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "glass"
+   ]
+  },
+  "key": "drop(glass)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 111,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "sink",
+    "glass"
+   ]
+  },
+  "key": "put_on(sink,glass)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "Nothing happens: it cannot be picked up and moved."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 112,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "glass",
+    "kettle"
+   ]
+  },
+  "key": "pour_into(glass,kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 113,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "plate_2",
+    "stove"
+   ]
+  },
+  "key": "put_on(plate,stove)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "The plate_2 is placed on the stove."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 114,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "kettle",
+    "sink"
+   ]
+  },
+  "key": "pour_into(kettle,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 115,
+  "action": {
+   "verb": "take",
+   "args": [
+    "towel"
+   ]
+  },
+  "key": "take(towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 116,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "candle",
+    "lighter"
+   ]
+  },
+  "key": "light_with(candle,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 117,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "counter",
+    "bread"
+   ]
+  },
+  "key": "put_on(counter,bread)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "Nothing happens: it cannot be picked up and moved."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 118,
+  "action": {
+   "verb": "open",
+   "args": [
+    "pot"
+   ]
+  },
+  "key": "open(pot)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "It opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 119,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "plate_2",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(plate,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 120,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "microwave",
+    "drawer"
+   ]
+  },
+  "key": "hold_under(microwave,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 121,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "bowl",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(bowl,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: the source is not switched on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 122,
+  "action": {
+   "verb": "take",
+   "args": [
+    "egg"
+   ]
+  },
+  "key": "take(egg)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 123,
+  "action": {
+   "verb": "drop",
+   "args": [
+    "apple"
+   ]
+  },
+  "key": "drop(apple)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "drop_held_object_to_floor"
+  ],
+  "said": [
+   "Nothing happens: it is not being held."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 124,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "bowl",
+    "kettle"
+   ]
+  },
+  "key": "pour_into(bowl,kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 125,
+  "action": {
+   "verb": "take",
+   "args": [
+    "apple"
+   ]
+  },
+  "key": "take(apple)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 126,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "mug_2",
+    "bowl"
+   ]
+  },
+  "key": "pour_into(mug,bowl)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 127,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "glass",
+    "drawer"
+   ]
+  },
+  "key": "put_in(glass,drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The glass is now inside the drawer."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 128,
+  "action": {
+   "verb": "take",
+   "args": [
+    "knife"
+   ]
+  },
+  "key": "take(knife)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: it is inside something that is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 129,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "plate",
+    "plate_2"
+   ]
+  },
+  "key": "put_on(plate,plate)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "The plate is placed on the plate_2."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 130,
+  "action": {
+   "verb": "cut_with",
+   "args": [
+    "candle",
+    "knife"
+   ]
+  },
+  "key": "cut_with(candle,knife)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "cut_with_sharp_tool"
+  ],
+  "said": [
+   "Nothing happens: something is shut inside a closed container and cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 131,
+  "action": {
+   "verb": "turn_off",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "turn_off(kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_off_switchable"
+  ],
+  "said": [
+   "Nothing happens: it is already off."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 132,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "bowl",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(bowl,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: the source is not switched on."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 133,
+  "action": {
+   "verb": "cut_with",
+   "args": [
+    "apple_2",
+    "knife"
+   ]
+  },
+  "key": "cut_with(apple,knife)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "cut_with_sharp_tool"
+  ],
+  "said": [
+   "Nothing happens: something is shut inside a closed container and cannot be reached."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 134,
+  "action": {
+   "verb": "take",
+   "args": [
+    "kettle"
+   ]
+  },
+  "key": "take(kettle)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 135,
+  "action": {
+   "verb": "put_on",
+   "args": [
+    "stove",
+    "mug_2"
+   ]
+  },
+  "key": "put_on(stove,mug)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_on_surface"
+  ],
+  "said": [
+   "Nothing happens: it cannot be picked up and moved."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 136,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "ice_cube",
+    "sink"
+   ]
+  },
+  "key": "put_in(ice_cube,sink)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The ice_cube is now inside the sink."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 137,
+  "action": {
+   "verb": "open",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "open(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it is already open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 138,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "towel",
+    "lighter"
+   ]
+  },
+  "key": "light_with(towel,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 139,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "mug",
+    "pot"
+   ]
+  },
+  "key": "pour_into(mug,pot)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: there is nothing inside to pour."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 140,
+  "action": {
+   "verb": "take",
+   "args": [
+    "butter"
+   ]
+  },
+  "key": "take(butter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 141,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "plate_2",
+    "towel"
+   ]
+  },
+  "key": "wipe_with(plate,towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 142,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "book",
+    "lighter"
+   ]
+  },
+  "key": "light_with(book,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 143,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "apple_2",
+    "book"
+   ]
+  },
+  "key": "put_in(apple,book)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "Nothing happens: that cannot hold things inside."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 144,
+  "action": {
+   "verb": "open",
+   "args": [
+    "egg"
+   ]
+  },
+  "key": "open(egg)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "Nothing happens: it has no door or lid to open."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 145,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "mug",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(mug,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 146,
+  "action": {
+   "verb": "pour_into",
+   "args": [
+    "trash_bin",
+    "microwave"
+   ]
+  },
+  "key": "pour_into(trash_bin,microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "pour_contents_into_target"
+  ],
+  "said": [
+   "Nothing happens: the source is closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 147,
+  "action": {
+   "verb": "cut_with",
+   "args": [
+    "apple_2",
+    "cupboard"
+   ]
+  },
+  "key": "cut_with(apple,cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "cut_with_sharp_tool"
+  ],
+  "said": [
+   "Nothing happens: that tool is not sharp enough to cut."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 148,
+  "action": {
+   "verb": "take",
+   "args": [
+    "towel"
+   ]
+  },
+  "key": "take(towel)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 149,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "apple",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(apple,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 150,
+  "action": {
+   "verb": "wipe_with",
+   "args": [
+    "plate",
+    "sponge"
+   ]
+  },
+  "key": "wipe_with(plate,sponge)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "wipe_with_absorbent"
+  ],
+  "said": [
+   "Nothing happens: it is already dry."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 151,
+  "action": {
+   "verb": "open",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "open(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "open_closable"
+  ],
+  "said": [
+   "It opens."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 152,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "kettle",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(kettle,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: you are not holding the object, so you cannot hold it under anything."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 153,
+  "action": {
+   "verb": "light_with",
+   "args": [
+    "stove",
+    "lighter"
+   ]
+  },
+  "key": "light_with(stove,lighter)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "light_with_flame_source"
+  ],
+  "said": [
+   "Nothing happens: the flame source is stored away inside something and cannot be used."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 154,
+  "action": {
+   "verb": "close",
+   "args": [
+    "drawer"
+   ]
+  },
+  "key": "close(drawer)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "close_closable_container"
+  ],
+  "said": [
+   "Nothing happens: it is already closed."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 155,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "cupboard"
+   ]
+  },
+  "key": "turn_on(cupboard)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: it has no switch."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 156,
+  "action": {
+   "verb": "put_in",
+   "args": [
+    "glass",
+    "bowl"
+   ]
+  },
+  "key": "put_in(glass,bowl)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "put_in_container_by_size"
+  ],
+  "said": [
+   "The glass is now inside the bowl."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 157,
+  "action": {
+   "verb": "take",
+   "args": [
+    "pan"
+   ]
+  },
+  "key": "take(pan)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "take_portable_into_hand"
+  ],
+  "said": [
+   "Nothing happens: the hand cannot hold any more."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 158,
+  "action": {
+   "verb": "turn_on",
+   "args": [
+    "microwave"
+   ]
+  },
+  "key": "turn_on(microwave)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "turn_on_switchable"
+  ],
+  "said": [
+   "Nothing happens: the door is open, so it will not start."
+  ],
+  "unresolved": false
+ },
+ {
+  "step": 159,
+  "action": {
+   "verb": "hold_under",
+   "args": [
+    "apple_2",
+    "faucet"
+   ]
+  },
+  "key": "hold_under(apple,faucet)",
+  "fault": false,
+  "legislation": null,
+  "fired": [
+   "hold_object_under_active_source"
+  ],
+  "said": [
+   "Nothing happens: the source is not switched on."
+  ],
+  "unresolved": false
+ }
+]

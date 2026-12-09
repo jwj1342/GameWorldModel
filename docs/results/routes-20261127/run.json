@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-27",
+  "git_commit": "010dd6f409758adf0b93523c8e273364ae8bcea6",
+  "working_tree": "在这个提交上加了未提交的改动：harness/bench_sequence.mjs 导出五个函数；新增 scripts/probes/ 下的探针、prompts/world_legislator.md",
+  "cluster": "Vulcan",
+  "node": "compute1（CPU 节点，8 核 16 GB 的交互式分配，作业 2638064 和 2641767）",
+  "environment": "module load StdEnv/2023 nodejs/24.22.3；three 与 rapier 取自 work/bench/node/node_modules",
+  "scene": "docs/results/bench-room-20261125（Mip-NeRF 360 room，31 个物体）",
+  "runs": {
+    "mutation-score": { "job_script": "jobs/route_mutation_score.sh; jobs/route_mutation_jitter.sh", "command": "node scripts/probes/probe_mutation_score.mjs --cand docs/results/bench-room-20261125 --out DIR --shard i/8", "note": "139 个缺陷 + 15 个挪 2 毫米的噪声对照；hinge_free(door) 让序列执行器崩溃，单独重跑并把崩溃记成结果" },
+    "layered-repair": { "job_script": "jobs/route_layered_repair.sh", "command": "node scripts/probes/probe_layered_repair.mjs --cand docs/results/bench-room-20261125 --out DIR --plan passive|active --shard i/8", "note": "92 处差别 × 两种观测计划" },
+    "interaction-locality": { "command": "node scripts/probes/probe_interaction_locality.mjs --data data/epic-kitchens-100 --out FILE", "data": "EPIC-KITCHENS-100 的 train + validation 动作标注，76885 条动作、633 段视频" },
+    "granularity-sweep": { "command": "node scripts/probes/probe_granularity_sweep.mjs --cand docs/results/bench-room-20261125 --out FILE" },
+    "lazy-legislation": { "job_script": "jobs/route_lazy_legislation.sh; jobs/route_lazy_legislation_scripted.sh", "command": "NODE_USE_ENV_PROXY=1 node scripts/probes/probe_lazy_legislation.mjs --style law|case --player random|scripted --steps 160 --seed 1 --out DIR", "model": "anthropic/claude-sonnet-5.5（经 OpenRouter，temperature 0）", "seed": 1 }
+  },
+  "determinism": "物理探针不含随机数，同一输入重跑逐位相同；立法探针的动作流由种子决定，模型输出不保证可复现"
+}

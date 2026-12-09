@@ -256,3 +256,31 @@ WorldBench,WorldBench: Evaluating LLMs on Three.js Voxel World Generation,2026,2
 "WorldCoder, a Model-Based LLM Agent","WorldCoder, a Model-Based LLM Agent: Building World Models by Writing Code and Interacting with the Environment",2024,2402.12275,survey,,,原有编号,2402.12275-worldcoder-a-model-based-llm-agent.pdf,https://arxiv.org/abs/2402.12275
 WorldMirror,WorldMirror: Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations,2026,2610.31834,slides,,,原有编号,2610.31834-worldmirror.pdf,https://arxiv.org/abs/2610.31834
 WorldStream,WorldStream: Streaming Interactive 3D Worlds with Hierarchical Planning and Persistent State,2026,2610.28827,storyline,,,原有编号,2610.28827-worldstream.pdf,https://arxiv.org/abs/2610.28827
+Story2Game,STORY2GAME: Generating (Almost) Everything in an Interactive Fiction Game,2025,2505.03547,routes,,,调研子任务读过原文,,https://arxiv.org/abs/2505.03547
+Web World Models,Web World Models,2025,2512.23676,routes,,,调研子任务读过原文,,https://arxiv.org/abs/2512.23676
+SlopCodeBench,SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon Iterative Tasks,2026,2603.24755,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2603.24755
+SWE-Milestone,SWE-Milestone: Evaluating AI Agents on Continuous Software Evolution,2026,2603.13428,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2603.13428
+Library Drift,Library Drift: Diagnosing and Fixing a Silent Failure Mode in Self-Evolving LLM Skill Libraries,2026,2605.19576,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2605.19576
+Reproducing History Is Not Enough,Reproducing History Is Not Enough: Intervention-Level Assurance for LLM-Generated Simulators,2026,2611.31736,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2611.31736
+Just in Time World Modeling,"""Just in Time"" World Modeling Supports Human Planning and Reasoning",2026,2601.14514,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2601.14514
+ClawVM,ClawVM: Harness-Managed Virtual Memory for Stateful Tool-Using LLM Agents,2026,2604.10352,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2604.10352
+Adaptive Merging,Adaptive Merging for Rigid Body Simulation,2020,,routes,,,调研子任务读过项目页摘要,,https://doi.org/10.1145/3386569.3392417
+EPIC-KITCHENS-100,"Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100",2020,2006.13256,routes,,,编号凭记忆填（待核）,,https://arxiv.org/abs/2006.13256
+Law-to-Action,Open-World Law-to-Action: Vision-Language Priors and Touch for Parts with Hidden Physics,2026,2610.33705,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2610.33705
+HYDRA,A Domain-Independent Agent Architecture for Adaptive Operation in Evolving Open Worlds,2023,2306.06272,routes;slides,,,读过正文前十万字符（2026-12-02）,,https://arxiv.org/abs/2306.06272
+ScIntBench,ScIntBench: Physical Interaction Plausibility in 3D Scene Generation,2026,2610.37326,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2610.37326
+Frontier3DBench,"Frontier3DBench: Benchmarking Coding Agents for 3D Creation across Objects, Scenes, and Interactive Open Worlds",2026,2611.09017,routes,,,调研子任务读过原文,,https://arxiv.org/abs/2611.09017
+CADTests,Text-to-CAD Evaluation with CADTests,2026,2605.07807,routes,,,调研子任务读过原文,,https://arxiv.org/abs/2605.07807
+GateTruth,GateTruth: Auditing the Rigor of RTL Design Benchmarks via Mutation Testing,2026,2608.12635,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2608.12635
+PHYFU,PHYFU: Fuzzing Modern Physics Simulation Engines,2023,2307.10818,routes,,,调研子任务读过摘要,,https://arxiv.org/abs/2307.10818
+DemoFoundry,DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering,2026,2611.34671,slides,,,读过原文大部分（2026-12-01）,,https://arxiv.org/abs/2611.34671
+BWM-Forge,BWM-Forge: Agentic World Programming for Embodied Intelligence,2026,2611.16221,slides,,,读过原文页面上的摘要（2026-12-02）,,https://arxiv.org/abs/2611.16221
+EMPIRIC,EMPIRIC: Experiment-Driven Learning of Residual World Models for Robot Planning,2026,2609.35047,slides,,,读过原文前一半和局限部分（2026-12-01、2026-12-02）,,https://arxiv.org/abs/2609.35047
+EvolvingNav,Beyond the Remembered World: Predictive 4D Belief for Persistent Navigation in Evolving Worlds,2026,2609.39166,slides,,,读过正文前十万字符（2026-12-02）,,https://arxiv.org/abs/2609.39166
+WorldLines,WorldLines: Benchmarking and Modeling Long-Horizon Stateful Embodied Agents,2026,2606.18847,slides,,,读过原文页面上的摘要（2026-12-02）,,https://arxiv.org/abs/2606.18847
+NovPhy,NovPhy: A Testbed for Physical Reasoning in Open-world Environments,2023,2303.01711,slides,,,读过原文页面上的摘要（2026-12-02）,,https://arxiv.org/abs/2303.01711
+Real-is-Sim,Real-is-Sim: Bridging the Sim-to-Real Gap with a Dynamic Digital Twin,2025,2504.03597,slides,,,读过正文前十万字符（2026-12-02）,,https://arxiv.org/abs/2504.03597
+Embodied Gaussians,Physically Embodied Gaussian Splatting: A Realtime Correctable World Model for Robotics,2024,2406.10788,slides,,,读过原文页面上的摘要（2026-12-02）,,https://arxiv.org/abs/2406.10788
+World Agent,World Agent: Can Language Models Keep a World Running?,2026,2609.32692,slides,,,读过正文前十万字符（2026-12-02）,,https://arxiv.org/abs/2609.32692
+RoboSimReady,RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?,2026,2612.00957,slides,,,读过原文页面上的摘要（2026-12-02）,,https://arxiv.org/abs/2612.00957
+PatchWorld,PatchWorld: Gradient-Free Optimization of Executable World Models for Agent Environments,2026,2605.30880,slides,,,读过原文页面上的摘要（2026-12-02）,,https://arxiv.org/abs/2605.30880

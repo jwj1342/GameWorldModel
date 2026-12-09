@@ -1,0 +1,1031 @@
+{
+ "schema": {
+  "tags": {
+   "hand": [],
+   "floor": [],
+   "fridge": [],
+   "microwave": [],
+   "stove": [],
+   "faucet": [],
+   "sink": [],
+   "drawer": [],
+   "cupboard": [],
+   "trash_bin": [],
+   "counter": [],
+   "mug": [],
+   "glass": [],
+   "kettle": [],
+   "pot": [],
+   "pan": [],
+   "bowl": [],
+   "plate": [],
+   "knife": [],
+   "sponge": [],
+   "towel": [],
+   "lighter": [],
+   "candle": [],
+   "paper": [],
+   "book": [],
+   "ice_cube": [],
+   "butter": [],
+   "egg": [],
+   "apple": [],
+   "bread": [],
+   "phone": [],
+   "lamp": []
+  },
+  "fields": {
+   "burning": {
+    "default": false,
+    "by_type": {
+     "paper": false
+    },
+    "doc": "true when the object is on fire"
+   },
+   "open": {
+    "default": false,
+    "by_type": {
+     "microwave": true
+    },
+    "doc": "true when the object's door or lid is open"
+   },
+   "powered": {
+    "default": false,
+    "by_type": {
+     "microwave": false
+    },
+    "doc": "true while the appliance is switched on and running"
+   },
+   "broken": {
+    "default": false,
+    "by_type": {
+     "glass": false
+    },
+    "doc": "true when the object has shattered"
+   },
+   "wet": {
+    "default": false,
+    "by_type": {
+     "sponge": false
+    },
+    "doc": "true when the object is soaked with water"
+   },
+   "cut": {
+    "default": false,
+    "by_type": {},
+    "doc": "true when the object has been cut into pieces"
+   },
+   "filled": {
+    "default": false,
+    "by_type": {},
+    "doc": "true when the container holds water"
+   }
+  }
+ },
+ "rules": [
+  {
+   "name": "hold_plate_under_lamp",
+   "verb": "hold_under",
+   "key": "hold_under(plate,lamp)",
+   "doc": "Holding a plate under a lamp requires the plate to be in the hand; the plate is merely lit or warmed slightly and nothing changes in the world state.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'plate' && world.objects[action.args[1]].type === 'lamp';",
+   "apply": "var p = world.objects[action.args[0]]; if (p.in !== 'hand') { return 'Nothing happens: the plate must be held in the hand before it can be held under the lamp.'; } return 'You hold the plate under the lamp; it is lit, but nothing about it changes.';"
+  },
+  {
+   "name": "light_paper_with_lighter",
+   "verb": "light_with",
+   "key": "light_with(paper,lighter)",
+   "doc": "Lighting a sheet of paper with a lighter requires holding the lighter, and sets the paper burning if it is not already.",
+   "applies": "var a=world.objects[action.args[0]], b=world.objects[action.args[1]]; return action.verb==='light_with' && action.args.length===2 && !!a && !!b && a.type==='paper' && b.type==='lighter';",
+   "apply": "var p=world.objects[action.args[0]], l=world.objects[action.args[1]]; if(l.in!=='hand'){return 'Nothing happens: you must hold the lighter to use it.';} if(p.burning===true){return 'Nothing happens: the paper is already burning.';} p.burning=true; return 'The lighter flame catches the paper and it starts burning.';"
+  },
+  {
+   "name": "put_towel_in_mug",
+   "verb": "put_in",
+   "key": "put_in(towel,mug)",
+   "doc": "A tea towel is soft and can be stuffed into a mug, so it ends up inside the mug (and no longer on any surface or in the hand), unless it is already in there.",
+   "applies": "if (action.verb !== 'put_in' || action.args.length !== 2) return false; var a = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; return !!a && !!b && a.type === 'towel' && b.type === 'mug';",
+   "apply": "var t = world.objects[action.args[0]]; var m = world.objects[action.args[1]]; if (t.in === action.args[1]) return 'Nothing happens: the towel is already in the mug.'; t.in = action.args[1]; t.on = null; return 'You stuff the towel into the mug.';"
+  },
+  {
+   "name": "close_microwave",
+   "verb": "close",
+   "key": "close(microwave)",
+   "doc": "Closing a microwave with its door open shuts the door; if the door is already closed nothing happens.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'microwave';",
+   "apply": "var m = world.objects[action.args[0]]; if (!m.open) { return 'Nothing happens: the microwave door is already closed.'; } m.open = false; return 'You close the microwave door.';"
+  },
+  {
+   "name": "turn_on_microwave",
+   "verb": "turn_on",
+   "key": "turn_on(microwave)",
+   "doc": "Turning on a microwave with its door closed makes it run (powered), heating what is inside; with the door open it will not start, and if it is already running nothing changes.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'microwave';",
+   "apply": "var m = world.objects[action.args[0]]; if (m.open) { return 'Nothing happens: the microwave door is open, so it will not start.'; } if (m.powered) { return 'Nothing happens: the microwave is already running.'; } m.powered = true; return 'The microwave hums and starts heating what is inside.';"
+  },
+  {
+   "name": "put_plate_in_sink",
+   "verb": "put_in",
+   "key": "put_in(plate,sink)",
+   "doc": "Putting a plate into the sink moves it from where it was (counter, hand, etc.) into the sink basin.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'plate' && world.objects[action.args[1]].type === 'sink';",
+   "apply": "var p = world.objects[action.args[0]]; var s = action.args[1]; if (p.in === s) { return 'Nothing happens: the plate is already in the sink.'; } if (p.in !== null && p.in !== 'hand') { return 'Nothing happens: the plate is shut inside something and cannot be reached.'; } p.in = s; p.on = null; return 'The plate is placed in the sink.';"
+  },
+  {
+   "name": "open_trash_bin",
+   "verb": "open",
+   "key": "open(trash_bin)",
+   "doc": "Opening a trash bin lifts its lid by pedal, setting open to true; if it is already open nothing changes.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'trash_bin';",
+   "apply": "var b = world.objects[action.args[0]]; if (b.open) { return 'Nothing happens: the trash bin is already open.'; } b.open = true; return 'The trash bin lid swings open.';"
+  },
+  {
+   "name": "drop_glass",
+   "verb": "drop",
+   "key": "drop(glass)",
+   "doc": "Dropping a held glass makes it fall to the hard floor and shatter, and anything inside spills onto the floor; a glass that is not in the hand cannot be dropped.",
+   "applies": "var o = world.objects[action.args[0]]; return action.verb === 'drop' && action.args.length >= 1 && !!o && o.type === 'glass';",
+   "apply": "var id = action.args[0]; var g = world.objects[id]; if (g.in !== 'hand') { return 'Nothing happens: the glass is not in your hand.'; } if (g.broken) { return 'Nothing happens: the glass is already broken.'; } var inside = h.contents(id); for (var i = 0; i < inside.length; i++) { var c = world.objects[inside[i]]; c.in = null; c.on = 'floor'; } g.in = null; g.on = 'floor'; g.broken = true; return 'The glass falls onto the hard floor and shatters.';"
+  },
+  {
+   "name": "hold_sponge_under_faucet",
+   "verb": "hold_under",
+   "key": "hold_under(sponge,faucet)",
+   "doc": "Holding a sponge under a running faucet soaks it (and puts out any fire on it); with the faucet off, or a sponge that can't reach the water, nothing happens.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'sponge' && world.objects[action.args[1]].type === 'faucet';",
+   "apply": "var s = world.objects[action.args[0]]; var f = world.objects[action.args[1]]; if (!f.powered) { return 'Nothing happens: the faucet is not running, so no water falls on the sponge.'; } if (s.in !== 'hand' && s.in !== 'sink') { return 'Nothing happens: the sponge is not within reach of the running water.'; } if (s.wet && !s.burning) { return 'Nothing happens: the sponge is already soaked.'; } var wasBurning = s.burning; s.wet = true; s.burning = false; return wasBurning ? 'The running water puts out the sponge and soaks it.' : 'The sponge soaks up water under the running faucet.';"
+  },
+  {
+   "name": "cut_apple_with_knife",
+   "verb": "cut_with",
+   "key": "cut_with(apple,knife)",
+   "doc": "Cutting an apple with a knife marks the apple as cut, provided both are within reach (in hand, on a surface, or inside an open container) and the apple is not already cut.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'apple' && world.objects[action.args[1]].type === 'knife';",
+   "apply": "var apple = world.objects[action.args[0]]; var knife = world.objects[action.args[1]]; var doored = ['fridge','microwave','drawer','cupboard','trash_bin']; function reachable(o) { if (o.in === null || o.in === 'hand') return true; var c = world.objects[o.in]; if (!c) return false; if (doored.indexOf(c.type) >= 0 && !c.open) return false; return true; } if (!reachable(apple)) return 'Nothing happens: the apple is shut away inside a closed container.'; if (!reachable(knife)) return 'Nothing happens: the knife is shut away inside a closed container.'; if (apple.cut) return 'Nothing happens: the apple is already cut up.'; apple.cut = true; return 'You cut the apple into pieces with the knife.';"
+  },
+  {
+   "name": "turn_off_microwave",
+   "verb": "turn_off",
+   "key": "turn_off(microwave)",
+   "doc": "Turning off a microwave stops it running (powered becomes false); if it is already off, nothing happens.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'microwave';",
+   "apply": "var m = world.objects[action.args[0]]; if (!m.powered) { return 'Nothing happens: the microwave is already off.'; } m.powered = false; return 'The microwave stops running.';"
+  },
+  {
+   "name": "take_bowl",
+   "verb": "take",
+   "key": "take(bowl)",
+   "doc": "Taking a bowl puts it in the hand, unless it is already held or is inside a closed fridge, microwave, drawer, cupboard or bin.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'bowl';",
+   "apply": "var b = world.objects[action.args[0]];\nif (b.in === 'hand') return 'Nothing happens: the bowl is already in your hand.';\nif (b.in) {\n  var c = world.objects[b.in];\n  var doored = c && (c.type === 'fridge' || c.type === 'microwave' || c.type === 'drawer' || c.type === 'cupboard' || c.type === 'trash_bin');\n  if (doored && !c.open) return 'Nothing happens: the ' + c.type + ' is closed, so the bowl cannot be reached.';\n}\nb.in = 'hand';\nb.on = null;\nreturn 'You take the bowl.';"
+  },
+  {
+   "name": "close_trash_bin",
+   "verb": "close",
+   "key": "close(trash_bin)",
+   "doc": "Closing a trash bin sets its lid shut (open becomes false); if the lid is already closed nothing happens.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'trash_bin';",
+   "apply": "var b = world.objects[action.args[0]]; if (!b.open) { return 'Nothing happens: the trash bin is already closed.'; } b.open = false; return 'The trash bin lid closes.';"
+  },
+  {
+   "name": "close_fridge",
+   "verb": "close",
+   "key": "close(fridge)",
+   "doc": "Closing a fridge sets its open field to false; if it is already closed, nothing happens.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'fridge';",
+   "apply": "var f = world.objects[action.args[0]]; if (!f.open) { return 'Nothing happens: the fridge is already closed.'; } f.open = false; return 'The fridge door swings shut.';"
+  },
+  {
+   "name": "hold_kettle_under_faucet",
+   "verb": "hold_under",
+   "key": "hold_under(kettle,faucet)",
+   "doc": "Holding a kettle in the hand under a running faucet fills it with water; with the faucet off, the kettle not in hand, or the kettle already full, nothing changes.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'kettle' && world.objects[action.args[1]].type === 'faucet';",
+   "apply": "var k = world.objects[action.args[0]]; var f = world.objects[action.args[1]]; if (k.in !== 'hand') return 'Nothing happens: the kettle has to be held under the faucet.'; if (!f.powered) return 'Nothing happens: the faucet is off, so no water runs.'; if (k.filled) return 'Nothing happens: the kettle is already full and the water just overflows into the sink.'; k.filled = true; return 'The kettle fills with water from the faucet.';"
+  },
+  {
+   "name": "cut_butter_with_knife",
+   "verb": "cut_with",
+   "key": "cut_with(butter,knife)",
+   "doc": "Cutting butter with a knife marks the butter as cut, provided both are reachable (not shut inside a closed fridge, microwave, drawer, cupboard or bin) and the butter is not already cut.",
+   "applies": "var a = action.args; return action.verb === 'cut_with' && a.length === 2 && world.objects[a[0]] && world.objects[a[1]] && world.objects[a[0]].type === 'butter' && world.objects[a[1]].type === 'knife';",
+   "apply": "var b = world.objects[action.args[0]]; var k = world.objects[action.args[1]]; var doors = ['fridge','microwave','drawer','cupboard','trash_bin']; function blocked(o) { if (o.in === null || o.in === 'hand') return false; var c = world.objects[o.in]; if (!c) return false; return doors.indexOf(c.type) !== -1 && !c.open; } if (blocked(b)) return 'Nothing happens: the butter is shut inside the ' + b.in + ', so the knife cannot reach it.'; if (blocked(k)) return 'Nothing happens: the knife is shut inside the ' + k.in + '.'; if (b.cut) return 'Nothing happens: the butter is already cut into pieces.'; b.cut = true; return 'The knife slices the butter into pieces.';"
+  },
+  {
+   "name": "drop_mug",
+   "verb": "drop",
+   "key": "drop(mug)",
+   "doc": "Dropping a mug that is in the hand lets it fall onto the hard floor, where the ceramic shatters and any water or contents spill onto the floor; a mug not in the hand cannot be dropped.",
+   "applies": "return action.verb === 'drop' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'mug';",
+   "apply": "var id = action.args[0]; var m = world.objects[id]; if (m.in !== 'hand') { return 'Nothing happens: ' + id + ' is not in your hand.'; } var items = h.contents(id); m.in = null; m.on = 'floor'; for (var i = 0; i < items.length; i++) { var o = world.objects[items[i]]; o.in = null; o.on = 'floor'; } var wasFilled = m.filled; m.filled = false; if (m.broken) { return id + ' drops onto the floor.'; } m.broken = true; if (wasFilled) { return id + ' falls and shatters on the tiles, spilling its water across the floor.'; } return id + ' falls and shatters on the tiles.';"
+  },
+  {
+   "name": "open_drawer",
+   "verb": "open",
+   "key": "open(drawer)",
+   "doc": "Opening a drawer that is closed sets its open field to true; opening one that is already open does nothing.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'drawer';",
+   "apply": "var d = world.objects[action.args[0]]; if (d.open) { return 'Nothing happens: the drawer is already open.'; } d.open = true; return 'The drawer slides open.';"
+  },
+  {
+   "name": "wipe_phone_with_towel",
+   "verb": "wipe_with",
+   "key": "wipe_with(phone,towel)",
+   "doc": "Wiping a phone with a towel dries the phone if it is wet, and the towel gets wet if it is dry and the phone was wet; otherwise nothing changes.",
+   "applies": "return action.verb === 'wipe_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'phone' && world.objects[action.args[1]].type === 'towel';",
+   "apply": "var p = world.objects[action.args[0]]; var t = world.objects[action.args[1]]; if (t.in !== 'hand') { return 'Nothing happens: you are not holding the towel.'; } if (!p.wet) { return 'Nothing happens: the phone is already dry.'; } if (t.wet) { return 'Nothing happens: the soaked towel cannot dry the phone.'; } p.wet = false; t.wet = true; return 'You wipe the phone dry with the towel.';"
+  },
+  {
+   "name": "turn_on_lamp",
+   "verb": "turn_on",
+   "key": "turn_on(lamp)",
+   "doc": "Turning on a lamp switches it on (powered true) unless it is already on or broken.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'lamp';",
+   "apply": "var l = world.objects[action.args[0]]; if (l.broken) { return 'Nothing happens: the lamp is broken.'; } if (l.powered) { return 'Nothing happens: the lamp is already on.'; } l.powered = true; return 'The lamp switches on and gives light.';"
+  },
+  {
+   "name": "put_in_pot_into_mug",
+   "verb": "put_in",
+   "key": "put_in(pot,mug)",
+   "doc": "A steel pot (3 l) is far too large to fit inside a mug (300 ml), so putting a pot into a mug does nothing.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'pot' && world.objects[action.args[1]].type === 'mug';",
+   "apply": "return 'Nothing happens: the pot is far too big to fit inside the mug.';"
+  },
+  {
+   "name": "hold_bowl_under_faucet",
+   "verb": "hold_under",
+   "key": "hold_under(bowl,faucet)",
+   "doc": "Holding a bowl in the hand under a running faucet fills the bowl with water; otherwise nothing happens.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'bowl' && world.objects[action.args[1]].type === 'faucet';",
+   "apply": "var b = world.objects[action.args[0]]; var f = world.objects[action.args[1]]; if (b.in !== 'hand') { return 'Nothing happens: the bowl has to be held in the hand to hold it under the faucet.'; } if (!f.powered) { return 'Nothing happens: the faucet is not running, so no water comes out.'; } if (b.filled) { return 'Nothing happens: the bowl is already full of water.'; } b.filled = true; return 'The bowl fills with water from the running faucet.';"
+  },
+  {
+   "name": "drop_plate",
+   "verb": "drop",
+   "key": "drop(plate)",
+   "doc": "Dropping a held ceramic plate makes it fall onto the hard floor and shatter, and anything resting on it ends up on the floor; a plate that is not in the hand cannot be dropped.",
+   "applies": "return action.verb === 'drop' && action.args.length >= 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'plate';",
+   "apply": "var id = action.args[0]; var p = world.objects[id]; if (p.in !== 'hand') { return 'Nothing happens: the plate is not in your hand.'; } var items = h.resting(id); p.in = null; p.on = 'floor'; p.broken = true; for (var i = 0; i < items.length; i++) { world.objects[items[i]].on = 'floor'; } return 'The plate falls onto the hard tiles and shatters.';"
+  },
+  {
+   "name": "turn_off_lighter",
+   "verb": "turn_off",
+   "key": "turn_off(lighter)",
+   "doc": "Turning off a lighter extinguishes its flame if it is lit (burning true); otherwise nothing happens.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'lighter';",
+   "apply": "var l = world.objects[action.args[0]]; if (!l.burning && !l.powered) { return 'Nothing happens: the lighter is not lit.'; } l.burning = false; l.powered = false; return 'The lighter flame goes out.';"
+  },
+  {
+   "name": "pour_mug_onto_stove",
+   "verb": "pour_into",
+   "key": "pour_into(mug,stove)",
+   "doc": "Pouring a mug onto the stove empties the water onto the hob and wets it, putting out anything burning on it, and does nothing if the mug is unreachable or empty.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'stove';",
+   "apply": "var mug = world.objects[action.args[0]]; var stove = world.objects[action.args[1]]; if (mug.in && mug.in !== 'hand') { var c = world.objects[mug.in]; if (c && ['cupboard','fridge','drawer','trash_bin','microwave'].indexOf(c.type) >= 0 && !c.open) { return 'Nothing happens: the mug is shut inside the ' + c.type + '.'; } } if (!mug.filled) { return 'Nothing happens: the mug is empty.'; } mug.filled = false; stove.wet = true; var rest = h.resting(action.args[1]); for (var i = 0; i < rest.length; i++) { if (world.objects[rest[i]].burning) { world.objects[rest[i]].burning = false; } } if (stove.powered) { return 'The water sizzles on the hot stove and the mug is now empty.'; } return 'The water spills over the stove and the mug is now empty.';"
+  },
+  {
+   "name": "turn_off_kettle",
+   "verb": "turn_off",
+   "key": "turn_off(kettle)",
+   "doc": "Turning off a kettle that is powered switches it off; if it is already off, nothing happens.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'kettle';",
+   "apply": "var k = world.objects[action.args[0]]; if (!k.powered) { return 'Nothing happens: the kettle is already off.'; } k.powered = false; return 'The kettle switches off and stops heating.';"
+  },
+  {
+   "name": "close_cupboard",
+   "verb": "close",
+   "key": "close(cupboard)",
+   "doc": "Closing a cupboard sets its open field to false; if it is already closed, nothing happens.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'cupboard';",
+   "apply": "var c = world.objects[action.args[0]]; if (!c.open) { return 'Nothing happens: the cupboard is already closed.'; } c.open = false; return 'You close the cupboard door.';"
+  },
+  {
+   "name": "turn_on_stove",
+   "verb": "turn_on",
+   "key": "turn_on(stove)",
+   "doc": "Turning on a stove that is off switches it on (powered = true); if it is already on, nothing happens.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'stove';",
+   "apply": "var s = world.objects[action.args[0]]; if (s.powered) { return 'Nothing happens: the stove is already on.'; } s.powered = true; return 'The stove burner switches on and begins to heat.';"
+  },
+  {
+   "name": "light_book_with_lighter",
+   "verb": "light_with",
+   "key": "light_with(book,lighter)",
+   "doc": "A dry book that is not already burning catches fire when lit with a lighter, provided both are reachable and not shut inside a closed container.",
+   "applies": "return action.verb === 'light_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'book' && world.objects[action.args[1]].type === 'lighter';",
+   "apply": "var book = world.objects[action.args[0]]; var lighter = world.objects[action.args[1]];\nfunction shut(id) { var cur = world.objects[id]; var n = 0; while (cur && cur.in && cur.in !== 'hand' && n < 20) { var c = world.objects[cur.in]; if (!c) return false; if (c.open === false) return true; cur = c; n++; } return false; }\nif (shut(action.args[1])) return 'Nothing happens: the lighter is shut inside a closed container.';\nif (shut(action.args[0])) return 'Nothing happens: the book is shut inside a closed container.';\nif (book.burning) return 'Nothing happens: the book is already burning.';\nif (book.wet) return 'Nothing happens: the book is too wet to catch fire.';\nbook.burning = true;\nreturn 'The lighter flame catches the book and it starts to burn.';"
+  },
+  {
+   "name": "take_apple",
+   "verb": "take",
+   "key": "take(apple)",
+   "doc": "Taking an apple moves it into the hand if the hand is not already holding it and the apple is not shut inside a closed container.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'apple';",
+   "apply": "var id = action.args[0]; var o = world.objects[id]; if (o.in === 'hand') return 'Nothing happens: you are already holding the apple.'; if (o.in !== null && world.objects[o.in] && world.objects[o.in].open === false && world.objects[o.in].type !== 'hand') return 'Nothing happens: the apple is inside something that is closed.'; o.in = 'hand'; o.on = null; return 'You pick up the apple.';"
+  },
+  {
+   "name": "close_book",
+   "verb": "close",
+   "key": "close(book)",
+   "doc": "Closing an open book shuts it and smothers any flames on it; closing a book that is already closed does nothing.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'book';",
+   "apply": "var b = world.objects[action.args[0]]; if (!b.open) { return 'Nothing happens: the book is already closed.'; } b.open = false; if (b.burning) { b.burning = false; return 'You close the book and the flames are smothered.'; } return 'You close the book.';"
+  },
+  {
+   "name": "close_pot",
+   "verb": "close",
+   "key": "close(pot)",
+   "doc": "Closing a pot puts its lid on by setting open to false; if the lid is already on, nothing happens.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'pot';",
+   "apply": "var p = world.objects[action.args[0]]; if (!p.open) { return 'Nothing happens: the pot already has its lid on.'; } p.open = false; return 'You put the lid on the pot.';"
+  },
+  {
+   "name": "pour_bowl_into_mug",
+   "verb": "pour_into",
+   "key": "pour_into(bowl,mug)",
+   "doc": "Pouring a held, water-filled bowl into an intact, reachable, empty mug fills the mug and empties the bowl (any excess spills); otherwise nothing happens.",
+   "applies": "if (action.verb !== 'pour_into' || action.args.length !== 2) return false; var a = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; return !!a && !!b && a.type === 'bowl' && b.type === 'mug';",
+   "apply": "var bowl = world.objects[action.args[0]]; var mug = world.objects[action.args[1]]; if (bowl.in !== 'hand') return 'Nothing happens: the bowl has to be held to pour from it.'; if (!bowl.filled) return 'Nothing happens: the bowl has no water in it.'; if (mug.broken) return 'Nothing happens: the mug is broken and cannot hold water.'; if (mug.in && mug.in !== 'hand') { var c = world.objects[mug.in]; var closable = ['fridge','microwave','drawer','cupboard','trash_bin']; if (c && closable.indexOf(c.type) >= 0 && !c.open) return 'Nothing happens: the mug is inside something that is closed.'; } if (mug.filled) return 'Nothing happens: the mug is already full of water.'; mug.filled = true; bowl.filled = false; return 'You pour the water from the bowl into the mug; the mug fills and the bowl is emptied.';"
+  },
+  {
+   "name": "wipe_plate_with_towel",
+   "verb": "wipe_with",
+   "key": "wipe_with(plate,towel)",
+   "doc": "Wiping a plate with a tea towel dries a wet plate and soaks the towel; it fails if either is shut inside a closed container, if the plate is already dry, or if the towel is already wet.",
+   "applies": "return action.verb === 'wipe_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'plate' && world.objects[action.args[1]].type === 'towel';",
+   "apply": "var closedTypes = ['cupboard','fridge','microwave','drawer','trash_bin'];\nfunction reachable(id) {\n  var cur = world.objects[id];\n  var next = cur.in || cur.on;\n  var n = 0;\n  while (next && next !== 'hand' && n < 20) {\n    var o = world.objects[next];\n    if (!o) break;\n    if (closedTypes.indexOf(o.type) !== -1 && !o.open) return false;\n    next = o.in || o.on;\n    n++;\n  }\n  return true;\n}\nvar plate = world.objects[action.args[0]];\nvar towel = world.objects[action.args[1]];\nif (!reachable(action.args[0]) || !reachable(action.args[1])) return 'Nothing happens: something is shut away in a closed container and cannot be reached.';\nif (plate.broken) return 'Nothing happens: the plate is broken.';\nif (!plate.wet) return 'Nothing happens: the plate is already dry.';\nif (towel.wet) return 'Nothing happens: the towel is already soaked and cannot dry the plate.';\nplate.wet = false;\ntowel.wet = true;\nreturn 'You dry the plate with the towel, which becomes wet.';"
+  },
+  {
+   "name": "turn_off_stove",
+   "verb": "turn_off",
+   "key": "turn_off(stove)",
+   "doc": "Turning off a stove that is powered switches it off so it stops heating whatever stands on it; if it is already off nothing happens.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'stove';",
+   "apply": "var s = world.objects[action.args[0]]; if (!s.powered) { return 'Nothing happens: the stove is already off.'; } s.powered = false; return 'The stove is switched off and the burner stops heating.';"
+  },
+  {
+   "name": "light_mug_with_stove",
+   "verb": "light_with",
+   "key": "light_with(mug,stove)",
+   "doc": "A ceramic mug cannot be set alight, so lighting a mug with an electric stove does nothing.",
+   "applies": "return action.verb === 'light_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'stove';",
+   "apply": "return 'Nothing happens: a ceramic mug does not burn, and an electric stove has no flame to light it with.';"
+  },
+  {
+   "name": "turn_off_egg",
+   "verb": "turn_off",
+   "key": "turn_off(egg)",
+   "doc": "Turning off an egg is meaningless because an egg has no switch or power, so nothing changes.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'egg';",
+   "apply": "return 'Nothing happens: an egg has no switch to turn off.';"
+  },
+  {
+   "name": "take_lighter",
+   "verb": "take",
+   "key": "take(lighter)",
+   "doc": "Taking a lighter moves it into the hand unless it is already held or is inside a closed door or lid container.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'lighter';",
+   "apply": "var l = world.objects[action.args[0]];\nif (l.in === 'hand') return 'Nothing happens: the lighter is already in your hand.';\nif (l.in) {\n  var c = world.objects[l.in];\n  var closable = ['fridge','drawer','cupboard','trash_bin','microwave','pot'];\n  if (c && closable.indexOf(c.type) !== -1 && !c.open) {\n    return 'Nothing happens: the ' + c.type + ' is closed, so the lighter cannot be reached.';\n  }\n}\nl.in = 'hand';\nl.on = null;\nreturn 'You pick up the lighter.';"
+  },
+  {
+   "name": "put_knife_in_drawer",
+   "verb": "put_in",
+   "key": "put_in(knife,drawer)",
+   "doc": "Putting a knife into a drawer places it inside the drawer if the drawer is open; a closed drawer blocks it.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'knife' && world.objects[action.args[1]].type === 'drawer';",
+   "apply": "var k = world.objects[action.args[0]]; var d = world.objects[action.args[1]]; if (!d.open) { return 'Nothing happens: the drawer is closed.'; } if (k.in === action.args[1]) { return 'Nothing happens: the knife is already in the drawer.'; } k.in = action.args[1]; k.on = null; return 'The knife goes into the open drawer.';"
+  },
+  {
+   "name": "put_egg_on_stove",
+   "verb": "put_on",
+   "key": "put_on(egg,stove)",
+   "doc": "Putting an egg on the stove places it on the burner if it is reachable and the burner is free; on a running burner the shell cracks.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'egg' && world.objects[action.args[1]].type === 'stove';",
+   "apply": "var eggId = action.args[0]; var stoveId = action.args[1]; var egg = world.objects[eggId]; var stove = world.objects[stoveId]; if (egg.on === stoveId) { return 'Nothing happens: the egg is already on the stove.'; } if (egg.in && egg.in !== 'hand') { var c = world.objects[egg.in]; var closable = c && (c.type === 'fridge' || c.type === 'microwave' || c.type === 'drawer' || c.type === 'cupboard' || c.type === 'trash_bin'); if (closable && !c.open) { return 'Nothing happens: the egg is inside a closed ' + c.type + ' and cannot be reached.'; } } var others = h.resting(stoveId).filter(function (id) { return id !== eggId; }); if (others.length > 0) { return 'Nothing happens: the burner is already occupied by the ' + world.objects[others[0]].type + '.'; } egg.in = null; egg.on = stoveId; if (stove.powered) { egg.broken = true; return 'The egg is set on the hot burner and its shell cracks.'; } return 'The egg is set on the stove burner.';"
+  },
+  {
+   "name": "turn_on_kettle",
+   "verb": "turn_on",
+   "key": "turn_on(kettle)",
+   "doc": "Turning on a kettle switches it on (powered) if it is not already on and not broken; an empty kettle is switched on but nothing boils, and a filled kettle starts boiling its water.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'kettle';",
+   "apply": "var k = world.objects[action.args[0]]; if (k.broken) return 'Nothing happens: the kettle is broken.'; if (k.powered) return 'Nothing happens: the kettle is already on.'; if (k.open) return 'Nothing happens: the kettle lid is open, so it will not switch on.'; if (k.in === 'hand') return 'Nothing happens: the kettle must be set down before it can be switched on.'; k.powered = true; if (k.filled) return 'The kettle is switched on and the water starts heating to a boil.'; return 'The kettle is switched on, but it is empty so there is nothing to boil.';"
+  },
+  {
+   "name": "open_cupboard",
+   "verb": "open",
+   "key": "open(cupboard)",
+   "doc": "Opening a cupboard sets its open field to true; if it is already open nothing changes.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'cupboard';",
+   "apply": "var id = action.args[0]; var c = world.objects[id]; if (c.open) { return 'Nothing happens: the cupboard is already open.'; } c.open = true; return 'The cupboard door swings open.';"
+  },
+  {
+   "name": "wipe_glass_with_sponge",
+   "verb": "wipe_with",
+   "key": "wipe_with(glass,sponge)",
+   "doc": "Wiping a glass with a sponge only does something if the sponge is wet, in which case the glass ends up wet; a broken glass is not wiped, and neither object can be reached inside a closed container.",
+   "applies": "return action.verb === 'wipe_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'glass' && world.objects[action.args[1]].type === 'sponge';",
+   "apply": "var g = world.objects[action.args[0]]; var s = world.objects[action.args[1]];\nfunction blocked(o) { return o.in !== null && o.in !== 'hand' && world.objects[o.in] && world.objects[o.in].open === false; }\nif (blocked(g) || blocked(s)) return 'Nothing happens: something closed is in the way.';\nif (g.broken) return 'Nothing happens: the glass is shattered and not safe to wipe.';\nif (!s.wet) return 'Nothing happens: the dry sponge just rubs the glass without changing anything.';\nif (g.wet) return 'Nothing happens: the glass is already wet.';\ng.wet = true;\nreturn 'The wet sponge wipes the glass and leaves it wet.';"
+  },
+  {
+   "name": "pour_bread_into_plate",
+   "verb": "pour_into",
+   "key": "pour_into(bread,plate)",
+   "doc": "Bread is a solid loaf and cannot be poured, so pouring it into a plate (which is flat and holds nothing) changes nothing.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'bread' && world.objects[action.args[1]].type === 'plate';",
+   "apply": "return 'Nothing happens: bread is a solid loaf and cannot be poured into a plate.';"
+  },
+  {
+   "name": "pour_mug_into_sink",
+   "verb": "pour_into",
+   "key": "pour_into(mug,sink)",
+   "doc": "Pouring a held mug into the sink empties its water down the drain; an empty mug or one not held does nothing.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'sink';",
+   "apply": "var mug = world.objects[action.args[0]]; if (mug.in !== 'hand') { return 'Nothing happens: you need to hold the mug to pour it.'; } if (!mug.filled) { return 'Nothing happens: the mug has no water in it.'; } mug.filled = false; return 'The water from the mug runs down the sink drain.';"
+  },
+  {
+   "name": "drop_paper",
+   "verb": "drop",
+   "key": "drop(paper)",
+   "doc": "Dropping a paper that is held in the hand lets it fall onto the floor; if the paper is not in the hand, nothing happens.",
+   "applies": "return action.verb === 'drop' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'paper';",
+   "apply": "var p = world.objects[action.args[0]]; if (p.in !== 'hand') { return 'Nothing happens: the paper is not in your hand.'; } p.in = null; p.on = 'floor'; return 'The paper flutters down onto the floor.';"
+  },
+  {
+   "name": "put_egg_on_counter",
+   "verb": "put_on",
+   "key": "put_on(egg,counter)",
+   "doc": "Putting an egg on the counter moves it onto the counter, unless it is already there or is shut inside a closed fridge, microwave, drawer, cupboard or bin.",
+   "applies": "var a=world.objects[action.args[0]]; var b=world.objects[action.args[1]]; return action.verb==='put_on' && action.args.length===2 && !!a && !!b && a.type==='egg' && b.type==='counter';",
+   "apply": "var eid=action.args[0]; var cid=action.args[1]; var e=world.objects[eid]; if(e.on===cid){return 'Nothing happens: the egg is already on the counter.';} if(e.in && e.in!=='hand'){ var c=world.objects[e.in]; if(c && (c.type==='fridge'||c.type==='microwave'||c.type==='drawer'||c.type==='cupboard'||c.type==='trash_bin') && !c.open){ return 'Nothing happens: the egg is shut inside the closed '+c.type+'.'; } } e.in=null; e.on=cid; return 'You set the egg gently on the counter.';"
+  },
+  {
+   "name": "open_fridge",
+   "verb": "open",
+   "key": "open(fridge)",
+   "doc": "Opening a closed fridge sets its open field to true; if it is already open, nothing happens.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'fridge';",
+   "apply": "var f = world.objects[action.args[0]]; if (f.open) { return 'Nothing happens: the fridge is already open.'; } f.open = true; return 'The fridge door swings open.';"
+  },
+  {
+   "name": "put_candle_in_cupboard",
+   "verb": "put_in",
+   "key": "put_in(candle,cupboard)",
+   "doc": "A candle can be put into a cupboard only if the cupboard door is open, the candle is not already inside it, not burning, and not shut inside a closed container; it then rests inside the cupboard.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'candle' && world.objects[action.args[1]].type === 'cupboard';",
+   "apply": "var c = world.objects[action.args[0]]; var cup = world.objects[action.args[1]]; if (c.in === action.args[1]) { return 'Nothing happens: the candle is already in the cupboard.'; } if (!cup.open) { return 'Nothing happens: the cupboard door is closed.'; } if (c.burning) { return 'Nothing happens: a burning candle should not be put in a cupboard.'; } if (c.in && c.in !== 'hand' && world.objects[c.in] && world.objects[c.in].open === false) { return 'Nothing happens: the candle is shut inside a closed container.'; } c.in = action.args[1]; c.on = null; return 'The candle is put into the cupboard.';"
+  },
+  {
+   "name": "cut_mug_with_phone",
+   "verb": "cut_with",
+   "key": "cut_with(mug,phone)",
+   "doc": "Trying to cut a mug with a phone does nothing, because a phone has no cutting edge and a ceramic mug cannot be cut.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'phone';",
+   "apply": "return 'Nothing happens: a phone has no cutting edge and a ceramic mug cannot be cut.';"
+  },
+  {
+   "name": "hold_mug_under_faucet",
+   "verb": "hold_under",
+   "key": "hold_under(mug,faucet)",
+   "doc": "Holding a mug under a running faucet fills it with water and soaks anything inside it; the mug must be in the hand and the faucet on.",
+   "applies": "if (action.verb !== 'hold_under' || action.args.length !== 2) return false; var a = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; return !!a && !!b && a.type === 'mug' && b.type === 'faucet';",
+   "apply": "var mug = world.objects[action.args[0]]; var faucet = world.objects[action.args[1]]; if (mug.in !== 'hand') return 'Nothing happens: you are not holding the mug.'; if (!faucet.powered) return 'Nothing happens: the faucet is not running.'; var items = h.contents(action.args[0]); for (var i = 0; i < items.length; i++) { world.objects[items[i]].wet = true; } if (mug.filled) return 'Nothing happens: the mug is already full and the water just overflows into the sink.'; mug.filled = true; return 'The mug fills with water from the faucet.';"
+  },
+  {
+   "name": "hold_under_drawer_lighter",
+   "verb": "hold_under",
+   "key": "hold_under(drawer,lighter)",
+   "doc": "A drawer is heavy kitchen furniture and cannot be held under a lighter; the brief flame does not ignite it, so nothing changes.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'drawer' && world.objects[action.args[1]].type === 'lighter';",
+   "apply": "return 'Nothing happens: the drawer is fixed furniture and cannot be held under the lighter, and a lighter flame would not set it alight.';"
+  },
+  {
+   "name": "pour_stove_into_microwave",
+   "verb": "pour_into",
+   "key": "pour_into(stove,microwave)",
+   "doc": "A stove is a fixed hob that holds and pours nothing, so pouring it into a microwave does nothing.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'stove' && world.objects[action.args[1]].type === 'microwave';",
+   "apply": "return 'Nothing happens: a stove is a fixed hob that holds no liquid, so there is nothing to pour into the microwave.';"
+  },
+  {
+   "name": "put_ice_cube_in_pot",
+   "verb": "put_in",
+   "key": "put_in(ice_cube,pot)",
+   "doc": "Putting an ice cube into a pot moves it inside if the pot's lid is open and the ice cube is in hand or in an accessible place; otherwise nothing happens.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'ice_cube' && world.objects[action.args[1]].type === 'pot';",
+   "apply": "var ice = world.objects[action.args[0]]; var pot = world.objects[action.args[1]]; if (ice.in === action.args[1]) return 'Nothing happens: the ice cube is already in the pot.'; if (!pot.open) return 'Nothing happens: the pot lid is closed.'; if (ice.in && ice.in !== 'hand') { var src = world.objects[ice.in]; if (src && (src.type === 'fridge' || src.type === 'microwave' || src.type === 'drawer' || src.type === 'cupboard' || src.type === 'trash_bin') && !src.open) return 'Nothing happens: the ice cube is inside something closed.'; } ice.in = action.args[1]; ice.on = null; return 'The ice cube is placed in the pot.';"
+  },
+  {
+   "name": "hold_apple_under_faucet",
+   "verb": "hold_under",
+   "key": "hold_under(apple,faucet)",
+   "doc": "Holding an apple in the hand under a running faucet makes it wet; if the faucet is off or the apple is not in the hand, nothing happens.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'apple' && world.objects[action.args[1]].type === 'faucet';",
+   "apply": "var a = world.objects[action.args[0]]; var f = world.objects[action.args[1]]; if (a.in !== 'hand') return 'Nothing happens: the apple is not in your hand.'; if (!f.powered) return 'Nothing happens: the faucet is not running.'; if (a.wet) return 'Nothing happens: the apple is already wet.'; a.wet = true; return 'The apple gets rinsed under the running water and is now wet.';"
+  },
+  {
+   "name": "wipe_counter_with_towel",
+   "verb": "wipe_with",
+   "key": "wipe_with(counter,towel)",
+   "doc": "Wiping a counter with a held towel: a dry towel soaks up a wet counter's water and becomes wet, a wet towel leaves a dry counter damp, and otherwise nothing changes.",
+   "applies": "return action.verb === 'wipe_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'counter' && world.objects[action.args[1]].type === 'towel';",
+   "apply": "var c = world.objects[action.args[0]]; var t = world.objects[action.args[1]]; if (t.in !== 'hand') { return 'Nothing happens: you need to hold the towel to wipe with it.'; } if (c.wet && !t.wet) { c.wet = false; t.wet = true; return 'The dry towel soaks up the water; the counter is now dry and the towel is wet.'; } if (!c.wet && t.wet) { c.wet = true; return 'The wet towel leaves the counter damp.'; } if (c.wet && t.wet) { return 'Nothing happens: the towel is already soaked and just smears the water around.'; } return 'Nothing happens: the counter is already clean and dry.';"
+  },
+  {
+   "name": "pour_glass_into_sink",
+   "verb": "pour_into",
+   "key": "pour_into(glass,sink)",
+   "doc": "Pouring a filled glass into the sink empties the glass, the water runs down the drain, and anything lying in the basin gets wet; an empty glass does nothing.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'glass' && world.objects[action.args[1]].type === 'sink';",
+   "apply": "var g = world.objects[action.args[0]]; var s = action.args[1]; if (!g.filled) { return 'Nothing happens: the glass is empty.'; } g.filled = false; var items = h.contents(s); for (var i = 0; i < items.length; i++) { world.objects[items[i]].wet = true; } return 'The water pours out of the glass into the sink and runs down the drain.';"
+  },
+  {
+   "name": "close_drawer",
+   "verb": "close",
+   "key": "close(drawer)",
+   "doc": "Closing an open drawer sets its open field to false, and does nothing if it is already closed.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'drawer';",
+   "apply": "var d = world.objects[action.args[0]]; if (!d.open) { return 'Nothing happens: the drawer is already closed.'; } d.open = false; return 'The drawer slides shut.';"
+  },
+  {
+   "name": "open_pot",
+   "verb": "open",
+   "key": "open(pot)",
+   "doc": "Opening a pot lifts its lid, setting open to true; if the lid is already open nothing changes.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'pot';",
+   "apply": "var p = world.objects[action.args[0]]; if (p.open) { return 'Nothing happens: the pot is already open.'; } p.open = true; return 'You lift the lid off the pot.';"
+  },
+  {
+   "name": "turn_on_phone",
+   "verb": "turn_on",
+   "key": "turn_on(phone)",
+   "doc": "Turning on a phone switches it on (powered becomes true) unless it is broken, wet or already on, in which case nothing happens.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'phone';",
+   "apply": "var p = world.objects[action.args[0]]; if (p.powered) return 'Nothing happens: the phone is already on.'; if (p.broken) return 'Nothing happens: the phone is broken and will not turn on.'; if (p.wet) return 'Nothing happens: the phone is soaked and does not respond.'; if (p.burning) return 'Nothing happens: the phone is on fire and will not start up.'; p.powered = true; return 'The phone screen lights up; it is on.';"
+  },
+  {
+   "name": "close_paper",
+   "verb": "close",
+   "key": "close(paper)",
+   "doc": "Closing a sheet of paper is pointless because paper has no door or lid, so nothing changes.",
+   "applies": "return action.verb === 'close' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'paper';",
+   "apply": "return 'Nothing happens: a sheet of paper has nothing to close.';"
+  },
+  {
+   "name": "open_book",
+   "verb": "open",
+   "key": "open(book)",
+   "doc": "Opening a book sets its open field to true; if it is already open nothing happens.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'book';",
+   "apply": "var b = world.objects[action.args[0]]; if (b.open) { return 'Nothing happens: the book is already open.'; } b.open = true; return b.burning ? 'The burning book falls open to its pages, and the flames spread across them.' : 'The book is now open.';"
+  },
+  {
+   "name": "hold_plate_under_faucet",
+   "verb": "hold_under",
+   "key": "hold_under(plate,faucet)",
+   "doc": "Holding a plate in the hand under a running faucet makes the plate wet; it cannot hold water, and nothing happens if the plate is not held, the faucet is off, or the plate is already wet.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'plate' && world.objects[action.args[1]].type === 'faucet';",
+   "apply": "var p = world.objects[action.args[0]]; var f = world.objects[action.args[1]]; if (p.in !== 'hand') { return 'Nothing happens: the plate is not in your hand.'; } if (!f.powered) { return 'Nothing happens: the faucet is not running.'; } if (p.wet) { return 'Nothing happens: the plate is already wet.'; } p.wet = true; return 'The plate gets wet under the running water.';"
+  },
+  {
+   "name": "turn_on_bread",
+   "verb": "turn_on",
+   "key": "turn_on(bread)",
+   "doc": "Turning on a loaf of bread is pointless because bread has no switch or power, so nothing changes.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'bread';",
+   "apply": "return 'Nothing happens: bread has no switch and cannot be turned on.';"
+  },
+  {
+   "name": "hold_sponge_under_drawer",
+   "verb": "hold_under",
+   "key": "hold_under(sponge,drawer)",
+   "doc": "Holding a sponge under a drawer does nothing, because a drawer is not a water source and nothing drips from it.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'sponge' && world.objects[action.args[1]].type === 'drawer';",
+   "apply": "return 'Nothing happens: a drawer gives off no water, so the sponge stays as it was.';"
+  },
+  {
+   "name": "light_candle_with_lighter",
+   "verb": "light_with",
+   "key": "light_with(candle,lighter)",
+   "doc": "Lighting a candle with a lighter sets the candle burning, provided the lighter is held in the hand, the candle is not already burning or wet, and the candle is not shut inside a closed container.",
+   "applies": "return action.verb === 'light_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'candle' && world.objects[action.args[1]].type === 'lighter';",
+   "apply": "var c = world.objects[action.args[0]]; var l = world.objects[action.args[1]]; if (l.in !== 'hand') return 'Nothing happens: you need to hold the lighter.'; if (c.burning) return 'Nothing happens: the candle is already burning.'; if (c.wet) return 'Nothing happens: the candle is too wet to light.'; if (c.broken) return 'Nothing happens: the candle is broken.'; if (c.in && c.in !== 'hand') { var cont = world.objects[c.in]; if (cont && (cont.type === 'cupboard' || cont.type === 'drawer' || cont.type === 'fridge' || cont.type === 'trash_bin' || cont.type === 'microwave') && !cont.open) return 'Nothing happens: the candle is shut inside a closed container.'; } c.burning = true; return 'The lighter flicks on and the candle wick catches fire.';"
+  },
+  {
+   "name": "hold_ice_cube_under_lamp",
+   "verb": "hold_under",
+   "key": "hold_under(ice_cube,lamp)",
+   "doc": "Holding an ice cube under a lamp only works if the cube is in the hand; a switched-on lamp merely wets the cube's surface, and an off lamp does nothing.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'ice_cube' && world.objects[action.args[1]].type === 'lamp';",
+   "apply": "var ice = world.objects[action.args[0]]; var lamp = world.objects[action.args[1]]; if (ice.in !== 'hand') { return 'Nothing happens: you are not holding the ice cube.'; } if (!lamp.powered) { return 'Nothing happens: the lamp is off, so it gives no warmth.'; } if (ice.wet) { return 'Nothing happens: the ice cube is already wet on the surface.'; } ice.wet = true; return 'The lamp warms the ice cube slightly and its surface turns wet.';"
+  },
+  {
+   "name": "pour_glass_into_kettle",
+   "verb": "pour_into",
+   "key": "pour_into(glass,kettle)",
+   "doc": "Pouring a water-filled glass into the kettle empties the glass and fills the kettle; an empty or broken glass pours nothing.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'glass' && world.objects[action.args[1]].type === 'kettle';",
+   "apply": "var g = world.objects[action.args[0]]; var k = world.objects[action.args[1]]; if (g.broken) { return 'Nothing happens: the glass is broken and holds no water.'; } if (!g.filled) { return 'Nothing happens: the glass is empty, so there is nothing to pour.'; } if (k.filled) { g.filled = false; g.wet = true; return 'The glass is poured into the kettle, which already holds water, and now the glass is empty.'; } g.filled = false; g.wet = true; k.filled = true; return 'The water from the glass is poured into the kettle.';"
+  },
+  {
+   "name": "pour_bowl_into_glass",
+   "verb": "pour_into",
+   "key": "pour_into(bowl,glass)",
+   "doc": "Pouring a filled bowl into an unbroken empty glass fills the glass; the bowl holds more (600 ml) than the glass (250 ml), so it stays filled; an empty bowl, a full or broken glass, or a closed container around either one means nothing happens.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'bowl' && world.objects[action.args[1]].type === 'glass';",
+   "apply": "var b = world.objects[action.args[0]]; var g = world.objects[action.args[1]]; var closedTypes = ['fridge','drawer','cupboard','trash_bin','microwave']; function shut(o) { if (!o.in || o.in === 'hand') return false; var c = world.objects[o.in]; return !!c && closedTypes.indexOf(c.type) !== -1 && c.open === false; } if (shut(b)) return 'Nothing happens: the bowl is inside a closed container.'; if (shut(g)) return 'Nothing happens: the glass is inside a closed container.'; if (!b.filled) return 'Nothing happens: the bowl has no water to pour.'; if (g.broken) return 'Nothing happens: the glass is broken and cannot hold water.'; if (g.filled) return 'Nothing happens: the glass is already full.'; g.filled = true; return 'You pour water from the bowl into the glass, filling it; some water remains in the bowl.';"
+  },
+  {
+   "name": "cut_paper_with_knife",
+   "verb": "cut_with",
+   "key": "cut_with(paper,knife)",
+   "doc": "Cutting paper with a knife, when both are within reach, leaves the paper cut into pieces; the knife is unchanged.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'paper' && world.objects[action.args[1]].type === 'knife';",
+   "apply": "var p = world.objects[action.args[0]]; var k = world.objects[action.args[1]]; var closable = ['fridge','microwave','drawer','cupboard','trash_bin']; function reachable(o) { var n = 0; while (o.in && o.in !== 'hand' && n < 10) { var c = world.objects[o.in]; if (!c) return false; if (closable.indexOf(c.type) !== -1 && !c.open) return false; o = c; n++; } return true; } if (!reachable(p)) return 'Nothing happens: the paper is shut away and cannot be reached.'; if (!reachable(k)) return 'Nothing happens: the knife is shut away and cannot be reached.'; if (p.burning) return 'Nothing happens: the paper is on fire and cannot be cut safely.'; if (p.cut) return 'Nothing happens: the paper is already cut into pieces.'; p.cut = true; return 'The knife cuts the paper into pieces.';"
+  },
+  {
+   "name": "take_mug",
+   "verb": "take",
+   "key": "take(mug)",
+   "doc": "Taking a mug moves it into the hand (with anything inside it) unless it is already held, the hand is occupied, or it sits in a closed door/lid container.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'mug';",
+   "apply": "var id = action.args[0]; var m = world.objects[id]; if (m.in === 'hand') { return 'Nothing happens: the mug is already in your hand.'; } if (h.contents('hand').length > 0) { return 'Nothing happens: your hand is already holding something.'; } if (m.in) { var c = world.objects[m.in]; if (c && ['fridge','microwave','drawer','cupboard','trash_bin'].indexOf(c.type) !== -1 && !c.open) { return 'Nothing happens: the mug is inside a closed ' + c.type + '.'; } } m.in = 'hand'; m.on = null; return 'You pick up the mug.';"
+  },
+  {
+   "name": "turn_off_mug",
+   "verb": "turn_off",
+   "key": "turn_off(mug)",
+   "doc": "A mug has no switch or power, so turning it off does nothing.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'mug';",
+   "apply": "return 'Nothing happens: a mug has no switch to turn off.';"
+  },
+  {
+   "name": "pour_into_lighter_towel",
+   "verb": "pour_into",
+   "key": "pour_into(lighter,towel)",
+   "doc": "Pouring a lighter into a towel does nothing: a gas lighter holds no liquid, so nothing comes out and the towel stays as it is.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'lighter' && world.objects[action.args[1]].type === 'towel';",
+   "apply": "return 'Nothing happens: the lighter holds only gas, no liquid, so nothing pours into the towel.';"
+  },
+  {
+   "name": "pour_glass_into_bowl",
+   "verb": "pour_into",
+   "key": "pour_into(glass,bowl)",
+   "doc": "Pouring a water-filled glass into a reachable bowl that holds no water empties the glass and fills the bowl; otherwise nothing happens.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'glass' && world.objects[action.args[1]].type === 'bowl';",
+   "apply": "var g = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; if (g.broken) return 'Nothing happens: the glass is shattered and holds no water.'; if (!g.filled) return 'Nothing happens: the glass is empty.'; if (g.in && g.in !== 'hand' && world.objects[g.in] && !world.objects[g.in].open) return 'Nothing happens: the glass is shut inside a closed container.'; if (b.in && b.in !== 'hand' && world.objects[b.in] && !world.objects[b.in].open) return 'Nothing happens: the bowl is shut inside a closed container.'; if (b.filled) return 'Nothing happens: the bowl already holds water.'; g.filled = false; b.filled = true; return 'You pour the water from the glass into the bowl.';"
+  },
+  {
+   "name": "open_microwave",
+   "verb": "open",
+   "key": "open(microwave)",
+   "doc": "Opening a closed microwave sets its door open and, as the door interlock requires, stops it running; if the door is already open nothing happens.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'microwave';",
+   "apply": "var m = world.objects[action.args[0]]; if (m.open) { return 'Nothing happens: the microwave door is already open.'; } m.open = true; if (m.powered) { m.powered = false; return 'The microwave door opens and the microwave stops running.'; } return 'The microwave door opens.';"
+  },
+  {
+   "name": "drop_apple",
+   "verb": "drop",
+   "key": "drop(apple)",
+   "doc": "Dropping an apple that is held in the hand lets it fall onto the floor, where it rests unharmed; if the apple is not held, nothing happens.",
+   "applies": "return action.verb === 'drop' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'apple';",
+   "apply": "var a = world.objects[action.args[0]]; if (a.in !== 'hand') { return 'Nothing happens: the apple is not in your hand.'; } if (!world.objects.floor) { return 'Nothing happens: there is nowhere for the apple to fall.'; } a.in = null; a.on = 'floor'; return 'The apple drops and lands on the floor.';"
+  },
+  {
+   "name": "wipe_mug_with_towel",
+   "verb": "wipe_with",
+   "key": "wipe_with(mug,towel)",
+   "doc": "Wiping a wet mug with a towel dries the mug and leaves the towel wet; if the mug is already dry, broken, or either item is shut away or on fire, nothing changes.",
+   "applies": "return action.verb === 'wipe_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'towel';",
+   "apply": "var m = world.objects[action.args[0]]; var t = world.objects[action.args[1]];\nfunction shut(o, allowed) { var c = o.in; if (!c || c === 'hand' || c === allowed) return false; var co = world.objects[c]; return !!co && co.open === false && co.type !== 'mug' && co.type !== 'glass' && co.type !== 'pot' && co.type !== 'bowl' && co.type !== 'kettle'; }\nif (m.broken) return 'Nothing happens: the mug is broken, wiping it would only cut the towel or the hand.';\nif (t.burning) return 'Nothing happens: the towel is on fire.';\nif (shut(m, null)) return 'Nothing happens: the mug is shut away and cannot be reached.';\nif (shut(t, action.args[0])) return 'Nothing happens: the towel is shut away and cannot be reached.';\nif (!m.wet) return 'Nothing happens: the mug is already dry.';\nm.wet = false;\nt.wet = true;\nreturn 'The towel wipes the mug dry and gets wet.';"
+  },
+  {
+   "name": "pour_bowl_into_pot",
+   "verb": "pour_into",
+   "key": "pour_into(bowl,pot)",
+   "doc": "Pouring a water-filled bowl into a pot with its lid open and reachable empties the bowl and fills the pot; otherwise nothing happens.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'bowl' && world.objects[action.args[1]].type === 'pot';",
+   "apply": "var o = world.objects; var bowl = o[action.args[0]]; var pot = o[action.args[1]]; function blocked(x) { return x.in && x.in !== 'hand' && o[x.in] && o[x.in].open === false; } if (!bowl.filled) return 'Nothing happens: the bowl has no water to pour.'; if (blocked(bowl)) return 'Nothing happens: the bowl is shut inside a closed container.'; if (blocked(pot)) return 'Nothing happens: the pot is shut inside a closed container.'; if (!pot.open) return 'Nothing happens: the pot lid is closed, so the water cannot be poured in.'; bowl.filled = false; pot.filled = true; return 'The water from the bowl is poured into the pot.';"
+  },
+  {
+   "name": "put_mug_on_plate",
+   "verb": "put_on",
+   "key": "put_on(mug,plate)",
+   "doc": "Putting a mug on a plate moves the mug (with whatever is inside it) to rest on the plate, provided the mug and plate are reachable, the plate is not broken or held in the hand, and the mug is not already on it.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'plate';",
+   "apply": "var m = world.objects[action.args[0]]; var p = world.objects[action.args[1]]; if (m.on === action.args[1]) return 'Nothing happens: the mug is already on the plate.'; if (p.broken) return 'Nothing happens: the plate is broken.'; if (p.in === 'hand') return 'Nothing happens: the plate is held in the hand and is not a stable surface.'; if (m.in && m.in !== 'hand') { var mc = world.objects[m.in]; if (mc && mc.open === false) return 'Nothing happens: the mug is inside something that is closed.'; } if (p.in && p.in !== 'hand') { var pc = world.objects[p.in]; if (pc && pc.open === false) return 'Nothing happens: the plate is inside something that is closed.'; } m.in = null; m.on = action.args[1]; return 'The mug is set on the plate.';"
+  },
+  {
+   "name": "pour_kettle_into_mug",
+   "verb": "pour_into",
+   "key": "pour_into(kettle,mug)",
+   "doc": "Pouring a kettle that holds water into a mug fills the mug with water and soaks anything inside it; the kettle still has water left (1.5 l against 300 ml). Nothing happens if the kettle is empty, the mug is full or broken, or either one is shut inside a closed container.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'kettle' && world.objects[action.args[1]].type === 'mug';",
+   "apply": "var k = world.objects[action.args[0]]; var m = world.objects[action.args[1]]; function shut(o) { if (o.in && o.in !== 'hand') { var c = world.objects[o.in]; if (c && c.open === false && (c.type === 'fridge' || c.type === 'drawer' || c.type === 'cupboard' || c.type === 'trash_bin')) return true; } return false; } if (!k.filled) return 'Nothing happens: the kettle is empty.'; if (m.broken) return 'Nothing happens: the mug is broken and cannot hold the water.'; if (m.filled) return 'Nothing happens: the mug is already full of water.'; if (shut(k) || shut(m)) return 'Nothing happens: it is shut inside a closed container.'; m.filled = true; var items = h.contents(action.args[1]); for (var i = 0; i < items.length; i++) { world.objects[items[i]].wet = true; } return 'Water from the kettle fills the mug' + (items.length ? ' and soaks what is inside it.' : '.');"
+  },
+  {
+   "name": "put_sink_on_glass",
+   "verb": "put_on",
+   "key": "put_on(sink,glass)",
+   "doc": "A sink is a heavy fixture that cannot be lifted, so putting it on a glass does nothing.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'sink' && world.objects[action.args[1]].type === 'glass';",
+   "apply": "return 'Nothing happens: the sink is a fixed basin and cannot be lifted onto a glass.';"
+  },
+  {
+   "name": "put_plate_on_stove",
+   "verb": "put_on",
+   "key": "put_on(plate,stove)",
+   "doc": "Putting a plate on the stove moves it from where it was onto the stove top, unless it is broken or already there.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'plate' && world.objects[action.args[1]].type === 'stove';",
+   "apply": "var p = world.objects[action.args[0]]; var s = world.objects[action.args[1]]; if (p.broken) { return 'Nothing happens: the broken plate will not sit on the stove.'; } if (p.on === action.args[1]) { return 'Nothing happens: the plate is already on the stove.'; } p.in = null; p.on = action.args[1]; return 'The plate is placed on the stove.';"
+  },
+  {
+   "name": "pour_kettle_into_sink",
+   "verb": "pour_into",
+   "key": "pour_into(kettle,sink)",
+   "doc": "Pouring a filled kettle into the sink empties the kettle down the drain and wets any sponge or towel lying in the sink; an empty kettle does nothing.",
+   "applies": "var a = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; return action.verb === 'pour_into' && action.args.length === 2 && !!a && !!b && a.type === 'kettle' && b.type === 'sink';",
+   "apply": "var k = world.objects[action.args[0]]; var s = action.args[1]; if (!k.filled) { return 'Nothing happens: the kettle is empty, so there is nothing to pour.'; } k.filled = false; var ids = h.contents(s); for (var i = 0; i < ids.length; i++) { var o = world.objects[ids[i]]; if (o.type === 'sponge' || o.type === 'towel') { o.wet = true; } } return 'The water from the kettle runs into the sink and down the drain.';"
+  },
+  {
+   "name": "take_towel",
+   "verb": "take",
+   "key": "take(towel)",
+   "doc": "Taking a towel moves it into the hand, unless it is already held or is inside a closed door-or-lid container (fridge, cupboard, drawer, trash bin, microwave).",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'towel';",
+   "apply": "var id = action.args[0]; var t = world.objects[id]; if (t.in === 'hand') return 'Nothing happens: you are already holding the towel.'; var closable = ['fridge','drawer','cupboard','trash_bin','microwave']; var cur = t.in; var steps = 0; while (cur && cur !== 'hand' && steps < 20) { var c = world.objects[cur]; if (!c) break; if (closable.indexOf(c.type) >= 0 && !c.open) return 'Nothing happens: the ' + c.type + ' is closed, so the towel cannot be reached.'; cur = c.in; steps++; } t.in = 'hand'; t.on = null; return 'You take the towel.';"
+  },
+  {
+   "name": "put_on_counter_on_bread",
+   "verb": "put_on",
+   "key": "put_on(counter,bread)",
+   "doc": "A counter is fixed furniture and cannot be lifted onto a loaf of bread, so putting the counter on the bread changes nothing.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'counter' && world.objects[action.args[1]].type === 'bread';",
+   "apply": "return 'Nothing happens: the counter is fixed furniture and cannot be lifted onto the bread.';"
+  },
+  {
+   "name": "hold_microwave_under_drawer",
+   "verb": "hold_under",
+   "key": "hold_under(microwave,drawer)",
+   "doc": "Holding a microwave under a drawer is impossible: the microwave is a heavy appliance that cannot be lifted by a hand, and a drawer is not a source of anything, so nothing changes.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'microwave' && world.objects[action.args[1]].type === 'drawer';",
+   "apply": "return 'Nothing happens: the microwave is too heavy to hold, and the drawer gives nothing to hold it under.';"
+  },
+  {
+   "name": "take_egg",
+   "verb": "take",
+   "key": "take(egg)",
+   "doc": "Taking an egg moves it into the hand unless it is already held or is inside a closed door, lid or drawer.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'egg';",
+   "apply": "var id = action.args[0]; var e = world.objects[id]; if (e.in === 'hand') { return 'Nothing happens: the egg is already in your hand.'; } if (e.in) { var c = world.objects[e.in]; var closable = ['fridge','drawer','cupboard','trash_bin','microwave']; if (c && closable.indexOf(c.type) !== -1 && !c.open) { return 'Nothing happens: the ' + c.type + ' is closed, so you cannot reach the egg.'; } } e.in = 'hand'; e.on = null; return 'You take the egg.';"
+  },
+  {
+   "name": "pour_bowl_into_kettle",
+   "verb": "pour_into",
+   "key": "pour_into(bowl,kettle)",
+   "doc": "Pouring a filled bowl into the kettle empties the bowl and fills the kettle, unless the bowl is empty, the kettle already holds water, or either is shut inside a closed container.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'bowl' && world.objects[action.args[1]] && world.objects[action.args[1]].type === 'kettle';",
+   "apply": "var bowl = world.objects[action.args[0]]; var kettle = world.objects[action.args[1]]; var shut = function(o) { if (!o.in || o.in === 'hand') return false; var c = world.objects[o.in]; if (!c) return false; var t = c.type; return (t === 'cupboard' || t === 'fridge' || t === 'drawer' || t === 'trash_bin' || t === 'microwave') && c.open === false; }; if (shut(bowl) || shut(kettle)) return 'Nothing happens: the container is closed, so it cannot be reached.'; if (!bowl.filled) return 'Nothing happens: the bowl is empty, so there is nothing to pour.'; if (kettle.filled) return 'Nothing happens: the kettle already holds water.'; bowl.filled = false; kettle.filled = true; return 'You pour the water from the bowl into the kettle.';"
+  },
+  {
+   "name": "pour_mug_into_bowl",
+   "verb": "pour_into",
+   "key": "pour_into(mug,bowl)",
+   "doc": "Pouring a filled mug into an unfilled, reachable bowl empties the mug and fills the bowl; otherwise nothing happens.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'bowl';",
+   "apply": "var m = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; function blocked(o){ var c = o.in; return c && c !== 'hand' && world.objects[c] && world.objects[c].open === false; } if (blocked(m)) return 'Nothing happens: the mug is inside something closed.'; if (blocked(b)) return 'Nothing happens: the bowl is inside something closed.'; if (!m.filled) return 'Nothing happens: the mug is empty.'; if (b.filled) return 'Nothing happens: the bowl already holds water.'; m.filled = false; b.filled = true; return 'You pour the water from the mug into the bowl.';"
+  },
+  {
+   "name": "put_glass_in_drawer",
+   "verb": "put_in",
+   "key": "put_in(glass,drawer)",
+   "doc": "Putting a glass into a drawer works only if the drawer is open and the glass is not broken; the glass then sits inside the drawer, and if it holds water the water stays in it.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'glass' && world.objects[action.args[1]].type === 'drawer';",
+   "apply": "var g = world.objects[action.args[0]]; var d = world.objects[action.args[1]]; if (g.in === d.id || g.in === action.args[1]) { return 'Nothing happens: the glass is already in the drawer.'; } if (g.in !== 'hand' && g.on === null && g.in !== null && world.objects[g.in] && !world.objects[g.in].open && world.objects[g.in].type !== 'hand') { return 'Nothing happens: the glass is inside something closed.'; } if (g.broken) { return 'Nothing happens: the broken glass is not worth putting away.'; } if (!d.open) { return 'Nothing happens: the drawer is closed.'; } g.in = action.args[1]; g.on = null; return 'The glass is placed in the open drawer.';"
+  },
+  {
+   "name": "take_knife",
+   "verb": "take",
+   "key": "take(knife)",
+   "doc": "Taking a knife puts it in the hand unless it is already held or sits inside a closed door, drawer or lid container.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'knife';",
+   "apply": "var k = world.objects[action.args[0]];\nif (k.in === 'hand') return 'Nothing happens: the knife is already in your hand.';\nvar closable = ['drawer','cupboard','fridge','microwave','trash_bin','pot'];\nvar cur = k.in;\nvar guard = 0;\nwhile (cur && cur !== 'hand' && guard < 20) {\n  var c = world.objects[cur];\n  if (!c) break;\n  if (closable.indexOf(c.type) !== -1 && !c.open) {\n    return 'Nothing happens: the knife is inside the closed ' + c.type + '.';\n  }\n  cur = c.in;\n  guard++;\n}\nk.in = 'hand';\nk.on = null;\nreturn 'You pick up the knife.';"
+  },
+  {
+   "name": "put_plate_on_plate",
+   "verb": "put_on",
+   "key": "put_on(plate,plate)",
+   "doc": "Putting a plate on another plate stacks it there, provided both are reachable, distinct and clear of other things; otherwise nothing changes.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'plate' && world.objects[action.args[1]].type === 'plate';",
+   "apply": "var a = action.args[0], b = action.args[1]; var p = world.objects[a], t = world.objects[b]; if (a === b) return 'Nothing happens: a plate cannot be put on itself.'; if (p.broken || t.broken) return 'Nothing happens: a shattered plate cannot be stacked.'; if (p.in && p.in !== 'hand' && world.objects[p.in] && world.objects[p.in].open === false) return 'Nothing happens: the plate is inside something closed.'; if (t.in && t.in !== 'hand' && world.objects[t.in] && world.objects[t.in].open === false) return 'Nothing happens: the other plate is inside something closed.'; if (h.resting(a).length > 0) return 'Nothing happens: the plate has something on it that would slide off.'; if (h.resting(b).length > 0) return 'Nothing happens: the other plate already has something on it.'; if (t.on === a) return 'Nothing happens: the other plate is resting on this plate.'; p.in = null; p.on = b; return 'The plate is stacked on the other plate.';"
+  },
+  {
+   "name": "cut_candle_with_knife",
+   "verb": "cut_with",
+   "key": "cut_with(candle,knife)",
+   "doc": "Cutting a candle with a knife splits the candle into pieces (cut = true), provided both are reachable, meaning not shut inside a closed door-type container, and the candle is not already cut.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'candle' && world.objects[action.args[1]].type === 'knife';",
+   "apply": "var candle = world.objects[action.args[0]]; var knife = world.objects[action.args[1]]; var doored = ['fridge','drawer','cupboard','trash_bin','microwave']; function shut(o) { var c = o.in; if (!c || c === 'hand') return false; var co = world.objects[c]; return !!co && doored.indexOf(co.type) !== -1 && co.open === false; } if (shut(knife)) return 'Nothing happens: the knife is shut inside a closed ' + world.objects[knife.in].type + ' and cannot be reached.'; if (shut(candle)) return 'Nothing happens: the candle is shut inside a closed ' + world.objects[candle.in].type + ' and cannot be reached.'; if (candle.cut) return 'Nothing happens: the candle is already cut into pieces.'; candle.cut = true; return 'The knife slices the candle into pieces.';"
+  },
+  {
+   "name": "take_kettle",
+   "verb": "take",
+   "key": "take(kettle)",
+   "doc": "Taking a kettle moves it into the hand if the hand is empty and the kettle is not inside a closed container; lifting it off its base switches it off.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'kettle';",
+   "apply": "var id = action.args[0]; var k = world.objects[id]; if (k.in === 'hand') return 'Nothing happens: you are already holding the kettle.'; if (k.in && world.objects[k.in] && world.objects[k.in].open === false) return 'Nothing happens: the kettle is inside something that is closed.'; if (h.contents('hand').length > 0) return 'Nothing happens: your hand is already full.'; k.in = 'hand'; k.on = null; k.powered = false; return 'You pick up the kettle.';"
+  },
+  {
+   "name": "put_on_stove_mug",
+   "verb": "put_on",
+   "key": "put_on(stove,mug)",
+   "doc": "Putting a mug on the stove moves it onto the stove unless it is already there or is shut inside a closed container; the stove's power state is not changed.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'stove' && world.objects[action.args[1]].type === 'mug';",
+   "apply": "var s = action.args[0]; var m = action.args[1]; var mug = world.objects[m]; if (mug.on === s) { return 'Nothing happens: the mug is already on the stove.'; } if (mug.in && mug.in !== 'hand') { var c = world.objects[mug.in]; var closable = ['fridge','drawer','cupboard','trash_bin','microwave','kettle','pot']; if (c && closable.indexOf(c.type) >= 0 && !c.open) { return 'Nothing happens: the mug is shut inside a closed ' + c.type + '.'; } } mug.in = null; mug.on = s; return 'The mug is now on the stove.';"
+  },
+  {
+   "name": "put_ice_cube_in_sink",
+   "verb": "put_in",
+   "key": "put_in(ice_cube,sink)",
+   "doc": "An ice cube that can be reached (not in a closed fridge, microwave, drawer, cupboard or bin) can be put into the sink basin, where it rests inside the sink.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'ice_cube' && world.objects[action.args[1]].type === 'sink';",
+   "apply": "var ice = world.objects[action.args[0]]; var sinkId = action.args[1]; if (ice.in === sinkId) { return 'Nothing happens: the ice cube is already in the sink.'; } if (ice.in && ice.in !== 'hand') { var c = world.objects[ice.in]; var closable = c && (c.type === 'fridge' || c.type === 'microwave' || c.type === 'drawer' || c.type === 'cupboard' || c.type === 'trash_bin'); if (closable && !c.open) { return 'Nothing happens: the ice cube is inside a closed ' + c.type + '.'; } } ice.in = sinkId; ice.on = null; return 'The ice cube drops into the sink basin.';"
+  },
+  {
+   "name": "light_towel_with_lighter",
+   "verb": "light_with",
+   "key": "light_with(towel,lighter)",
+   "doc": "Lighting a towel with a lighter sets it burning if it is dry and not already on fire; a wet towel will not catch.",
+   "applies": "return action.verb === 'light_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'towel' && world.objects[action.args[1]].type === 'lighter';",
+   "apply": "var t = world.objects[action.args[0]]; if (t.burning) { return 'Nothing happens: the towel is already burning.'; } if (t.wet) { return 'Nothing happens: the wet towel will not catch fire.'; } t.burning = true; return 'The dry towel catches fire from the lighter.';"
+  },
+  {
+   "name": "pour_mug_into_pot",
+   "verb": "pour_into",
+   "key": "pour_into(mug,pot)",
+   "doc": "Pouring a water-filled mug into a pot with its lid open empties the mug and leaves the pot holding water; with an empty mug or a closed pot nothing happens.",
+   "applies": "if (action.verb !== 'pour_into' || action.args.length !== 2) return false; var a = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; return !!a && !!b && a.type === 'mug' && b.type === 'pot';",
+   "apply": "var mug = world.objects[action.args[0]]; var pot = world.objects[action.args[1]]; if (!mug.filled) return 'Nothing happens: the mug is empty.'; if (!pot.open) return 'Nothing happens: the pot lid is closed, so the water cannot be poured in.'; mug.filled = false; pot.filled = true; return 'The water from the mug is poured into the pot.';"
+  },
+  {
+   "name": "take_butter",
+   "verb": "take",
+   "key": "take(butter)",
+   "doc": "Taking butter moves it into the hand if it is not already held and any closed container holding it is open; otherwise nothing happens.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'butter';",
+   "apply": "var id = action.args[0]; var b = world.objects[id]; if (b.in === 'hand') { return 'Nothing happens: the butter is already in your hand.'; } if (b.in) { var c = world.objects[b.in]; if (c && (c.type === 'fridge' || c.type === 'drawer' || c.type === 'cupboard' || c.type === 'trash_bin' || c.type === 'microwave') && !c.open) { return 'Nothing happens: the ' + c.type + ' is closed.'; } } b.in = 'hand'; b.on = null; return 'You take the butter.';"
+  },
+  {
+   "name": "put_apple_in_book",
+   "verb": "put_in",
+   "key": "put_in(apple,book)",
+   "doc": "A paperback book is not a container, so an apple cannot be put in it; nothing changes.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'apple' && world.objects[action.args[1]].type === 'book';",
+   "apply": "return 'Nothing happens: a book has no space inside to hold an apple, so the apple stays where it is.';"
+  },
+  {
+   "name": "open_egg_cracks_it",
+   "verb": "open",
+   "key": "open(egg)",
+   "doc": "Opening a raw egg cracks the shell: the egg becomes open and broken; if it is already cracked open, nothing happens.",
+   "applies": "return action.verb === 'open' && action.args.length === 1 && !!world.objects[action.args[0]] && world.objects[action.args[0]].type === 'egg';",
+   "apply": "var e = world.objects[action.args[0]];\nif (e.broken || e.open) { return 'Nothing happens: the egg is already cracked open.'; }\ne.broken = true;\ne.open = true;\nreturn 'You crack the egg open.';"
+  },
+  {
+   "name": "pour_trash_bin_into_microwave",
+   "verb": "pour_into",
+   "key": "pour_into(trash_bin,microwave)",
+   "doc": "Tipping a trash bin into a microwave moves the bin's contents into the microwave only if the bin lid is open, the bin has contents and the microwave door is open; otherwise nothing happens.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'trash_bin' && world.objects[action.args[1]].type === 'microwave';",
+   "apply": "var bin = world.objects[action.args[0]]; var mw = world.objects[action.args[1]]; var binId = action.args[0]; var mwId = action.args[1]; if (!bin.open) { return 'Nothing happens: the bin lid is closed, so nothing can be tipped out.'; } var items = h.contents(binId); if (items.length === 0) { return 'Nothing happens: the bin is empty.'; } if (!mw.open) { return 'Nothing happens: the microwave door is closed, so nothing goes in.'; } for (var i = 0; i < items.length; i++) { var o = world.objects[items[i]]; o.in = mwId; o.on = null; } return 'You tip the contents of the bin into the microwave.';"
+  },
+  {
+   "name": "cut_apple_with_cupboard",
+   "verb": "cut_with",
+   "key": "cut_with(apple,cupboard)",
+   "doc": "Using a cupboard as the cutting tool on an apple does nothing, because a cupboard has no blade and cannot cut.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'apple' && world.objects[action.args[1]].type === 'cupboard';",
+   "apply": "return 'Nothing happens: a cupboard has no blade, so it cannot cut the apple.';"
+  },
+  {
+   "name": "wipe_plate_with_sponge",
+   "verb": "wipe_with",
+   "key": "wipe_with(plate,sponge)",
+   "doc": "Wiping a plate with a sponge wets the plate if the sponge is wet; it does nothing if either item is shut away, the plate has something on it or is broken, or the sponge is dry.",
+   "applies": "return action.verb === 'wipe_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'plate' && world.objects[action.args[1]].type === 'sponge';",
+   "apply": "var p = world.objects[action.args[0]]; var s = world.objects[action.args[1]]; var cont = ['fridge','microwave','drawer','cupboard','trash_bin']; function shut(o){ if (!o.in || o.in === 'hand') return false; var c = world.objects[o.in]; return !!c && cont.indexOf(c.type) >= 0 && c.open === false; } if (shut(p)) return 'Nothing happens: the plate is shut away inside a closed ' + p.in + '.'; if (shut(s)) return 'Nothing happens: the sponge is shut away inside a closed ' + s.in + '.'; if (h.resting(action.args[0]).length > 0) return 'Nothing happens: there is something resting on the plate, so it cannot be wiped.'; if (p.broken) return 'Nothing happens: the plate is shattered and cannot be wiped properly.'; if (!s.wet) return 'Nothing happens: the dry sponge just scrubs the plate without changing anything.'; p.wet = true; p.burning = false; return 'The wet sponge wipes the plate, leaving it wet.';"
+  },
+  {
+   "name": "light_stove_with_lighter",
+   "verb": "light_with",
+   "key": "light_with(stove,lighter)",
+   "doc": "An electric hob has no gas flame to ignite, so lighting it with a lighter changes nothing.",
+   "applies": "return action.verb === 'light_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'stove' && world.objects[action.args[1]].type === 'lighter';",
+   "apply": "return 'Nothing happens: the stove is an electric hob with no gas flame, so a lighter cannot light it.';"
+  },
+  {
+   "name": "turn_on_cupboard",
+   "verb": "turn_on",
+   "key": "turn_on(cupboard)",
+   "doc": "A cupboard has no power or switch, so turning it on does nothing.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'cupboard';",
+   "apply": "return 'Nothing happens: a cupboard has no switch and cannot be turned on.';"
+  },
+  {
+   "name": "put_glass_in_bowl",
+   "verb": "put_in",
+   "key": "put_in(glass,bowl)",
+   "doc": "A glass can be set down inside a bowl if both are reachable (not behind a closed door or lid); it then sits in the bowl, no longer on its old surface or in its old container.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'glass' && world.objects[action.args[1]].type === 'bowl';",
+   "apply": "var g = world.objects[action.args[0]]; var b = world.objects[action.args[1]]; if (g.in === action.args[1]) return 'Nothing happens: the glass is already in the bowl.'; if (g.in && g.in !== 'hand' && world.objects[g.in] && !world.objects[g.in].open) return 'Nothing happens: the glass is shut inside something closed.'; if (b.in && b.in !== 'hand' && world.objects[b.in] && !world.objects[b.in].open) return 'Nothing happens: the bowl is shut inside something closed.'; g.in = action.args[1]; g.on = null; return 'The glass is set down inside the bowl.';"
+  },
+  {
+   "name": "take_pan",
+   "verb": "take",
+   "key": "take(pan)",
+   "doc": "Taking a pan moves it into the hand if the hand is free of it and it is not inside a closed container; otherwise nothing happens.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'pan';",
+   "apply": "var id = action.args[0];\nvar p = world.objects[id];\nif (p.in === 'hand') return 'Nothing happens: you are already holding the pan.';\nif (p.in !== null && p.in !== undefined) {\n  var c = world.objects[p.in];\n  if (c && (c.type === 'cupboard' || c.type === 'fridge' || c.type === 'drawer' || c.type === 'trash_bin' || c.type === 'microwave') && !c.open) {\n    return 'Nothing happens: the pan is inside a closed ' + c.type + '.';\n  }\n}\nif (p.burning) return 'Nothing happens: the pan is on fire and too dangerous to grab.';\np.in = 'hand';\np.on = null;\nreturn 'You take the pan.';"
+  },
+  {
+   "name": "turn_off_lamp",
+   "verb": "turn_off",
+   "key": "turn_off(lamp)",
+   "doc": "Turning off a lamp sets its powered field to false; if it is already off, nothing happens.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'lamp';",
+   "apply": "var l = world.objects[action.args[0]]; if (!l.powered) { return 'Nothing happens: the lamp is already off.'; } l.powered = false; return 'The lamp clicks off.';"
+  },
+  {
+   "name": "take_book",
+   "verb": "take",
+   "key": "take(book)",
+   "doc": "Taking a book moves it into the hand, unless it is already held or the hand is already holding something.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'book';",
+   "apply": "var id = action.args[0]; var b = world.objects[id]; if (b.in === 'hand') { return 'Nothing happens: you are already holding the book.'; } var held = h.contents('hand'); if (held.length > 0) { return 'Nothing happens: your hand is already full.'; } if (b.in !== null && b.in !== undefined) { var c = world.objects[b.in]; if (c && c.open === false && c.type !== 'hand') { return 'Nothing happens: the book is inside something that is closed.'; } } b.in = 'hand'; b.on = null; return 'You pick up the book.';"
+  },
+  {
+   "name": "put_book_on_counter",
+   "verb": "put_on",
+   "key": "put_on(book,counter)",
+   "doc": "A book held in the hand can be set down on the counter top, where it rests on the counter and leaves the hand.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'book' && world.objects[action.args[1]].type === 'counter';",
+   "apply": "var b = world.objects[action.args[0]]; var c = world.objects[action.args[1]]; if (b.in !== 'hand') { return 'Nothing happens: the book is not in your hand.'; } b.in = null; b.on = action.args[1]; return 'You set the book down on the counter.';"
+  },
+  {
+   "name": "put_mug_in_fridge",
+   "verb": "put_in",
+   "key": "put_in(fridge,mug)",
+   "doc": "A mug can be put into a fridge only if the fridge door is open and the mug is not already inside it or shut in another closed container; the mug then rests inside the fridge.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'fridge' && world.objects[action.args[1]].type === 'mug';",
+   "apply": "var f = world.objects[action.args[0]]; var m = world.objects[action.args[1]]; if (m.in === action.args[0]) { return 'Nothing happens: the mug is already in the fridge.'; } if (!f.open) { return 'Nothing happens: the fridge door is closed.'; } if (m.in !== null && m.in !== 'hand' && world.objects[m.in] && !world.objects[m.in].open) { return 'Nothing happens: the mug is shut inside a closed container.'; } m.in = action.args[0]; m.on = null; return 'The mug is put into the fridge.';"
+  },
+  {
+   "name": "cut_bread_with_sponge",
+   "verb": "cut_with",
+   "key": "cut_with(bread,sponge)",
+   "doc": "Trying to cut bread with a sponge does nothing, because a sponge is soft and has no cutting edge.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'bread' && world.objects[action.args[1]].type === 'sponge';",
+   "apply": "return 'Nothing happens: a soft sponge has no edge and cannot cut bread.';"
+  },
+  {
+   "name": "cut_bread_with_knife",
+   "verb": "cut_with",
+   "key": "cut_with(bread,knife)",
+   "doc": "Cutting bread with a knife held in the hand slices the bread, setting its cut field to true; it does nothing if the bread is already cut or the knife is not held.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'bread' && world.objects[action.args[1]].type === 'knife';",
+   "apply": "var b = world.objects[action.args[0]]; var k = world.objects[action.args[1]]; if (k.in !== 'hand') { return 'Nothing happens: you need to hold the knife to cut with it.'; } if (b.cut) { return 'Nothing happens: the bread is already cut into slices.'; } if (b.in === 'hand') { return 'Nothing happens: the bread must rest on a surface or in a container to be cut safely.'; } b.cut = true; return 'You slice the bread with the knife.';"
+  },
+  {
+   "name": "light_candle_with_sponge",
+   "verb": "light_with",
+   "key": "light_with(candle,sponge)",
+   "doc": "A sponge is not a flame source, so using it to light a candle does nothing, unless the sponge is itself burning, in which case it lights an unlit candle.",
+   "applies": "return action.verb === 'light_with' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'candle' && world.objects[action.args[1]].type === 'sponge';",
+   "apply": "var c = world.objects[action.args[0]]; var s = world.objects[action.args[1]]; if (c.burning) { return 'Nothing happens: the candle is already burning.'; } if (c.wet) { return 'Nothing happens: the candle is too wet to light.'; } if (s.burning && !s.wet) { c.burning = true; return 'The burning sponge lights the candle.'; } return 'Nothing happens: a sponge cannot light a candle.';"
+  },
+  {
+   "name": "pour_mug_into_glass",
+   "verb": "pour_into",
+   "key": "pour_into(mug,glass)",
+   "doc": "Pouring a filled mug into an intact empty glass empties the mug and fills the glass; the mug holds 300 ml and the glass only 250 ml, so the excess spills and wets the surface the glass rests on.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2 && world.objects[action.args[0]] && world.objects[action.args[1]] && world.objects[action.args[0]].type === 'mug' && world.objects[action.args[1]].type === 'glass';",
+   "apply": "var m = world.objects[action.args[0]]; var g = world.objects[action.args[1]]; if (!m.filled) return 'Nothing happens: the mug is empty.'; if (g.broken) return 'Nothing happens: the glass is broken and cannot hold water.'; if (g.filled) return 'Nothing happens: the glass is already full.'; m.filled = false; g.filled = true; if (g.on && world.objects[g.on]) { world.objects[g.on].wet = true; } return 'The glass fills up and the extra water from the mug spills over.';"
+  },
+  {
+   "name": "turn_on_faucet",
+   "verb": "turn_on",
+   "key": "turn_on(faucet)",
+   "doc": "Turning on the faucet makes water run into the sink, filling any intact mug, glass, kettle, pot or bowl in the sink and soaking any sponge or towel there (also putting out anything burning); if it is already running nothing happens.",
+   "applies": "return action.verb === 'turn_on' && action.args.length >= 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'faucet';",
+   "apply": "var f = world.objects[action.args[0]];\nif (f.powered) { return 'Nothing happens: the faucet is already running.'; }\nf.powered = true;\nvar sinkId = f.on;\nvar notes = [];\nif (sinkId && world.objects[sinkId] && world.objects[sinkId].type === 'sink') {\n  var items = h.contents(sinkId);\n  for (var i = 0; i < items.length; i++) {\n    var o = world.objects[items[i]];\n    if (o.type === 'mug' || o.type === 'glass' || o.type === 'kettle' || o.type === 'pot' || o.type === 'bowl') {\n      if (!o.broken) { o.filled = true; notes.push(items[i] + ' fills with water'); }\n    } else if (o.type === 'sponge' || o.type === 'towel') {\n      o.wet = true; notes.push(items[i] + ' gets soaked');\n    }\n    if (o.burning) { o.burning = false; }\n  }\n}\nreturn 'The faucet is on and water runs into the sink' + (notes.length ? ': ' + notes.join(', ') : '') + '.';"
+  },
+  {
+   "name": "take_glass",
+   "verb": "take",
+   "key": "take(glass)",
+   "doc": "Taking a glass puts it in the hand unless it is broken or already held; the hand holds small things, and a glass is small enough.",
+   "applies": "return action.verb === 'take' && action.args.length === 1 && world.objects[action.args[0]] && world.objects[action.args[0]].type === 'glass';",
+   "apply": "var g = world.objects[action.args[0]]; if (g.in === 'hand') return 'Nothing happens: the glass is already in your hand.'; if (g.broken) return 'Nothing happens: the glass is shattered and cannot be picked up as a whole.'; if (g.in !== null) { var c = world.objects[g.in]; if (c && (c.type === 'fridge' || c.type === 'microwave' || c.type === 'drawer' || c.type === 'cupboard' || c.type === 'trash_bin') && !c.open) return 'Nothing happens: the glass is inside a closed ' + c.type + '.'; } g.in = 'hand'; g.on = null; return 'You pick up the glass.';"
+  }
+ ]
+}

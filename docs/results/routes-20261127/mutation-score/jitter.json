@@ -1,0 +1,183 @@
+[
+  {
+    "index": 143,
+    "class": "jitter",
+    "fault": "shift(bowl;by=[0.002,0,0.002])",
+    "target": "bowl",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 8.225
+  },
+  {
+    "index": 146,
+    "class": "jitter",
+    "fault": "shift(slipper_left;by=[0.002,0,0.002])",
+    "target": "slipper_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 8.333
+  },
+  {
+    "index": 140,
+    "class": "jitter",
+    "fault": "shift(armchair_cushion;by=[0.002,0,0.002])",
+    "target": "armchair_cushion",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 8.236
+  },
+  {
+    "index": 142,
+    "class": "jitter",
+    "fault": "shift(coffee_table;by=[0.002,0,0.002])",
+    "target": "coffee_table",
+    "checklist": [],
+    "sequence_lazy": [
+      "4:on:wine_glass",
+      "9:upright:bowl",
+      "12:on:carafe",
+      "13:on:wine_glass"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "transport:coffee_table>wine_glass",
+      "reverse:coffee_table"
+    ],
+    "seconds": 8.223
+  },
+  {
+    "index": 144,
+    "class": "jitter",
+    "fault": "shift(carafe;by=[0.002,0,0.002])",
+    "target": "carafe",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:coffee_table"
+    ],
+    "seconds": 8.243
+  },
+  {
+    "index": 148,
+    "class": "jitter",
+    "fault": "shift(subwoofer;by=[0.002,0,0.002])",
+    "target": "subwoofer",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 8.041
+  },
+  {
+    "index": 149,
+    "class": "jitter",
+    "fault": "shift(tv;by=[0.002,0,0.002])",
+    "target": "tv",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 9.342
+  },
+  {
+    "index": 139,
+    "class": "jitter",
+    "fault": "shift(armchair;by=[0.002,0,0.002])",
+    "target": "armchair",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 8.349
+  },
+  {
+    "index": 141,
+    "class": "jitter",
+    "fault": "shift(footstool;by=[0.002,0,0.002])",
+    "target": "footstool",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 8.128
+  },
+  {
+    "index": 147,
+    "class": "jitter",
+    "fault": "shift(slipper_right;by=[0.002,0,0.002])",
+    "target": "slipper_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 8.282
+  },
+  {
+    "index": 152,
+    "class": "jitter",
+    "fault": "shift(plant;by=[0.002,0,0.002])",
+    "target": "plant",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 9.373
+  },
+  {
+    "index": 150,
+    "class": "jitter",
+    "fault": "shift(speaker_left;by=[0.002,0,0.002])",
+    "target": "speaker_left",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 9.074
+  },
+  {
+    "index": 153,
+    "class": "jitter",
+    "fault": "shift(piano_bench;by=[0.002,0,0.002])",
+    "target": "piano_bench",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 9.359
+  },
+  {
+    "index": 151,
+    "class": "jitter",
+    "fault": "shift(speaker_right;by=[0.002,0,0.002])",
+    "target": "speaker_right",
+    "checklist": [],
+    "sequence_lazy": [],
+    "sequence_settled": [],
+    "relations": [],
+    "seconds": 9.225
+  },
+  {
+    "index": 145,
+    "class": "jitter",
+    "fault": "shift(wine_glass;by=[0.002,0,0.002])",
+    "target": "wine_glass",
+    "checklist": [],
+    "sequence_lazy": [
+      "9:upright:bowl",
+      "11:followed:coffee_table",
+      "12:on:carafe"
+    ],
+    "sequence_settled": [],
+    "relations": [
+      "reverse:coffee_table"
+    ],
+    "seconds": 8.255
+  }
+]

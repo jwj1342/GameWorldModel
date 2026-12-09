@@ -1,0 +1,343 @@
+{
+ "schema": {
+  "tags": {
+   "hand": [
+    "container"
+   ],
+   "floor": [
+    "ground",
+    "surface"
+   ],
+   "fridge": [
+    "container",
+    "closable",
+    "surface"
+   ],
+   "microwave": [
+    "container",
+    "closable",
+    "switchable",
+    "interlocked",
+    "surface"
+   ],
+   "stove": [
+    "switchable",
+    "surface"
+   ],
+   "faucet": [
+    "wetting_source",
+    "switchable"
+   ],
+   "sink": [
+    "container"
+   ],
+   "drawer": [
+    "container",
+    "closable",
+    "surface"
+   ],
+   "cupboard": [
+    "container",
+    "closable",
+    "surface"
+   ],
+   "trash_bin": [
+    "container",
+    "closable",
+    "surface"
+   ],
+   "counter": [
+    "surface"
+   ],
+   "mug": [
+    "container",
+    "portable",
+    "fragile"
+   ],
+   "glass": [
+    "container",
+    "portable",
+    "fragile"
+   ],
+   "kettle": [
+    "container",
+    "portable",
+    "closable",
+    "switchable"
+   ],
+   "pot": [
+    "container",
+    "portable",
+    "closable"
+   ],
+   "pan": [
+    "container",
+    "portable"
+   ],
+   "bowl": [
+    "container",
+    "portable",
+    "fragile"
+   ],
+   "plate": [
+    "portable",
+    "fragile",
+    "surface"
+   ],
+   "knife": [
+    "portable",
+    "sharp"
+   ],
+   "sponge": [
+    "portable",
+    "sliceable",
+    "absorbent"
+   ],
+   "towel": [
+    "flammable",
+    "portable",
+    "sliceable",
+    "absorbent"
+   ],
+   "lighter": [
+    "flame_source",
+    "portable",
+    "switchable"
+   ],
+   "candle": [
+    "flammable",
+    "portable",
+    "sliceable"
+   ],
+   "paper": [
+    "flammable",
+    "portable",
+    "sliceable",
+    "absorbent"
+   ],
+   "book": [
+    "flammable",
+    "portable"
+   ],
+   "ice_cube": [
+    "portable"
+   ],
+   "butter": [
+    "portable",
+    "sliceable"
+   ],
+   "egg": [
+    "portable",
+    "fragile"
+   ],
+   "apple": [
+    "portable",
+    "sliceable"
+   ],
+   "bread": [
+    "portable",
+    "sliceable"
+   ],
+   "phone": [
+    "portable"
+   ],
+   "lamp": [
+    "heating_source",
+    "portable",
+    "switchable"
+   ]
+  },
+  "fields": {
+   "active": {
+    "default": false,
+    "by_type": {},
+    "doc": "true when a source (tap, lamp, etc.) is switched on and emitting water, heat or light"
+   },
+   "wet": {
+    "default": false,
+    "by_type": {},
+    "doc": "true when the object has been wetted by water"
+   },
+   "warm": {
+    "default": false,
+    "by_type": {},
+    "doc": "true when the object has been warmed by a heat source"
+   },
+   "size": {
+    "default": 100,
+    "by_type": {
+     "mug": 3,
+     "glass": 3,
+     "kettle": 10,
+     "pot": 10,
+     "pan": 8,
+     "bowl": 4,
+     "plate": 4,
+     "knife": 2,
+     "sponge": 2,
+     "towel": 3,
+     "lighter": 1,
+     "candle": 2,
+     "paper": 1,
+     "book": 6,
+     "ice_cube": 1,
+     "butter": 2,
+     "egg": 1,
+     "apple": 2,
+     "bread": 5,
+     "phone": 2,
+     "lamp": 8
+    },
+    "doc": "how much room the object takes up inside a container (abstract units); large fixed things have a huge size"
+   },
+   "capacity": {
+    "default": 0,
+    "by_type": {
+     "hand": 6,
+     "fridge": 80,
+     "microwave": 30,
+     "sink": 40,
+     "drawer": 30,
+     "cupboard": 60,
+     "trash_bin": 50,
+     "mug": 4,
+     "glass": 3,
+     "kettle": 12,
+     "pot": 20,
+     "pan": 4,
+     "bowl": 6
+    },
+    "doc": "total size of things the object can hold inside; 0 means it cannot hold anything"
+   },
+   "open": {
+    "default": true,
+    "by_type": {},
+    "doc": "true when the object's door, lid or drawer front is open (or it has none); false when it has been closed shut"
+   },
+   "broken": {
+    "default": false,
+    "by_type": {},
+    "doc": "true when the object has been smashed or broken and is no longer intact"
+   },
+   "cut": {
+    "default": false,
+    "by_type": {},
+    "doc": "true when the object has been cut into pieces or slices"
+   }
+  }
+ },
+ "rules": [
+  {
+   "name": "hold_object_under_active_source",
+   "verb": "hold_under",
+   "key": "hold_under(plate,lamp)",
+   "doc": "Holding a held object under a switched-on water source wets it, and under a switched-on heat source warms it; if the object is not in hand, the source is off, or the source has no such effect, nothing happens.",
+   "applies": "return action.verb === 'hold_under' && action.args.length === 2;",
+   "apply": "var o = action.args[0], s = action.args[1]; var A = world.objects; if (!A[o] || !A[s] || o === s) return 'Nothing happens: that cannot be held under itself or something missing.'; if (A[o].in !== 'hand') return 'Nothing happens: you are not holding the object, so you cannot hold it under anything.'; if (A[s].in === 'hand') return 'Nothing happens: the source is in your hand, not above the object.'; if (!A[s].active) return 'Nothing happens: the source is not switched on.'; var done = []; if (h.has(s, 'wetting_source')) { A[o].wet = true; done.push('wet'); } if (h.has(s, 'heating_source')) { A[o].warm = true; done.push('warmed'); } if (done.length === 0) return 'Nothing happens: holding it there has no effect.'; return 'The object held under the source is now ' + done.join(' and ') + '.';"
+  },
+  {
+   "name": "light_with_flame_source",
+   "verb": "light_with",
+   "key": "light_with(paper,lighter)",
+   "doc": "A dry flammable object that is not yet burning catches fire (active becomes true) when touched with a flame source that is held or resting on a surface, not stored inside a container.",
+   "applies": "return action.verb === 'light_with' && action.args.length === 2;",
+   "apply": "var tid = action.args[0], sid = action.args[1];\nvar t = world.objects[tid], s = world.objects[sid];\nif (!t || !s || tid === sid) return 'Nothing happens: that makes no sense.';\nif (!h.has(sid, 'flame_source')) return 'Nothing happens: that gives no flame.';\nif (s.in !== 'hand' && s.in !== null) return 'Nothing happens: the flame source is stored away inside something and cannot be used.';\nif (!h.has(tid, 'flammable')) return 'Nothing happens: it does not catch fire.';\nif (t.wet) return 'Nothing happens: it is too wet to catch fire.';\nif (t.active) return 'Nothing happens: it is already burning.';\nt.active = true;\nreturn 'The flame catches and the object is now burning.';"
+  },
+  {
+   "name": "put_in_container_by_size",
+   "verb": "put_in",
+   "key": "put_in(towel,mug)",
+   "doc": "A portable object can be put into a different container, not into itself or something inside it, if the container's remaining capacity can hold the object's size plus its contents; the object then leaves its old place and is inside the container.",
+   "applies": "return action.verb === 'put_in' && action.args.length === 2;",
+   "apply": "var a = action.args[0], b = action.args[1]; var A = world.objects[a], B = world.objects[b]; if (!A || !B) return 'Nothing happens: there is no such thing.'; if (a === b) return 'Nothing happens: you cannot put something into itself.'; if (!h.has(a, 'portable')) return 'Nothing happens: that cannot be picked up and moved.'; if (!h.has(b, 'container') || !(B.capacity > 0)) return 'Nothing happens: that cannot hold things inside.'; if (A.in === b) return 'Nothing happens: it is already inside there.'; var cur = b, steps = 0; while (cur && world.objects[cur] && steps < 100) { if (cur === a) return 'Nothing happens: the target is inside the object being moved.'; var o = world.objects[cur]; cur = o.in || o.on; steps++; } function total(id, depth) { var s = world.objects[id].size; if (depth < 20) { var c = h.contents(id); for (var i = 0; i < c.length; i++) { s += total(c[i], depth + 1); } } return s; } var used = 0, inside = h.contents(b); for (var i = 0; i < inside.length; i++) { used += total(inside[i], 0); } var need = total(a, 0); if (used + need > B.capacity) return 'Nothing happens: there is not enough room inside.'; A.in = b; A.on = null; return 'The ' + a + ' is now inside the ' + b + '.';"
+  },
+  {
+   "name": "close_closable_container",
+   "verb": "close",
+   "key": "close(microwave)",
+   "doc": "Closing an object with a door, lid or sliding front that is currently open shuts it (open becomes false); anything else cannot be closed or is already closed, so nothing happens.",
+   "applies": "return action.verb === 'close' && action.args.length === 1;",
+   "apply": "var id = action.args[0]; var o = world.objects[id]; if (!o) return 'Nothing happens: there is nothing to close.'; if (!h.has(id, 'closable')) return 'Nothing happens: it has no door or lid to close.'; if (o.open === false) return 'Nothing happens: it is already closed.'; o.open = false; return 'The ' + o.type + ' is closed.';"
+  },
+  {
+   "name": "turn_on_switchable",
+   "verb": "turn_on",
+   "key": "turn_on(microwave)",
+   "doc": "Turning on a switchable device makes it active, unless it is already active or it has a door interlock and the door is open; objects that cannot be switched do nothing.",
+   "applies": "return action.verb === 'turn_on' && action.args.length === 1;",
+   "apply": "var id = action.args[0]; var o = world.objects[id]; if (!o || !h.has(id, 'switchable')) return 'Nothing happens: it has no switch.'; if (o.active) return 'Nothing happens: it is already on.'; if (h.has(id, 'interlocked') && o.open) return 'Nothing happens: the door is open, so it will not start.'; o.active = true; return 'It switches on.';"
+  },
+  {
+   "name": "open_closable",
+   "verb": "open",
+   "key": "open(trash_bin)",
+   "doc": "Opening a closable thing that is shut and reachable sets it open; an interlocked device switches off when its door opens; anything else is a no-op.",
+   "applies": "return action.verb === 'open' && action.args.length >= 1 && !!world.objects[action.args[0]];",
+   "apply": "var id = action.args[0]; var o = world.objects[id]; if (!h.has(id, 'closable')) return 'Nothing happens: it has no door or lid to open.'; if (o.open) return 'Nothing happens: it is already open.'; if (o.in && o.in !== 'hand') { var c = world.objects[o.in]; if (c && c.open === false) return 'Nothing happens: it is inside something that is shut.'; } o.open = true; if (h.has(id, 'interlocked') && o.active) { o.active = false; return 'It opens and the interlock switches it off.'; } return 'It opens.';"
+  },
+  {
+   "name": "drop_held_object_to_floor",
+   "verb": "drop",
+   "key": "drop(glass)",
+   "doc": "Dropping a held object lets it fall to the ground; fragile things break and spill their contents there, and dropping something that is not in the hand does nothing.",
+   "applies": "return action.verb === 'drop' && action.args.length >= 1;",
+   "apply": "var id = action.args[0]; var o = world.objects[id]; if (!o || o.in !== 'hand') { return 'Nothing happens: it is not being held.'; } var ground = Object.keys(world.objects).find(function(k){ return h.has(k, 'ground'); }); if (!ground) { return 'Nothing happens: there is nowhere for it to fall.'; } o.in = null; o.on = ground; if (h.has(id, 'fragile')) { o.broken = true; h.contents(id).forEach(function(c){ world.objects[c].in = null; world.objects[c].on = ground; }); return 'It falls to the floor and breaks.'; } return 'It falls to the floor.';"
+  },
+  {
+   "name": "cut_with_sharp_tool",
+   "verb": "cut_with",
+   "key": "cut_with(apple,knife)",
+   "doc": "A sharp tool can cut a sliceable object (if both are reachable, not in a closed container), leaving the object marked as cut; anything else does nothing.",
+   "applies": "return action.verb === 'cut_with' && action.args.length === 2;",
+   "apply": "var tid = action.args[0], sid = action.args[1]; var t = world.objects[tid], s = world.objects[sid]; if (!t || !s) return 'Nothing happens: there is nothing to cut with.'; if (tid === sid) return 'Nothing happens: nothing can cut itself.'; if (!h.has(sid, 'sharp')) return 'Nothing happens: that tool is not sharp enough to cut.'; if (!h.has(tid, 'sliceable')) return 'Nothing happens: that cannot be cut up this way.'; var objs = [t, s]; for (var i = 0; i < objs.length; i++) { var c = objs[i].in; if (c && c !== 'hand' && world.objects[c] && world.objects[c].open === false) return 'Nothing happens: something is shut inside a closed container and cannot be reached.'; } if (t.cut === true) return 'Nothing happens: it is already cut up.'; t.cut = true; return 'The ' + t.type + ' is cut into pieces with the ' + s.type + '.';"
+  },
+  {
+   "name": "turn_off_switchable",
+   "verb": "turn_off",
+   "key": "turn_off(microwave)",
+   "doc": "Turning off a switchable object that is currently active makes it inactive; if it is already inactive, nothing happens.",
+   "applies": "return action.verb === 'turn_off' && action.args.length === 1 && h.has(action.args[0], 'switchable');",
+   "apply": "var id = action.args[0]; var o = world.objects[id]; if (!o.active) { return 'Nothing happens: it is already off.'; } o.active = false; return 'The ' + o.type + ' is switched off.';"
+  },
+  {
+   "name": "take_portable_into_hand",
+   "verb": "take",
+   "key": "take(bowl)",
+   "doc": "A portable object can be taken into the hand if it is reachable (not inside a closed container) and the hand has enough spare capacity; it then leaves its container or surface and is held.",
+   "applies": "return action.verb === 'take' && action.args.length >= 1;",
+   "apply": "var id = action.args[0]; var o = world.objects[id]; var hand = world.objects.hand; if (!o) return 'Nothing happens: there is nothing to take.'; if (id === 'hand') return 'Nothing happens: the hand cannot take itself.'; if (!h.has(id, 'portable')) return 'Nothing happens: it is too heavy or fixed to pick up.'; if (o.in === 'hand') return 'Nothing happens: it is already in the hand.'; if (o.in) { var c = world.objects[o.in]; if (c && h.has(o.in, 'closable') && c.open === false) return 'Nothing happens: it is inside something that is closed.'; } var used = 0; var held = h.contents('hand'); for (var i = 0; i < held.length; i++) { used += world.objects[held[i]].size; } if (used + o.size > hand.capacity) return 'Nothing happens: the hand cannot hold any more.'; o.in = 'hand'; o.on = null; return 'You pick it up.';"
+  },
+  {
+   "name": "wipe_with_absorbent",
+   "verb": "wipe_with",
+   "key": "wipe_with(phone,towel)",
+   "doc": "Wiping a wet object with a dry absorbent tool dries the object and leaves the tool wet; anything else (non-absorbent tool, dry object, already wet tool, something shut inside a closed container) changes nothing.",
+   "applies": "return action.verb === 'wipe_with' && action.args.length === 2;",
+   "apply": "var t = world.objects[action.args[0]]; var tool = world.objects[action.args[1]]; var toolId = action.args[1]; var tid = action.args[0]; if (!t || !tool) return 'Nothing happens: there is nothing to wipe with.'; if (tid === toolId) return 'Nothing happens: you cannot wipe something with itself.'; if (!h.has(toolId, 'absorbent')) return 'Nothing happens: that tool does not soak up anything.'; var blocked = function(o) { if (o.in && o.in !== 'hand') { var c = world.objects[o.in]; if (c && c.open === false) return true; } return false; }; if (blocked(t) || blocked(tool)) return 'Nothing happens: it is shut away in a closed container.'; if (!t.wet) return 'Nothing happens: it is already dry.'; if (tool.wet) return 'Nothing happens: the tool is already soaked and cannot take up more water.'; t.wet = false; tool.wet = true; return 'The ' + t.type + ' is wiped dry and the ' + tool.type + ' is now wet.';"
+  },
+  {
+   "name": "pour_contents_into_target",
+   "verb": "pour_into",
+   "key": "pour_into(mug,stove)",
+   "doc": "Pouring a container into a target moves the source's contents into the target if it is an open container with room, or spills them onto the target if it is not a container; closed, empty, non-container or self-enclosing sources do nothing.",
+   "applies": "return action.verb === 'pour_into' && action.args.length === 2;",
+   "apply": "var s = action.args[0], t = action.args[1]; var O = world.objects; if (!O[s] || !O[t]) return 'Nothing happens: there is nothing to pour.'; if (!h.has(s, 'container')) return 'Nothing happens: that cannot be poured out.'; if (O[s].open === false) return 'Nothing happens: the source is closed.'; var items = h.contents(s); if (items.length === 0) return 'Nothing happens: there is nothing inside to pour.'; var c = t, n = 0; while (c && n < 50) { if (c === s) return 'Nothing happens: it cannot be poured into itself.'; var o = O[c]; if (!o) break; c = o.in || o.on; n++; } if (h.has(t, 'container')) { if (O[t].open === false) return 'Nothing happens: the target is closed.'; var used = 0; var inside = h.contents(t); for (var i = 0; i < inside.length; i++) { used += O[inside[i]].size; } var moved = 0; for (var j = 0; j < items.length; j++) { var it = O[items[j]]; if (used + it.size <= O[t].capacity) { it.in = t; it.on = null; used += it.size; moved++; } } if (moved === 0) return 'Nothing happens: the target has no room for the contents.'; return 'The contents were poured into the target.'; } for (var k = 0; k < items.length; k++) { var obj = O[items[k]]; obj.in = null; obj.on = t; } return 'The contents spilled out onto the target.';"
+  },
+  {
+   "name": "turn_off_without_switch",
+   "verb": "turn_off",
+   "key": "turn_off(egg)",
+   "doc": "Turning off something that has no switch (not tagged switchable) does nothing.",
+   "applies": "return action.verb === 'turn_off' && !(action.args.length === 1 && h.has(action.args[0], 'switchable'));",
+   "apply": "return 'Nothing happens: ' + (action.args[0] || 'that') + ' has no switch to turn off.';"
+  },
+  {
+   "name": "put_on_surface",
+   "verb": "put_on",
+   "key": "put_on(egg,stove)",
+   "doc": "A portable object that can be reached is moved onto a surface, leaving whatever held it; nothing happens if the object is not portable, the target is not a surface, either is shut inside a closed container, the target is held in the hand, or the move would put a thing on itself or on something it carries.",
+   "applies": "return action.verb === 'put_on' && action.args.length === 2;",
+   "apply": "var o = action.args[0], s = action.args[1];\nvar O = world.objects[o], S = world.objects[s];\nif (!O || !S) return 'Nothing happens: there is no such thing.';\nif (o === s) return 'Nothing happens: a thing cannot be put on itself.';\nif (!h.has(o, 'portable')) return 'Nothing happens: it cannot be picked up and moved.';\nif (!h.has(s, 'surface')) return 'Nothing happens: there is nothing flat there to put it on.';\nif (O.on === s) return 'Nothing happens: it is already resting there.';\nif (O.in && O.in !== 'hand') {\n  var c = world.objects[O.in];\n  if (c && h.has(O.in, 'closable') && !c.open) return 'Nothing happens: it is shut inside a closed container.';\n}\nif (S.in === 'hand') return 'Nothing happens: the surface is being held in the hand.';\nif (S.in) {\n  var sc = world.objects[S.in];\n  if (sc && h.has(S.in, 'closable') && !sc.open) return 'Nothing happens: the surface is shut inside a closed container.';\n}\nvar cur = S, guard = 0;\nwhile (cur && guard < 100) {\n  var parent = cur.in || cur.on;\n  if (!parent) break;\n  if (parent === o) return 'Nothing happens: it cannot be put on something that rests on or in it.';\n  cur = world.objects[parent];\n  guard++;\n}\nO.in = null;\nO.on = s;\nreturn 'The ' + o + ' is placed on the ' + s + '.';"
+  }
+ ]
+}

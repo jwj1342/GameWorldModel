@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "style": "case",
+  "player": "scripted",
+  "model": "anthropic/claude-sonnet-5.5",
+  "seed": 1,
+  "steps": 160,
+  "distinct_cases": 63,
+  "faults": 63,
+  "faults_first_half": 48,
+  "faults_second_half": 15,
+  "calls_in_stream": 63,
+  "rules_after_stream": 63,
+  "schema_only": 0,
+  "rejected_attempts": 0,
+  "unresolved": 0,
+  "legislations_changing_history": 0,
+  "history_steps_changed": 0,
+  "nothing_happens": 62,
+  "fields": 6,
+  "tags": 0,
+  "rule_code_chars": 44403,
+  "tests_passed": 16,
+  "tests_total": 17,
+  "calls_in_tests": 11,
+  "usage": {
+   "calls": 74,
+   "prompt_tokens": 119432,
+   "completion_tokens": 41473,
+   "cost": 0.6535940000000002
+  }
+ },
+ "tests": [
+  {
+   "name": "open_close_fridge_roundtrip",
+   "pass": true,
+   "faults": 2
+  },
+  {
+   "name": "lamp_on_changes_only_lamp",
+   "pass": true,
+   "faults": 1
+  },
+  {
+   "name": "lamp_on_twice_idempotent",
+   "pass": true,
+   "faults": 0
+  },
+  {
+   "name": "lamp_on_off_roundtrip",
+   "pass": true,
+   "faults": 1
+  },
+  {
+   "name": "take_book_goes_to_hand",
+   "pass": true,
+   "faults": 0
+  },
+  {
+   "name": "take_then_put_on_counter",
+   "pass": true,
+   "faults": 1
+  },
+  {
+   "name": "fridge_into_mug_impossible",
+   "pass": true,
+   "faults": 1
+  },
+  {
+   "name": "sponge_cannot_cut_bread",
+   "pass": true,
+   "faults": 1
+  },
+  {
+   "name": "knife_cuts_bread",
+   "pass": true,
+   "faults": 2
+  },
+  {
+   "name": "lighter_lights_candle",
+   "pass": true,
+   "faults": 0
+  },
+  {
+   "name": "sponge_cannot_light_candle",
+   "pass": true,
+   "faults": 1
+  },
+  {
+   "name": "pour_empty_mug_changes_nothing",
+   "pass": true,
+   "faults": 0
+  },
+  {
+   "name": "faucet_off_fills_nothing",
+   "pass": true,
+   "faults": 0
+  },
+  {
+   "name": "faucet_on_fills_mug",
+   "pass": true,
+   "faults": 0
+  },
+  {
+   "name": "pour_full_mug_into_glass",
+   "pass": false,
+   "faults": 0
+  },
+  {
+   "name": "dropped_glass_leaves_hand",
+   "pass": true,
+   "faults": 1
+  },
+  {
+   "name": "open_drawer_changes_only_drawer",
+   "pass": true,
+   "faults": 0
+  }
+ ]
+}

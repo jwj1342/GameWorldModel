@@ -1,0 +1,94 @@
+{
+ "videos": 633,
+ "actions": 76885,
+ "participants": 34,
+ "median_actions_per_video": 60,
+ "median_minutes_per_video": 4.258,
+ "median_distinct_per_video": 17,
+ "median_distinct_per_kitchen": 70,
+ "working_set": {
+  "1": {
+   "videos": 633,
+   "median_size": 1.126,
+   "median_size_shuffled": 1.126,
+   "median_share_of_kitchen": 0.011
+  },
+  "2": {
+   "videos": 631,
+   "median_size": 1.923,
+   "median_size_shuffled": 2.143,
+   "median_share_of_kitchen": 0.019
+  },
+  "5": {
+   "videos": 620,
+   "median_size": 3.571,
+   "median_size_shuffled": 4.696,
+   "median_share_of_kitchen": 0.034
+  },
+  "10": {
+   "videos": 587,
+   "median_size": 5.663,
+   "median_size_shuffled": 8.067,
+   "median_share_of_kitchen": 0.053
+  },
+  "20": {
+   "videos": 511,
+   "median_size": 8.973,
+   "median_size_shuffled": 12.869,
+   "median_share_of_kitchen": 0.082
+  },
+  "50": {
+   "videos": 344,
+   "median_size": 15.611,
+   "median_size_shuffled": 21.717,
+   "median_share_of_kitchen": 0.136
+  },
+  "100": {
+   "videos": 228,
+   "median_size": 22.333,
+   "median_size_shuffled": 30.13,
+   "median_share_of_kitchen": 0.186
+  }
+ },
+ "per_minutes": {
+  "1": 6.25,
+  "5": 13.5
+ },
+ "lru": {
+  "1": {
+   "miss": 0.722,
+   "miss_again": 0.571,
+   "miss_shuffled": 0.934
+  },
+  "2": {
+   "miss": 0.517,
+   "miss_again": 0.365,
+   "miss_shuffled": 0.873
+  },
+  "4": {
+   "miss": 0.366,
+   "miss_again": 0.214,
+   "miss_shuffled": 0.766
+  },
+  "8": {
+   "miss": 0.275,
+   "miss_again": 0.123,
+   "miss_shuffled": 0.599
+  },
+  "16": {
+   "miss": 0.206,
+   "miss_again": 0.054,
+   "miss_shuffled": 0.381
+  },
+  "32": {
+   "miss": 0.16,
+   "miss_again": 0.009,
+   "miss_shuffled": 0.196
+  },
+  "64": {
+   "miss": 0.152,
+   "miss_again": 0,
+   "miss_shuffled": 0.152
+  }
+ }
+}

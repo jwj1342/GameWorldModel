@@ -37,3 +37,6 @@ data/mipnerf360/
 /related-work/pdf/
 /paper/
 /reports/
+
+# EPIC-KITCHENS-100 的动作标注（可重新下载，来源见同目录的 SOURCE.md）
+data/epic-kitchens-100/*.csv
