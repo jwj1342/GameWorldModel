@@ -121,7 +121,7 @@ python3 -m gwm.run_clip --video data/clips/trimmed/我的视频.mp4 --clip 我�
 | 系统怎么搭的：模块、数据流、接口契约、场景程序 DSL | [docs/architecture.md](docs/architecture.md) |
 | 每一层为什么这么选：感知、模型、反馈、运行时、素材 | [docs/design-notes.md](docs/design-notes.md) |
 | 每一项指标现在是多少、怎么量的、排除过哪些假设 | [docs/design-notes.md](docs/design-notes.md) |
-| 更早的结果记录（多数停在 2026-09，数字已被后续改动推翻，看前先对一下日期） | [docs/status.md](docs/status.md) |
+| 项目现在在做什么、哪些部分已经冻结 | [docs/status.md](docs/status.md) |
 | 三段视频的实际产物，报告和截图 | [docs/results/](docs/results/) |
 | 相关工作 | [related-work/](related-work/README.md)（定位、逐篇索引 index.csv；PDF 只在本地） |
 | 研究提案（开工前写的，与 issue 冲突处以 issue 为准） | [RP.md](RP.md) |
