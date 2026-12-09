@@ -114,7 +114,7 @@ Python的非颜色参数表与JS运行时调色板通过回归测试核对，类
 
 ### 6. 环境与许可
 
-- 虚拟环境用 `python/3.11.5` 模块建在 `/project`，权重预下载到 `/project`，`HF_HOME` 指向 `$SCRATCH`；作业内经代理可访问 HuggingFace 与 GitHub（见 `cluster.md`）。
+- 虚拟环境用 `python/3.11.5` 模块建在 `/project`，权重预下载到 `/project`，`HF_HOME` 指向 `$SCRATCH`；作业内经代理可访问 HuggingFace 与 GitHub（见 `../RUNNING.md`）。
 - 论文用途下 SpatialTrackerV2 与 CoTracker3 的非商用许可可接受；若需商用换 TAPIR。ViPE、SAM 3.1、Depth Anything 3 Small/Base 均可商用。
 - Kubric MOVi 片段带真值，用来校验 ViPE 尺度、OBB 精度与运动分类；见下面模型一节的数据集表。
 
