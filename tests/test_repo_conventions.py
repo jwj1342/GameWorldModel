@@ -107,9 +107,9 @@ def test_tests_do_not_name_cluster_paths():
 
 
 def test_local_only_material_is_not_tracked():
-    """CONTRIBUTING「新东西放哪」里写着不进 git 的目录，以及 API key 和 PDF，不能被跟踪。"""
+    """CONTRIBUTING「新东西放哪」里写着不进 git 的目录，以及 API key、PDF 和视频，不能被跟踪。"""
     local_only = (".secrets", "work", "jobs", "notes", "paper", "reports", "related-work/pdf", "venv", "models", "deps")
     offenders = sorted(path for path in TRACKED
                        if any(path == root or path.startswith(root + "/") for root in local_only)
-                       or path.endswith((".pdf", ".key")) or posixpath.basename(path) == ".env")
+                       or path.endswith((".pdf", ".key", ".mp4", ".webm", ".mov", ".avi", ".mkv")) or posixpath.basename(path) == ".env")
     assert not offenders, f"这些文件不该进 git：{offenders}"

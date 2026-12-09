@@ -92,7 +92,7 @@ GameWorldModel/
 | 一次性的探针脚本 | `scripts/probes/`，在 `experiments/index.csv` 里登记 | 进 |
 | Slurm 作业脚本 | `jobs/`；每次运行把它复制一份进运行目录 | 不进 |
 | 运行产物 | `work/<路线>/<YYYYMMDD>-<名字>/`，里面有 `run.json` 和作业脚本的副本 | 不进 |
-| 要留下来给人看的结果 | `docs/results/<名字>/`，带 `run.json` | 进 |
+| 要留下来给人看的结果 | `docs/results/<名字>/`，带 `run.json`；视频不放进来，留截图或关键帧 | 进 |
 | 实验结论 | `experiments/index.csv` 加一行（列的意思见 `experiments/README.md`） | 进 |
 | 相关工作 | `related-work/index.csv` 加一行，PDF 放 `related-work/pdf/编号-简称.pdf` | CSV 进，PDF 不进 |
 | 数据集 | `data/<数据集>/`，在 `data/` 里写明来源和怎么下载 | 不进 |
