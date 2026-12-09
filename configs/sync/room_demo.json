@@ -1,0 +1,35 @@
+{
+  "scene": "room",
+  "note": "同步 demo 的剧本。hidden 是「现实」和场景代码之间、代码不知道的差别；changes 是中途悄悄发生的结构变化（{ before_step, edit }），这个剧本里没有；plan 是试探用的动作，世界在这一段可以改自己；heldout 只预测不改，用来量改完之后预测准不准。坐标是场景包归一化后的米制坐标，动作里的 by 是水平位移 [x, z]。",
+  "hidden": [
+    { "op": "to_movable", "target": "sofa", "why": "代码把沙发写成固定的，清单按照片判它推得动" },
+    { "op": "to_static", "target": "tv", "why": "电视是挂在墙上的" },
+    { "op": "split", "target": "speaker_right", "parts": ["speaker_right#7", "speaker_right#8", "speaker_right#9"], "id": "flower_tray", "why": "音箱上的托盘和花是放上去的另一样东西" },
+    { "op": "merge", "target": "armchair_cushion", "into": "armchair", "why": "靠垫是缝在椅子上的" },
+    { "op": "friction", "target": "footstool", "value": 0.05, "why": "脚凳底下有滑轮" }
+  ],
+  "interventions": [
+    { "before_step": 7, "target": "slipper_left", "by": [0.12, 0, 0.08], "why": "有人随手把拖鞋踢开了" }
+  ],
+  "changes": [],
+  "plan": [
+    { "kind": "push", "part": "coffee_table#0", "by": [-0.2, 0] },
+    { "kind": "push", "part": "sofa#0", "by": [0.2, 0] },
+    { "kind": "push", "part": "tv#0", "by": [0, 0.2] },
+    { "kind": "carry", "part": "speaker_right#9", "by": [0.35, 0] },
+    { "kind": "carry", "part": "armchair_cushion#0", "by": [0, 0.4] },
+    { "kind": "shove", "part": "footstool#0", "by": [0, 0.25] },
+    { "kind": "push", "part": "piano_bench#0", "by": [0.2, 0] },
+    { "kind": "push", "part": "plant#0", "by": [-0.2, 0] }
+  ],
+  "heldout": [
+    { "kind": "push", "part": "sofa#0", "by": [0, -0.2] },
+    { "kind": "push", "part": "tv#0", "by": [0, -0.2] },
+    { "kind": "push", "part": "speaker_right#0", "by": [0, 0.2] },
+    { "kind": "push", "part": "armchair#0", "by": [0, 0.2] },
+    { "kind": "carry", "part": "armchair_cushion#0", "by": [0.2, 0] },
+    { "kind": "shove", "part": "footstool#0", "by": [0.25, 0] },
+    { "kind": "push", "part": "coffee_table#0", "by": [0, 0.2] },
+    { "kind": "push", "part": "subwoofer#0", "by": [-0.2, 0] }
+  ]
+}

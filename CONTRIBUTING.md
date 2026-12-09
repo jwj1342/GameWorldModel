@@ -117,6 +117,10 @@ GameWorldModel/
 | 反馈 | harness 命令行契约：`render.mjs --game DIR --times ... --out DIR` | Python 不关心浏览器细节 |
 | 评测场景包 | `gwm.bench.run pack` 写出的场景包（照片、相机、留出视角、观测点）；智能体只该看到 `pack/agent/`（隔离还没做，见 `docs/bench-demo.md`） | 任意能写 `scene.js` + `materials.json` 的智能体 |
 | 评测计分 | 候选目录里的 `scene.js` + `materials.json` → `results.json`（保真度、几何、交互清单、连续序列） | — |
+| 运行中改世界 | `kernel/live_edit.js` 的七种改动（固定和能动互换、拆、并、加一个新盒子、改位姿、改摩擦），按物体 id 和部件名来指；一串动作和改动按顺序排成时间线，场景代码加时间线能把世界重放出来 | — |
+| 同步用的「现实」 | 一份录像：每一步的动作，动手前后每个部件的位姿（`harness/world_sync.mjs` 的 `recordReality`）；带相机时多记相机位置和每一拍看得见哪些部件；循环只认这个格式 | 内核里录 / Isaac Sim 里录（`scripts/isaac/record_reality.py`，相机可见性用 `scripts/probes/visibility_of_recording.mjs` 补）/ 真实拍摄（还没有） |
+| 从深度图对齐副本 | `harness/depth_track.mjs`：一张图是每个像素的深度和它属于哪个物体（可以没有）；`trackTo(world, image, camera)` 原地改副本的位姿，返回改动和对上了的物体 | 内核照的图 / 加了深度噪声和分割错误的图（`observe`）/ 真实深度相机（还没有） |
+| 给别的引擎的世界描述 | `describeWorld` 写出的 JSON：每个刚体的位姿、固定还是能动、摩擦，每个部件的局部位姿、碰撞盒、颜色（y 朝上、米） | Isaac Sim（`scripts/isaac/world.py`） |
 | 编排 | 每阶段幂等，产物存在即跳过，`--resume` 复用 | — |
 
 ## 环境怎么搭

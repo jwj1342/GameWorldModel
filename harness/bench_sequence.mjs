@@ -38,7 +38,7 @@ function buildWorld({ module, materials }) {
 }
 
 /** 标签对不上场景里的物体时返回 null：这是场景的失败，要记进分数里，不能让整次评测崩掉。 */
-function entryOf(world, label) {
+export function entryOf(world, label) {
   const id = world.labels.get(label)?.id;
   return world.registry.find(e => e.id === id) ?? null;
 }
@@ -62,7 +62,7 @@ function labelsOf(sequence) {
 }
 
 /** 从物体中心往下打一条射线，第一个碰到的别的物体就是它正下方的支撑。 */
-function below(world, entry) {
+export function below(world, entry) {
   world.scene.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(entry.group);
   const origin = box.getCenter(new THREE.Vector3());
@@ -85,7 +85,7 @@ function topAt(world, support, x, z) {
 // 重量会给它一个力矩，没有重力压着、也没有人稳住，它就慢慢转起来，把台面上的东西甩出去。
 // 人或机械臂推家具、端杯子时是稳住朝向的，所以这里每一帧用角速度把它拉回抓住那一刻的朝向，
 // 和内核里柜门对齐目标朝向的做法一样。
-function steady(entry, quat) {
+export function steady(entry, quat) {
   const delta = quat.clone().multiply(entry.group.quaternion.clone().invert());
   if (delta.w < 0) { delta.x = -delta.x; delta.y = -delta.y; delta.z = -delta.z; delta.w = -delta.w; }
   const angle = 2 * Math.acos(Math.min(1, delta.w));
@@ -94,7 +94,7 @@ function steady(entry, quat) {
   entry.body.setAngvel({ x: spin.x, y: spin.y, z: spin.z }, true);
 }
 
-function glide(world, entry, quat, from, to) {
+export function glide(world, entry, quat, from, to) {
   for (let i = 1; i <= MOVE_FRAMES; i++) {
     const t = i / MOVE_FRAMES;
     const p = from.clone().lerp(to, t * t * (3 - 2 * t));   // 缓起缓停，起步时速度不跳变
@@ -104,7 +104,7 @@ function glide(world, entry, quat, from, to) {
   }
 }
 
-function perform(world, step) {
+export function perform(world, step) {
   if (missing(world, [step.target, ...(step.onto ? [step.onto] : [])]).length) return { grabbed: false, ...MISSING };
   const entry = entryOf(world, step.target);
   const start = entry.group.position.clone();

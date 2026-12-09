@@ -83,6 +83,32 @@ try {
     renderer.render(scene, camera);
     return renderer.domElement.toDataURL('image/png').split(',')[1];
   };
+  // 同步 demo 用（harness/sync_render.mjs）：按部件名摆位姿再出图。部件名和 kernel/live_edit.js 的 indexParts 一样，
+  // 是「物体 id#序号」。第一次调用时把所有网格提到场景根下，之后给的位姿直接就是世界位姿，谁属于哪个刚体不用管。
+  // hide 是不画的物体（比如挡住视线的墙和天花板），tint 是要标红的部件。
+  let parts = null;
+  bench.pose = (poses, { hide = [], tint = [] } = {}) => {
+    if (!parts) {
+      parts = new Map();
+      scene.updateMatrixWorld(true);
+      for (const entry of registry) {
+        const meshes = [];
+        entry.group.traverse(n => { if (n.isMesh) meshes.push(n); });
+        meshes.forEach((mesh, i) => {
+          mesh.material = mesh.material.clone();       // 材质可能是几个网格共用的，标红要各管各的
+          mesh.userData.owner = entry.id;
+          parts.set(`${entry.id}#${i}`, mesh);
+        });
+      }
+      for (const mesh of parts.values()) scene.attach(mesh);
+    }
+    for (const [name, mesh] of parts) {
+      mesh.position.set(...poses[name].pos);
+      mesh.quaternion.set(...poses[name].quat);
+      mesh.visible = !hide.includes(mesh.userData.owner);
+      mesh.material.emissive.set(tint.includes(name) ? 0xd01010 : 0x000000);
+    }
+  };
   bench.readyState = 'ready';
 } catch (error) {
   bench.error = String(error?.stack ?? error);

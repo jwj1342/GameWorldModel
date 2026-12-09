@@ -23,6 +23,8 @@ function colliderDescFor(c) {
     case 'plane': { const s = c.size ?? [10, 10]; desc = RAPIER.ColliderDesc.cuboid(s[0] / 2, 0.05, s[1] / 2); off[1] -= 0.05; break; }
     default: { const e = c.extent ?? [1, 1, 1]; desc = RAPIER.ColliderDesc.cuboid(e[0] / 2, e[1] / 2, e[2] / 2); }
   }
+  // 运行中并进别的刚体的碰撞盒，朝向不再和新刚体的坐标轴对齐（见 live_edit.js 的 merge）
+  if (c.rotation) desc.setRotation({ x: c.rotation[0], y: c.rotation[1], z: c.rotation[2], w: c.rotation[3] });
   desc.setTranslation(off[0], off[1], off[2]);
   desc.setFriction(0.8);
   return desc;
@@ -102,6 +104,16 @@ export class Physics {
     entry.delta = new THREE.Vector3();
     entry.group.position.set(b.pos[0], b.pos[1], b.pos[2]);
     entry.group.quaternion.set(b.quat[0], b.quat[1], b.quat[2], b.quat[3]);
+  }
+  // 运行中给已有刚体加、减碰撞体。结构改动（拆分、合并）用，刚体本身和它的状态不动。
+  addCollider(entry, c) {
+    const col = this.world.createCollider(colliderDescFor(c), entry.body);
+    entry.colliderHandles.push(col.handle); this.colliderToEntry.set(col.handle, entry);
+  }
+  removeCollider(entry, index) {
+    const [handle] = entry.colliderHandles.splice(index, 1);
+    this.world.removeCollider(this.world.getCollider(handle), true);
+    this.colliderToEntry.delete(handle);
   }
   removeEntry(entry) {
     if (!entry.body) return;
