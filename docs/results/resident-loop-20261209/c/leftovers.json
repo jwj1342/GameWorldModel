@@ -1,0 +1,38 @@
+[
+ {
+  "id": "coffee_table",
+  "round": 1,
+  "outcome": "unresolved",
+  "on": "rug_dark"
+ },
+ {
+  "id": "bowl",
+  "round": 1,
+  "outcome": "unresolved",
+  "on": "coffee_table"
+ },
+ {
+  "id": "carafe",
+  "round": 1,
+  "outcome": "unresolved",
+  "on": "coffee_table"
+ },
+ {
+  "id": "wine_glass",
+  "round": 1,
+  "outcome": "unresolved",
+  "on": "floor"
+ },
+ {
+  "id": "remote",
+  "round": 27,
+  "outcome": "unresolved",
+  "on": "coffee_table"
+ },
+ {
+  "id": "sofa_cushion",
+  "round": 38,
+  "outcome": "declined",
+  "on": "footstool"
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "coffee_table",
+  "round": 1,
+  "outcome": "unresolved",
+  "on": "rug_dark"
+ },
+ {
+  "id": "bowl",
+  "round": 38,
+  "outcome": "unresolved",
+  "on": "floor"
+ },
+ {
+  "id": "carafe",
+  "round": 38,
+  "outcome": "unresolved",
+  "on": "coffee_table"
+ },
+ {
+  "id": "wine_glass",
+  "round": 1,
+  "outcome": "unresolved",
+  "on": "floor"
+ },
+ {
+  "id": "alcove_cupboard_door_right",
+  "round": 18,
+  "outcome": "unresolved",
+  "on": "floor"
+ },
+ {
+  "id": "floral_cushion",
+  "round": 39,
+  "outcome": "declined",
+  "on": "footstool"
+ }
+]

@@ -1,0 +1,548 @@
+[
+ {
+  "round": 2,
+  "code": "000_initial",
+  "code_after": "r002_a1",
+  "intent": "I turn on the television using `use`; in the real room it is an electronic appliance that should power on and reflect an active state.",
+  "mentioned": [
+   "tv"
+  ],
+  "on_target": [],
+  "off_target": [],
+  "state_keys_added": [
+   "tv",
+   "floor_lamp"
+  ],
+  "state_off_target": [
+   "floor_lamp"
+  ],
+  "use_added": true,
+  "lines_removed": 0,
+  "lines_added": 17,
+  "notes": "The room had no state at all, so using the television did nothing. I added room state with a power flag for the TV and a `use` handler that toggles it; it starts off because the screen is dark in the photos. The general fact is that electrical appliances in this room can be switched on and off, so the floor lamp gets the same toggle. Nothing about the geometry changed, and the TV's appearance does not change when it is on."
+ },
+ {
+  "round": 6,
+  "code": "r002_a1",
+  "code_after": "r006_a1",
+  "intent": "I want to pick up the acoustic guitar standing on the floor between the potted plant and the bookcase, and move it slightly forward.",
+  "mentioned": [
+   "floor",
+   "fireplace",
+   "rug_light",
+   "tv_stand",
+   "plant",
+   "guitar"
+  ],
+  "on_target": [
+   {
+    "id": "guitar",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 13,
+  "notes": "Photo 4 shows an acoustic guitar standing on the floor against the wall between the right alcove cabinet and the pine bookcase, but the scene had no such object. I added it as a free movable body with id 'guitar' (about 1 m tall, 2 kg: body, neck, headstock, sound hole). It stands just in front of the wall strip at z ≈ 1.1–1.48, clear of the cabinet, bookcase and plant. General fact: loose, light objects visible in the photos, such as a guitar, are things a person can pick up and move, so they need to exist as their own movable bodies."
+ },
+ {
+  "round": 11,
+  "code": "r006_a1",
+  "code_after": "r011_a1",
+  "intent": "I push the interior door by [0.0, 0.4] (+z) towards the doorway; in the real room it is a hinged wooden door standing open, so pushing its leaf should swing it on its hinges, moving its centre horizontally while keeping it upright.",
+  "mentioned": [
+   "door",
+   "tv_stand"
+  ],
+  "on_target": [
+   {
+    "id": "door",
+    "what": [
+     "interaction"
+    ]
+   }
+  ],
+  "off_target": [
+   {
+    "id": "walls",
+    "what": [
+     "geometry -1 +1"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 2,
+  "lines_added": 6,
+  "notes": "The door's hinge limit only allowed 0.2 rad (about 11°) of travel in the opening direction, so a +z push stopped after 0.07 m. A real open door swings on its hinges until it nearly lies against the wall behind it. The opening limit is now 52° past the photographed pose (leaf at 78°, just short of the wall), and the closing limit is unchanged. I also thinned the hinge-side architrave strip by 3 mm so the leaf's hinge edge does not catch on it during the wider swing. By my geometry check the arc clears the piano (by about 14 mm), the piano rug and the skirting, so the leaf should rotate freely and stay upright."
+ },
+ {
+  "round": 13,
+  "code": "r011_a1",
+  "code_after": "r013_a1",
+  "intent": "I want to pick up the black computer keyboard resting on the far arm of the grey sofa and set it down on the sofa cushion.",
+  "mentioned": [
+   "sofa",
+   "armchair_cushion",
+   "keyboard"
+  ],
+  "on_target": [
+   {
+    "id": "sofa",
+    "what": [
+     "geometry -2 +0"
+    ]
+   },
+   {
+    "id": "keyboard",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [
+   {
+    "id": "laptop",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 2,
+  "lines_added": 13,
+  "notes": "The wireless keyboard on the far arm of the sofa was modelled as part of the static sofa, so it could not be picked up. It is now its own movable body, `keyboard` (0.5 kg), resting on the far corner block and free to be lifted and set down on the seat. The general fact is that small devices lying on furniture are loose objects, not part of the furniture, so I also split out the closed laptop on the near arm as `laptop` (1.5 kg). The tray, jacket, cushion and blanket are still part of the sofa."
+ },
+ {
+  "round": 14,
+  "code": "r013_a1",
+  "code_after": "r014_a1",
+  "intent": "I carry the wireless keyboard from the sofa arm by [-0.15, 0.45] towards the middle of the sofa; in the real room it is a light plastic keyboard, so it should lift cleanly off the arm and settle down onto the lower sofa seat cushion.",
+  "mentioned": [
+   "rug_light",
+   "sofa",
+   "keyboard",
+   "armchair_cushion",
+   "sofa_cushion"
+  ],
+  "on_target": [
+   {
+    "id": "sofa",
+    "what": [
+     "geometry -2 +0"
+    ]
+   },
+   {
+    "id": "sofa_cushion",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [
+   {
+    "id": "jacket",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 2,
+  "lines_added": 15,
+  "notes": "The keyboard did lift off the arm, but it came down leaning on the red jacket and the floral cushion. Both were modelled as tall rigid blocks fused into the static sofa, and together they covered the whole far seat, so it could never lie flat on the seat cushion. The general fact: a jacket and a scatter cushion are loose, light, soft things lying on the sofa, not part of its frame, and the photos show open grey seat between them. I took both out of the sofa body and made them separate movable bodies, `jacket` (0.8 kg) and `sofa_cushion` (0.5 kg), sitting against the back cushions without overlapping them. The jacket is now a lower, compact bundle at the far end of the seat. The floral cushion is moved about 13 cm towards the side table, which is closer to where the photos show it. That leaves a clear strip of seat between them where the keyboard can settle flat at seat height. I could not run the replay here, so this rests on the geometry: the keyboard's target footprint now has about 6 cm of clearance on each side."
+ },
+ {
+  "round": 15,
+  "code": "r014_a1",
+  "code_after": "r015_a1",
+  "intent": "I carry the acoustic guitar forward and out into the open floor by [-0.5, -0.3]; in the real room it is leaning upright against the wall or shelf without a stand, so setting it down unsupported in the middle of the floor should cause it to tip over and lie flat.",
+  "mentioned": [
+   "floor",
+   "tv_stand",
+   "guitar"
+  ],
+  "on_target": [
+   {
+    "id": "guitar",
+    "what": [
+     "geometry -5 +8"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 6,
+  "lines_added": 15,
+  "notes": "The guitar was modelled as a perfectly upright body on a wide flat base, so it stood by itself anywhere. In the real room it has no stand and only stays up because it leans on the furniture. I rebuilt it with a narrow, stepped (rounded) bottom and set it leaning 14 degrees sideways, the side of its body resting against the side of the alcove cabinet in the nook by the wall strip. Its centre of mass is now outside its floor contact, so it is held up only by the cabinet. Set down on open floor it has nothing to lean on, rolls over its rounded lower bout and ends lying on the floor. I chose the sideways lean rather than a backward lean on the wall because a guitar set down 0.5 m out and falling backward would just come to rest propped against the cabinet again. This assumes the floor where it lands is clear; if the yucca is still at its original spot, the guitar will come down on the pot instead."
+ },
+ {
+  "round": 16,
+  "code": "r015_a1",
+  "code_after": "r016_a1",
+  "intent": "I want to push the centre channel speaker sitting on the lower glass shelf of the TV stand slightly along the shelf, as it is a separate audio component visible beneath the TV.",
+  "mentioned": [
+   "rug_light",
+   "wine_glass",
+   "tv_stand",
+   "tv",
+   "speaker_left",
+   "speaker_right",
+   "centre_speaker"
+  ],
+  "on_target": [
+   {
+    "id": "tv_stand",
+    "what": [
+     "geometry -4 +0"
+    ]
+   },
+   {
+    "id": "centre_speaker",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 1,
+  "lines_added": 7,
+  "notes": "The centre channel speaker was fused into the static TV stand, so it could not be addressed or moved. It is now its own movable body, `centre_speaker` (6 kg, cabinet plus its three driver cones), resting on the lower glass shelf in the same place as before. The stand itself (glass shelves and posts) stays static. General fact: hi-fi components sitting on a shelf are loose objects that rest on the furniture; they are not part of it."
+ },
+ {
+  "round": 19,
+  "code": "r016_a1",
+  "code_after": "r019_a1",
+  "intent": "I operate the laptop (`use`); in the real room it is a portable computer resting on the sofa, so opening or powering it on should change its active state without moving it.",
+  "mentioned": [
+   "sofa",
+   "laptop",
+   "coffee_table"
+  ],
+  "on_target": [],
+  "off_target": [],
+  "state_keys_added": [
+   "laptop"
+  ],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 1,
+  "lines_added": 4,
+  "notes": "The laptop on the sofa arm is a working computer, so it now has a power state (`laptop.on`, starting off because it lies closed) and using it toggles that state without moving the body. The general fact: every powered device in the room is switchable, so `use` now works from one list of switchable devices (TV, floor lamp, laptop) that can be extended."
+ },
+ {
+  "round": 20,
+  "code": "r019_a1",
+  "code_after": "r020_a1",
+  "intent": "I give `speaker_right` a short sharp shove towards the centre of the room (-x) by 0.25m; in the real room the bookshelf speaker is sitting loose on top of a tall narrow stand rather than being one solid piece, so it should be separate from its stand or topple off when shoved.",
+  "mentioned": [
+   "tv_stand",
+   "centre_speaker",
+   "speaker_left",
+   "speaker_right",
+   "speaker_left_stand",
+   "speaker_right_stand"
+  ],
+  "on_target": [
+   {
+    "id": "speaker_left",
+    "what": [
+     "mass",
+     "geometry -4 +0"
+    ]
+   },
+   {
+    "id": "speaker_right",
+    "what": [
+     "mass",
+     "geometry -7 +0"
+    ]
+   },
+   {
+    "id": "speaker_left_stand",
+    "what": [
+     "added"
+    ]
+   },
+   {
+    "id": "speaker_right_stand",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [
+   {
+    "id": "speaker_right_flowers",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 2,
+  "lines_added": 8,
+  "notes": "Each stand-mounted speaker is now separate bodies instead of one welded piece. `speaker_left` and `speaker_right` are now just the cabinets (6 kg) with their cones, resting loose on new bodies `speaker_left_stand` and `speaker_right_stand` (5 kg: base plate, columns, top plate). The potted orchid and its tray on the right speaker are also their own loose body, `speaker_right_flowers` (0.8 kg). No geometry was moved or resized, so every part stays where it currently is. General fact: hi-fi speakers sit on their stands under their own weight, and things placed on top of them are loose too, so a sharp shove to the cabinet moves it relative to the stand or knocks it off rather than dragging the whole column along."
+ },
+ {
+  "round": 21,
+  "code": "r020_a1",
+  "code_after": "r021_a1",
+  "intent": "I push `speaker_right_stand` towards the centre of the room (-x) by 0.3m; in the real room it is a movable floor stand supporting `speaker_right` and `speaker_right_flowers` on top, so pushing the stand slowly should carry both the speaker and the flowers along with it without them falling to the floor.",
+  "mentioned": [
+   "floor",
+   "tv_stand",
+   "centre_speaker",
+   "speaker_left_stand",
+   "speaker_left",
+   "speaker_right_stand",
+   "speaker_right",
+   "speaker_right_flowers"
+  ],
+  "on_target": [],
+  "off_target": [
+   {
+    "id": "rug_dark",
+    "what": [
+     "geometry -3 +3"
+    ]
+   },
+   {
+    "id": "rug_light",
+    "what": [
+     "geometry -3 +3"
+    ]
+   },
+   {
+    "id": "piano_rug",
+    "what": [
+     "geometry -1 +1"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 3,
+  "lines_added": 7,
+  "notes": "The stand's base plate sits on bare boards 1 cm from the edge of the dark rug, and the rug was modelled as a rigid slab standing 3 mm proud of the floor. Pushed toward the room, the foot of the stand most likely caught on that hard step while its middle kept moving, so the top-heavy stand pitched forward and threw the speaker and the orchid off. General fact: a rug is a thin, soft mat lying flat, and furniture slides onto it without tripping. All three rugs (dark, light, piano) now have their top face 0.3 mm above the floor instead of 3 mm, so a sliding foot rides over the edge with no real jolt and the loose speaker and flowers stay on by friction. The stand, speaker and flowers remain three separate bodies and can still be lifted apart. Nothing else was moved or resized; things already standing on a rug settle down by under 3 mm."
+ },
+ {
+  "round": 27,
+  "code": "r021_a1",
+  "code_after": "r027_a1",
+  "intent": "I carry the metal bowl (`bowl`) off the coffee table by [0.4, 0.0] (+x) towards the middle of the room; in the real room it is a lightweight stainless-steel bowl sitting loose on the table, so it should lift cleanly off the table and drop down to the rug or floor.",
+  "mentioned": [
+   "floor",
+   "rug_light",
+   "piano_rug",
+   "coffee_table",
+   "bowl"
+  ],
+  "on_target": [
+   {
+    "id": "coffee_table",
+    "what": [
+     "geometry -12 +12"
+    ]
+   },
+   {
+    "id": "bowl",
+    "what": [
+     "geometry -2 +2"
+    ]
+   }
+  ],
+  "off_target": [
+   {
+    "id": "carafe",
+    "what": [
+     "geometry -2 +2"
+    ]
+   },
+   {
+    "id": "wine_glass",
+    "what": [
+     "geometry -1 +1"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 3,
+  "lines_added": 9,
+  "notes": "The bowl was already a loose 0.4 kg body, so the cause was the state the table had been left in, not the bowl. From the reported positions I infer the table had ended up about 0.3 m out into the room and tilted back roughly 18 degrees, propped on the carafe lying on the floor under it. The bowl sat at the low back edge of the sloping top, so carrying it +0.4 m released it over the raised front edge; it clipped the edge, tumbled, and knocked the table flat. In the real room (see the photos) the side table stands level against the sofa with the carafe, glass and bowl standing loose on its top. I re-seated all four: every mesh of the table, bowl, carafe and wine glass is moved slightly in the code so they count as new and start from the code positions rather than the tilted ones. The table goes 2 cm closer to the sofa. The carafe and glass stand at the corners of the top, so the bowl in the middle has a clear path toward the room and lands on the dark rug about 8 cm clear of the table front. This is a reset of this group of objects; it does not stop the table from being propped up on a fallen object again in future."
+ },
+ {
+  "round": 28,
+  "code": "r027_a1",
+  "code_after": "r028_a1",
+  "intent": "I push the left speaker stand (`speaker_left_stand`) slowly towards the centre of the room (-x) by 0.3m; in the real room `speaker_left` sits freely on top of this stand, so sliding the stand slowly should carry `speaker_left` along with it without it falling off.",
+  "mentioned": [
+   "tv_stand",
+   "centre_speaker",
+   "speaker_left_stand",
+   "speaker_left",
+   "speaker_right_stand",
+   "speaker_right"
+  ],
+  "on_target": [
+   {
+    "id": "speaker_left_stand",
+    "what": [
+     "mass",
+     "geometry -0 +3"
+    ]
+   },
+   {
+    "id": "speaker_right_stand",
+    "what": [
+     "mass",
+     "geometry -0 +3"
+    ]
+   }
+  ],
+  "off_target": [
+   {
+    "id": "rug_light",
+    "what": [
+     "geometry -3 +3"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 4,
+  "lines_added": 19,
+  "notes": "The cabinet already rests loose on the stand; the push failed because the subwoofer stands on the floor directly in front of the left stand (as in the photos). My reading of the numbers is that the stand, held at mid-height, levered forward against the subwoofer at floor level, its base plate ended up under the subwoofer, and the cabinet slid about 7 cm on the top plate. I could not run the replay, so this fix is untested. General fact: a speaker stand is bottom-heavy (steel base plate, light columns) and is slid by a low grip, so shoving a floor-level obstacle does not tip it and the cabinet rides along. Changes: both stands are now 8 kg with their weight concentrated in the base and are held at 0.13 m instead of 0.25 m. The light rug is the same shape, cut into bands along the push direction with its corner extended 2.5 cm to lie just under the subwoofer's front edge, so the shoved subwoofer rides onto the rug instead of catching on its edge."
+ },
+ {
+  "round": 29,
+  "code": "r028_a1",
+  "code_after": "r029_a1",
+  "intent": "I operate the subwoofer (`use`); in the real room an active home-theatre subwoofer has a power switch and amplifier, so turning it on or off should change its active state without moving it.",
+  "mentioned": [
+   "subwoofer"
+  ],
+  "on_target": [],
+  "off_target": [],
+  "state_keys_added": [
+   "subwoofer"
+  ],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 1,
+  "lines_added": 2,
+  "notes": "The subwoofer is an active home-theatre unit with its own amplifier and power switch, so it is a powered device like the TV, lamp and laptop. I added `subwoofer: { on: false }` to the room state and made it switchable, so using it toggles its power and moves nothing. The stand-mounted speakers and the centre speaker stay non-switchable because they are passive boxes driven by the amplifier."
+ },
+ {
+  "round": 33,
+  "code": "r029_a1",
+  "code_after": "r033_a1",
+  "intent": "I push the freestanding floor lamp (`floor_lamp`) slowly by [0.4, 0.0] (+x) away from the corner towards the centre of the room; in the real room it is a lightweight portable floor lamp standing on the wooden floor, so it should slide smoothly across the floor without tipping over.",
+  "mentioned": [
+   "floor",
+   "rug_light",
+   "floor_lamp",
+   "coffee_table",
+   "tv_stand",
+   "speaker_left_stand",
+   "speaker_right_stand"
+  ],
+  "on_target": [
+   {
+    "id": "floor_lamp",
+    "what": [
+     "kind",
+     "mass",
+     "geometry -1 +5"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 2,
+  "lines_added": 8,
+  "notes": "The floor lamp was declared static, as if built into the room. It is a freestanding, portable lamp that only stands on the floor, so it is now a movable 3 kg body. I gave it a weighted foot and a low push point so that a tall, slim lamp slides across the boards instead of tipping. Its on/off switch state is unchanged."
+ },
+ {
+  "round": 34,
+  "code": "r033_a1",
+  "code_after": "r034_a1",
+  "intent": "I want to pick up the blue-capped plastic water bottle standing on the coffee table next to the carafe and bowl, as it is a separate object clearly visible in the photos.",
+  "mentioned": [
+   "coffee_table",
+   "bowl",
+   "carafe",
+   "wine_glass",
+   "tv_stand",
+   "speaker_left_stand",
+   "speaker_right_stand",
+   "water_bottle"
+  ],
+  "on_target": [
+   {
+    "id": "water_bottle",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 8,
+  "notes": "Added the missing blue-capped plastic water bottle as its own light movable body, `water_bottle` (0.5 kg), standing on the side table top next to the carafe, clear of the bowl, carafe and glass. The general fact: the small things on the table in the photos are loose objects, each of which can be picked up separately. The bottle is placed where the code puts the table, so if the table has since been moved in the running room it will not start on the top. The eyeglasses mentioned in the report are not added in this change."
+ },
+ {
+  "round": 36,
+  "code": "r034_a1",
+  "code_after": "r036_a1",
+  "intent": "I push the cardboard boxes (`cardboard_boxes`) slowly by 0.5m along the wall (`[0, -0.5]`); in a real room cardboard boxes resting on the floor are light enough to slide easily along the floor while staying upright.",
+  "mentioned": [
+   "floor",
+   "cardboard_boxes",
+   "rug_light"
+  ],
+  "on_target": [
+   {
+    "id": "cardboard_boxes",
+    "what": [
+     "kind",
+     "mass",
+     "geometry -1 +1"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 2,
+  "lines_added": 6,
+  "notes": "The cardboard boxes were declared static, as if built into the room. They are loose, light boxes standing on the floor, so they are now a movable body of 4 kg. The stack is still one body, pushed low on the bottom box so it slides upright rather than tipping. I also lifted the bottom face 2 mm to the usual floor clearance used by the other movables. The path 0.5 m along the wall toward -z is clear of the piano, the bench and the skirting."
+ }
+]

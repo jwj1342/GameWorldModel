@@ -1,0 +1,62 @@
+{
+  "commit": "0c27623a0b9bf27c2c4c9af0ca4d8f29bfc66156",
+  "runs": [
+    {
+      "name": "forty-rounds-a",
+      "node": "compute2",
+      "started": "2026-12-09T14:41:29.033Z",
+      "finished": "2026-12-09T15:45:58.694Z",
+      "rounds": 40,
+      "outcomes": {
+        "unresolved": 3,
+        "fixed": 14,
+        "held": 21,
+        "declined": 2
+      },
+      "cost_usd": 16.692,
+      "resident": "google/gemini-4-carbon",
+      "creator": "anthropic/claude-fable-5.2",
+      "photos": "data/mipnerf360/room/images_8/DSCF4667.JPG,data/mipnerf360/room/images_8/DSCF4745.JPG,data/mipnerf360/room/images_8/DSCF4823.JPG,data/mipnerf360/room/images_8/DSCF4901.JPG",
+      "cand": "docs/results/bench-room-20261125",
+      "max_cost": "20"
+    },
+    {
+      "name": "forty-rounds-b",
+      "node": "compute1",
+      "started": "2026-12-09T15:50:16.275Z",
+      "finished": "2026-12-09T16:47:15.585Z",
+      "rounds": 40,
+      "outcomes": {
+        "unresolved": 1,
+        "fixed": 16,
+        "held": 21,
+        "declined": 2
+      },
+      "cost_usd": 14.994,
+      "resident": "google/gemini-4-carbon",
+      "creator": "anthropic/claude-fable-5.2",
+      "photos": "data/mipnerf360/room/images_8/DSCF4667.JPG,data/mipnerf360/room/images_8/DSCF4745.JPG,data/mipnerf360/room/images_8/DSCF4823.JPG,data/mipnerf360/room/images_8/DSCF4901.JPG",
+      "cand": "docs/results/bench-room-20261125",
+      "max_cost": "20"
+    },
+    {
+      "name": "forty-rounds-c",
+      "node": "compute2",
+      "started": "2026-12-09T15:50:14.186Z",
+      "finished": "2026-12-09T16:41:16.296Z",
+      "rounds": 40,
+      "outcomes": {
+        "unresolved": 2,
+        "fixed": 14,
+        "held": 22,
+        "declined": 2
+      },
+      "cost_usd": 13.206,
+      "resident": "google/gemini-4-carbon",
+      "creator": "anthropic/claude-fable-5.2",
+      "photos": "data/mipnerf360/room/images_8/DSCF4667.JPG,data/mipnerf360/room/images_8/DSCF4745.JPG,data/mipnerf360/room/images_8/DSCF4823.JPG,data/mipnerf360/room/images_8/DSCF4901.JPG",
+      "cand": "docs/results/bench-room-20261125",
+      "max_cost": "20"
+    }
+  ]
+}

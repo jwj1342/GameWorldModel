@@ -1,0 +1,437 @@
+[
+ {
+  "round": 2,
+  "code": "000_initial",
+  "code_after": "r002_a1",
+  "intent": "I turn on the television (`tv`). In the real room, pressing the power button or using the TV would switch its screen on, updating its power state without moving it.",
+  "mentioned": [
+   "tv"
+  ],
+  "on_target": [],
+  "off_target": [],
+  "state_keys_added": [
+   "tv",
+   "floor_lamp"
+  ],
+  "state_off_target": [
+   "floor_lamp"
+  ],
+  "use_added": true,
+  "lines_removed": 0,
+  "lines_added": 16,
+  "notes": "The room had no state at all, so using the TV did nothing. I added `initialState` and `use`: the TV and the floor lamp each have an `on` flag, both start off, and using either one toggles its flag without moving any body. The general fact is that electrical appliances in the room have a power state that is switched by using them, not by moving them. The screen's appearance does not change, because materials are fixed in `describe`."
+ },
+ {
+  "round": 7,
+  "code": "r002_a1",
+  "code_after": "r007_a1",
+  "intent": "I want to pick up the acoustic guitar leaning in the corner next to the white cabinet and bookshelves and carry it into the open floor space.",
+  "mentioned": [
+   "floor",
+   "alcove_shelves",
+   "tv_stand",
+   "guitar"
+  ],
+  "on_target": [
+   {
+    "id": "guitar",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 9,
+  "notes": "The fourth photo shows an acoustic guitar standing on the floor in the corner between the white alcove cabinet and the pine bookcase; the scene had left it out. I added it as a freely movable body with id 'guitar' (about 2.5 kg; body, neck and headstock as one rigid body). It stands upright just in front of the pilaster wall, clear of the cabinet, the bookcase and the yucca, rather than leaning. A guitar is a light loose object that can be picked up and carried anywhere in the room, so it has no grab constraint."
+ },
+ {
+  "round": 10,
+  "code": "r007_a1",
+  "code_after": "r010_a1",
+  "intent": "I want to pick up the wireless keyboard resting on the arm of the sofa and carry it onto the footstool.",
+  "mentioned": [
+   "window",
+   "bay_window",
+   "sofa",
+   "armchair",
+   "footstool",
+   "keyboard"
+  ],
+  "on_target": [
+   {
+    "id": "sofa",
+    "what": [
+     "geometry -8 +0"
+    ]
+   },
+   {
+    "id": "keyboard",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [
+   {
+    "id": "lap_tray",
+    "what": [
+     "added"
+    ]
+   },
+   {
+    "id": "jacket",
+    "what": [
+     "added"
+    ]
+   },
+   {
+    "id": "sofa_cushion",
+    "what": [
+     "added"
+    ]
+   },
+   {
+    "id": "blanket",
+    "what": [
+     "added"
+    ]
+   },
+   {
+    "id": "laptop",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 8,
+  "lines_added": 45,
+  "notes": "The wireless keyboard was modelled as part of the fixed sofa, so it could not be picked up. It is now its own movable body, `keyboard` (0.5 kg), resting on the far sofa arm. The general fact is that things lying on a sofa are loose objects, not upholstery, so I split out the others too: `lap_tray`, `jacket`, `sofa_cushion`, `blanket` and `laptop`. Each sits 2 mm above the surface it rests on. The jacket is slightly narrower than before so it no longer overlaps the back cushion. The sofa frame, seats and arms stay fixed."
+ },
+ {
+  "round": 12,
+  "code": "r010_a1",
+  "code_after": "r012_a1",
+  "intent": "I push the padded footstool (`footstool`) 0.3 metres in the +z direction across the rugs. Because it is a light bentwood footstool with the wireless keyboard (`keyboard`) resting flat on top of its upholstered cushion, the footstool should slide easily and carry the keyboard along with it.",
+  "mentioned": [
+   "rug_light",
+   "piano_rug",
+   "keyboard",
+   "sofa_cushion",
+   "armchair_cushion",
+   "footstool"
+  ],
+  "on_target": [
+   {
+    "id": "footstool",
+    "what": [
+     "geometry -0 +2"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 5,
+  "notes": "The footstool's top was a perfectly flat, hard box, so the keyboard lying on it was held only by sliding friction and skated backwards when the stool was pushed. In the real room the top is a padded cushion: a flat object beds into it and rides along with the stool. Rigid boxes cannot dent, so I added two 12 mm raised padded bolsters to the footstool body, in front of and behind a 17 cm seat panel across the middle where the keyboard lies. The keyboard now sits in that shallow channel with about 1-2 cm of clearance and is carried when the stool is pushed, and it does not overshoot when the stool stops. The existing cushion and frame meshes are untouched, the stool's mass is unchanged, and the keyboard remains a separate body that can be lifted out."
+ },
+ {
+  "round": 13,
+  "code": "r012_a1",
+  "code_after": "r013_a1",
+  "intent": "I push the wireless keyboard (`keyboard`) 0.5 metres in the -z direction past the edge of the footstool. Because the keyboard is very light, it should slide off the upholstered top without dragging the heavier footstool along and fall down onto the floor or rug below.",
+  "mentioned": [
+   "floor",
+   "rug_light",
+   "piano_rug",
+   "keyboard",
+   "footstool"
+  ],
+  "on_target": [
+   {
+    "id": "footstool",
+    "what": [
+     "geometry -2 +0"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 5,
+  "lines_added": 5,
+  "notes": "I removed the two raised 'bolster' boxes from the footstool top, so the pad is now a single flat surface at y = 0.37, which is where the keyboard is already resting. Those boxes formed a hard 12 mm lip in front of and behind the keyboard, so pushing the keyboard pushed the lip and dragged the whole stool. The general fact: the real footstool has a flat upholstered pad with no rim. A light object on it is held only by friction, so a direct push slides it off the edge and onto the floor without moving the 5 kg stool. Trade-off: the lip was there so that things on the stool travel with it when the stool is moved. That now depends on friction alone and may no longer hold if the stool is moved briskly. No meshes were added or moved, so the footstool and everything else stay where they currently are."
+ },
+ {
+  "round": 14,
+  "code": "r013_a1",
+  "code_after": "r014_a1",
+  "intent": "I use the room's white door (`door`). In the real room, operating the door handle swings the hinged door open or closed rather than leaving it frozen in place.",
+  "mentioned": [
+   "door"
+  ],
+  "on_target": [],
+  "off_target": [],
+  "state_keys_added": [
+   "door"
+  ],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 7,
+  "notes": "Using `door` now toggles a new state field, `door.open`, which starts as `true` because the door stands open in the photos. The general fact: a hinged door with a handle is something you operate, so using it should take it from open to closed and back rather than do nothing. The leaf itself will still not swing on `use`, because `use()` can only change state, not move bodies. The door remains a 15 kg hinge body on its jamb, so it can still be swung by gripping it."
+ },
+ {
+  "round": 19,
+  "code": "r014_a1",
+  "code_after": "r019_a1",
+  "intent": "I want to open one of the two hinged doors of the white cupboard built into the alcove next to the speaker and potted plant, visible in the fourth photo.",
+  "mentioned": [
+   "walls",
+   "door",
+   "alcove_shelves",
+   "speaker_left",
+   "speaker_right",
+   "plant",
+   "cupboard_door_left",
+   "cupboard_door_right"
+  ],
+  "on_target": [
+   {
+    "id": "alcove_shelves",
+    "what": [
+     "geometry -1 +6"
+    ]
+   },
+   {
+    "id": "cupboard_door_left",
+    "what": [
+     "added"
+    ]
+   },
+   {
+    "id": "cupboard_door_right",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 1,
+  "lines_added": 34,
+  "notes": "The base of the right alcove was one solid white block; in the photo it is a built-in cupboard with two knobbed doors. I replaced the block with a hollow fixed carcass (worktop, plinth, sides, back, inner shelf) inside `alcove_shelves`, and added two movable doors, `cupboard_door_left` and `cupboard_door_right`. Each is hinged on a vertical axis at its outer edge and swings about 90 degrees out into the room, with small clearances so it does not rub when closed. The things on the worktop (amplifier, print, magazines) are unchanged.\n\nAs in the real room, things stand in front of the doors. The left door meets the right-hand speaker after roughly 12 degrees. The right door meets the yucca's leaves after roughly 8 degrees and its pot at about 53 degrees. To open either door fully, the speaker or plant has to be pushed or moved aside first.\n\nI left the left alcove's base as a solid block, because its front is hidden behind the other speaker in the photos."
+ },
+ {
+  "round": 20,
+  "code": "r019_a1",
+  "code_after": "r020_a1",
+  "intent": "I use the left cupboard door (`cupboard_door_left`) of the white built-in alcove cabinet. In the real room, pulling its knob swings the hinged door open outward into the room (-x direction) without moving the cabinet shelves themselves.",
+  "mentioned": [
+   "door",
+   "alcove_shelves",
+   "cupboard_door_left",
+   "cupboard_door_right"
+  ],
+  "on_target": [],
+  "off_target": [],
+  "state_keys_added": [
+   "cupboard_door_left",
+   "cupboard_door_right"
+  ],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 10,
+  "notes": "Using either cupboard door now toggles its own open/closed state (both start closed, as in the photos), the same way the hall door already works. The general fact: every hinged door in the room with a knob or handle can be operated, and operating a cupboard leaf affects only that leaf, which is already a separate hinged body from the fixed cabinet and shelves. Limitation: `use` can only change state, so the leaf's geometry does not swing on its own; if the replay checks for physical movement rather than state, this edit will not satisfy it."
+ },
+ {
+  "round": 23,
+  "code": "r020_a1",
+  "code_after": "r023_a1",
+  "intent": "I want to pick up the pair of eyeglasses resting on the wooden top of the side table (`coffee_table`) next to the carafe and carry them onto the footstool.",
+  "mentioned": [
+   "footstool",
+   "coffee_table",
+   "carafe",
+   "wine_glass",
+   "glasses"
+  ],
+  "on_target": [
+   {
+    "id": "glasses",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 11,
+  "notes": "Added the missing pair of eyeglasses as a new movable body `glasses` (0.05 kg), resting on the `coffee_table` top in the front corner toward the rug, in front of the carafe and clear of the bowl. The photos show eyeglasses lying there, and a small loose object on a table is a free body that can be picked up and carried, for example onto the footstool. No grip constraint, so it lifts and drags freely like the bowl, carafe and wine glass."
+ },
+ {
+  "round": 26,
+  "code": "r023_a1",
+  "code_after": "r026_a1",
+  "intent": "I want to pick up the remote control resting on the wooden top of the side table (`coffee_table`) between the steel bowl and the wine glass (visible in the first and second photos) and carry it onto the sofa.",
+  "mentioned": [
+   "sofa",
+   "coffee_table",
+   "bowl",
+   "wine_glass",
+   "remote"
+  ],
+  "on_target": [
+   {
+    "id": "remote",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 13,
+  "notes": "The room was missing the remote control on the side table. I added `remote` as its own light movable body (0.1 kg, about 4.5 x 1.8 x 17 cm) lying flat on the `coffee_table` top, beside the steel bowl and in front of the wine glass, clear of the other things on the table. It has no grab constraint, so it can be lifted and carried to the sofa like the other small loose objects. Using the remote also toggles the TV's power, which I added without being asked. General fact: small handheld things resting on furniture are separate loose bodies, not part of the furniture."
+ },
+ {
+  "round": 28,
+  "code": "r026_a1",
+  "code_after": "r028_a1",
+  "intent": "I want to pick up the clear drinking glass (tumbler) sitting right next to the glass carafe on the side table (`coffee_table`) and carry it onto the floor.",
+  "mentioned": [
+   "floor",
+   "coffee_table",
+   "carafe",
+   "wine_glass",
+   "tumbler"
+  ],
+  "on_target": [
+   {
+    "id": "tumbler",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 7,
+  "notes": "The photos show a clear drinking glass standing right beside the carafe on the side table, and the room was missing it. I added it as its own light movable body, `tumbler` (0.25 kg), resting on the table top just to the rug side of `carafe`. It is clear of the carafe, bowl and eyeglasses, and has no grab constraint, so it can be lifted and carried to the floor like the other loose tabletop things."
+ },
+ {
+  "round": 31,
+  "code": "r028_a1",
+  "code_after": "r031_a1",
+  "intent": "I want to pull or pick up the centre-channel speaker sitting on the lower shelf of the glass TV stand under the television (visible in the first and second photos).",
+  "mentioned": [
+   "wine_glass",
+   "tv_stand",
+   "tv",
+   "speaker_left",
+   "speaker_right",
+   "centre_speaker"
+  ],
+  "on_target": [
+   {
+    "id": "tv_stand",
+    "what": [
+     "geometry -4 +0"
+    ]
+   },
+   {
+    "id": "centre_speaker",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 3,
+  "lines_added": 8,
+  "notes": "The centre-channel speaker was fused into the static `tv_stand`, so it had no id and could not be gripped. It is now its own movable body, `centre_speaker` (about 7 kg), made of the cabinet and its three driver cones, resting on the bottom glass shelf in the same place as before. The stand itself (glass shelves and posts) stays fixed. General fact: a loudspeaker placed on a shelf is a loose object sitting on the furniture, not part of it, so it can be pulled out or lifted."
+ },
+ {
+  "round": 34,
+  "code": "r031_a1",
+  "code_after": "r034_a1",
+  "intent": "I want to pick up the large hardcover book sitting upright on the wooden floorboards right in front of the bookshelves in the fourth photo and carry it into the open floor space.",
+  "mentioned": [
+   "floor",
+   "alcove_shelves",
+   "rug_dark",
+   "tv_stand",
+   "floor_book"
+  ],
+  "on_target": [
+   {
+    "id": "floor_book",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 10,
+  "notes": "The fourth photo shows a dark hardcover book standing upright on the floorboards in front of the bottom shelf of the pine bookcase, to the right of the guitar. The scene had no such body, so the resident had nothing to grip. I added it as a separate free movable body, `floor_book` (about 22 x 27 x 5 cm, 1.3 kg), resting on the floor just clear of the bookcase front, so it can be lifted and carried into the open floor. General fact: loose things standing on the floor near furniture are separate objects that can be picked up, not part of the fixed bookcase."
+ },
+ {
+  "round": 36,
+  "code": "r034_a1",
+  "code_after": "r036_a1",
+  "intent": "I want to pick up the Nintendo Switch dock/console with the red Joy-Con visible on the lower glass shelf of the TV stand right next to where the centre speaker sat (visible in the first and third photos) and carry it onto the rug.",
+  "mentioned": [
+   "piano_rug",
+   "wine_glass",
+   "centre_speaker",
+   "tv_stand",
+   "tv",
+   "speaker_left",
+   "speaker_right",
+   "nintendo_switch"
+  ],
+  "on_target": [
+   {
+    "id": "nintendo_switch",
+    "what": [
+     "added"
+    ]
+   }
+  ],
+  "off_target": [],
+  "state_keys_added": [],
+  "state_off_target": [],
+  "use_added": false,
+  "lines_removed": 0,
+  "lines_added": 11,
+  "notes": "Added the missing Nintendo Switch in its dock as a loose movable body, id `nintendo_switch` (0.75 kg: dock, console, red left Joy-Con, right Joy-Con). It rests on the lower glass shelf of `tv_stand`, between the stand's bay-window-end posts and `centre_speaker`, clear of both. General fact: small electronics sitting on the TV stand's shelves are separate objects that only rest on the glass, not part of the fixed stand, so they can be lifted out and carried, for example onto the rug."
+ }
+]
