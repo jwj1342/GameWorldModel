@@ -1,0 +1,34 @@
+== live_prismatic
+PROBE {"stage": "start", "mode": "live_prismatic"}
+PROBE {"test": "push_table_before_any_joint", "table_dx": 0.215, "cup_dx": 0.1153, "note": "\u710a\u4f4f\u7684\u8bdd\u4e24\u4e2a\u4f4d\u79fb\u76f8\u540c\uff1b\u6ca1\u710a\u4f4f\u7684\u8bdd\u676f\u5b50\u9760\u6469\u64e6\u8ddf\u7740\uff0c\u4f4d\u79fb\u4e0d\u540c"}
+PROBE {"reload": "v2: \u7bb1\u5b50\u6539\u6210\u80fd\u52a8\u3001\u5220\u4e00\u6837\u3001\u52a0\u4e00\u6837", "how": "live", "staged": false, "changed": ["-junk", "~crate", "+lamp"], "witness_z": [188.5932, 188.3425, 188.089, 187.8329, 187.574], "across_patch_ratio": 0.997, "after_patch_ratio": 1.002}
+PROBE {"stage": "after_v2", "crate": [-0.0001, -2.0001, 0.2], "expect_crate_z": 0.2, "lamp": [-2.0, -2.0, 0.3], "expect_lamp_z": 0.3, "junk_still_there": false}
+PROBE {"reload": "v3: \u52a0\u5173\u8282", "how": "live", "staged": false, "changed": ["+joint drawer_slide"], "witness_z": [167.4771, 167.0548, 166.6297, 166.2018, 165.7713], "across_patch_ratio": 0.997, "after_patch_ratio": 1.002}
+PROBE {"test": "pull_drawer", "dx": 0.3, "dy": 0.0, "dz": 0.0001, "note": "\u6ed1\u52a8\u5173\u8282\u7ba1\u7528\u7684\u8bdd x \u6700\u591a\u8d70 0.3\u3001y \u548c z \u4e0d\u52a8\uff1b\u4e0d\u7ba1\u7528\u7684\u8bdd\u4f1a\u659c\u7740\u6ed1\u51fa\u53bb\u4e00\u7c73\u4e0a\u4e0b\u3001\u4ece\u67b6\u5b50\u4e0a\u6389\u4e0b\u53bb"}
+PROBE {"stage": "done", "mode": "live_prismatic", "frames": 216, "witness_z": 134.952}
+== live_fixed
+PROBE {"stage": "start", "mode": "live_fixed"}
+PROBE {"test": "push_table_before_any_joint", "table_dx": 0.215, "cup_dx": 0.1153, "note": "\u710a\u4f4f\u7684\u8bdd\u4e24\u4e2a\u4f4d\u79fb\u76f8\u540c\uff1b\u6ca1\u710a\u4f4f\u7684\u8bdd\u676f\u5b50\u9760\u6469\u64e6\u8ddf\u7740\uff0c\u4f4d\u79fb\u4e0d\u540c"}
+PROBE {"reload": "v2: \u7bb1\u5b50\u6539\u6210\u80fd\u52a8\u3001\u5220\u4e00\u6837\u3001\u52a0\u4e00\u6837", "how": "live", "staged": false, "changed": ["-junk", "~crate", "+lamp"], "witness_z": [188.5932, 188.3425, 188.089, 187.8329, 187.574], "across_patch_ratio": 0.997, "after_patch_ratio": 1.002}
+PROBE {"stage": "after_v2", "crate": [-0.0001, -2.0001, 0.2], "expect_crate_z": 0.2, "lamp": [-2.0, -2.0, 0.3], "expect_lamp_z": 0.3, "junk_still_there": false}
+PROBE {"reload": "v3: \u52a0\u5173\u8282", "how": "live", "staged": false, "changed": ["+joint cup_on_table"], "witness_z": [167.4771, 167.0548, 166.6297, 166.2018, 165.7713], "across_patch_ratio": 0.997, "after_patch_ratio": 1.002}
+PROBE {"test": "push_table_after_weld", "table_dx": 0.2145, "cup_dx": 0.2145, "note": "\u710a\u4f4f\u7684\u8bdd\u4e24\u4e2a\u4f4d\u79fb\u76f8\u540c\uff1b\u6ca1\u710a\u4f4f\u7684\u8bdd\u676f\u5b50\u9760\u6469\u64e6\u8ddf\u7740\uff0c\u4f4d\u79fb\u4e0d\u540c"}
+PROBE {"stage": "done", "mode": "live_fixed", "frames": 186, "witness_z": 151.588}
+== pause
+PROBE {"stage": "start", "mode": "pause"}
+PROBE {"test": "push_table_before_any_joint", "table_dx": 0.215, "cup_dx": 0.1153, "note": "\u710a\u4f4f\u7684\u8bdd\u4e24\u4e2a\u4f4d\u79fb\u76f8\u540c\uff1b\u6ca1\u710a\u4f4f\u7684\u8bdd\u676f\u5b50\u9760\u6469\u64e6\u8ddf\u7740\uff0c\u4f4d\u79fb\u4e0d\u540c"}
+PROBE {"reload": "v2: \u7bb1\u5b50\u6539\u6210\u80fd\u52a8\u3001\u5220\u4e00\u6837\u3001\u52a0\u4e00\u6837", "how": "live", "staged": false, "changed": ["-junk", "~crate", "+lamp"], "witness_z": [188.5932, 188.3425, 188.089, 187.8329, 187.574], "across_patch_ratio": 0.997, "after_patch_ratio": 1.002}
+PROBE {"stage": "after_v2", "crate": [-0.0001, -2.0001, 0.2], "expect_crate_z": 0.2, "lamp": [-2.0, -2.0, 0.3], "expect_lamp_z": 0.3, "junk_still_there": false}
+PROBE {"reload": "v3: \u52a0\u5173\u8282", "how": "pause", "staged": false, "changed": ["+joint drawer_slide", "+joint cup_on_table"], "witness_z": [167.4771, 167.0548, 166.6297, 166.2018, 165.7713], "across_patch_ratio": 0.997, "after_patch_ratio": 1.002}
+PROBE {"test": "pull_drawer", "dx": 0.3, "dy": 0.0, "dz": 0.0001, "note": "\u6ed1\u52a8\u5173\u8282\u7ba1\u7528\u7684\u8bdd x \u6700\u591a\u8d70 0.3\u3001y \u548c z \u4e0d\u52a8\uff1b\u4e0d\u7ba1\u7528\u7684\u8bdd\u4f1a\u659c\u7740\u6ed1\u51fa\u53bb\u4e00\u7c73\u4e0a\u4e0b\u3001\u4ece\u67b6\u5b50\u4e0a\u6389\u4e0b\u53bb"}
+PROBE {"test": "push_table_after_weld", "table_dx": 0.2145, "cup_dx": 0.2145, "note": "\u710a\u4f4f\u7684\u8bdd\u4e24\u4e2a\u4f4d\u79fb\u76f8\u540c\uff1b\u6ca1\u710a\u4f4f\u7684\u8bdd\u676f\u5b50\u9760\u6469\u64e6\u8ddf\u7740\uff0c\u4f4d\u79fb\u4e0d\u540c"}
+PROBE {"stage": "done", "mode": "pause", "frames": 246, "witness_z": 115.863}
+== restart
+PROBE {"stage": "start", "mode": "restart"}
+PROBE {"test": "push_table_before_any_joint", "table_dx": 0.215, "cup_dx": 0.1153, "note": "\u710a\u4f4f\u7684\u8bdd\u4e24\u4e2a\u4f4d\u79fb\u76f8\u540c\uff1b\u6ca1\u710a\u4f4f\u7684\u8bdd\u676f\u5b50\u9760\u6469\u64e6\u8ddf\u7740\uff0c\u4f4d\u79fb\u4e0d\u540c"}
+PROBE {"reload": "v2: \u7bb1\u5b50\u6539\u6210\u80fd\u52a8\u3001\u5220\u4e00\u6837\u3001\u52a0\u4e00\u6837", "how": "live", "staged": false, "changed": ["-junk", "~crate", "+lamp"], "witness_z": [188.5932, 188.3425, 188.089, 187.8329, 187.574], "across_patch_ratio": 0.997, "after_patch_ratio": 1.002}
+PROBE {"stage": "after_v2", "crate": [-0.0001, -2.0001, 0.2], "expect_crate_z": 0.2, "lamp": [-2.0, -2.0, 0.3], "expect_lamp_z": 0.3, "junk_still_there": false}
+PROBE {"reload": "v3: \u52a0\u5173\u8282", "how": "restart", "staged": false, "changed": ["+joint drawer_slide", "+joint cup_on_table"], "witness_z": [167.4771, 167.0548, 165.7713, 165.338, 164.902], "across_patch_ratio": 316.0, "after_patch_ratio": 1.002}
+PROBE {"test": "pull_drawer", "dx": 0.3, "dy": 0.0, "dz": 0.0001, "note": "\u6ed1\u52a8\u5173\u8282\u7ba1\u7528\u7684\u8bdd x \u6700\u591a\u8d70 0.3\u3001y \u548c z \u4e0d\u52a8\uff1b\u4e0d\u7ba1\u7528\u7684\u8bdd\u4f1a\u659c\u7740\u6ed1\u51fa\u53bb\u4e00\u7c73\u4e0a\u4e0b\u3001\u4ece\u67b6\u5b50\u4e0a\u6389\u4e0b\u53bb"}
+PROBE {"test": "push_table_after_weld", "table_dx": 0.2145, "cup_dx": 0.2145, "note": "\u710a\u4f4f\u7684\u8bdd\u4e24\u4e2a\u4f4d\u79fb\u76f8\u540c\uff1b\u6ca1\u710a\u4f4f\u7684\u8bdd\u676f\u5b50\u9760\u6469\u64e6\u8ddf\u7740\uff0c\u4f4d\u79fb\u4e0d\u540c"}
+PROBE {"stage": "done", "mode": "restart", "frames": 246, "witness_z": 114.503}

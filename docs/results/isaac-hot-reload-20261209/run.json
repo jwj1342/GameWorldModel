@@ -1,0 +1,10 @@
+{
+ "commit": "0c27623a0b9bf27c2c4c9af0ca4d8f29bfc66156",
+ "note": "探针脚本当时还没有提交，commit 是它所基于的那一个",
+ "node": "rack07-11",
+ "started": "2026-12-09T07:52:43-06:00",
+ "finished": "2026-12-09T07:58:19-06:00",
+ "script": "scripts/probes/isaac_probe_hot_reload.py",
+ "isaac_sim": "6.2.0（Apptainer 容器，L40S）",
+ "modes": ["live_prismatic", "live_fixed", "pause", "restart"]
+}
