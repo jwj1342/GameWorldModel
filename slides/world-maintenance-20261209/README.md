@@ -24,7 +24,7 @@ npm run dev        # 边改边看，浏览器自动刷新
 
 - `public/a_*.gif`、`public/c_*.gif`：从运行记录里重放出来的，同一个动作在两版代码里各做一遍。文件名开头的字母是哪一条轨迹，后面是第几轮。
 - `public/a_round13_footstool_end.png`：同一段动图的最后一帧。
-- `public/photo_*.jpg`、`public/room_1.jpg`：Mip-NeRF 360 数据集 room 场景的 DSCF4667，一张缩小的全图和三处裁剪。
+- `public/photo_*.jpg`、`public/room_1.jpg`：Mip-NeRF 360 数据集（Barron 等，CVPR 2022，https://jonbarron.info/mipnerf360/）room 场景的 DSCF4667，一张缩小的全图和三处裁剪。数据集主页没有写许可；这四张只在这套汇报里用。
 
 ## 在集群上编
 
