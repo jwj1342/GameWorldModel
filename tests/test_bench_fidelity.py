@@ -13,6 +13,7 @@ def _save(path, value, size=(32, 24)):
 
 
 def test_identical_images_are_perfect(tmp_path):
+    pytest.importorskip("skimage")   # 只在评测环境里装（requirements-bench.txt）
     (tmp_path / "gt").mkdir(); (tmp_path / "r").mkdir()
     _save(tmp_path / "gt" / "a.png", 120); _save(tmp_path / "r" / "a.png", 120)
     result = fidelity.evaluate(tmp_path / "gt", tmp_path / "r", [{"name": "a.JPG"}])
