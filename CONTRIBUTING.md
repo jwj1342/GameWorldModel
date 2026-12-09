@@ -82,6 +82,7 @@ GameWorldModel/
   survey/         早期调研报告原文
   examples/       手写的示例程序
   data/           数据（大文件不入 git，来源和许可入 git）
+  slides/         用 Slidev 做的汇报：源文件、图和动图（编出来的站点不入 git）
 ```
 
 ## 新东西放哪
@@ -98,6 +99,7 @@ GameWorldModel/
 | 数据集 | `data/<数据集>/`，在 `data/` 里写明来源和怎么下载 | 不进 |
 | 环境和权重 | `venv`、`models`、`deps` 是指向 `/project` 的软链接 | 不进 |
 | 论文和汇报 | 各自是独立的 Overleaf 仓库，克隆在 `paper/`、`reports/` | 不进本仓库 |
+| 用 Slidev 做的汇报（要放动图的时候用） | `slides/<名字>/`：`slides.md`、图和动图、样式；`node_modules`、编出来的 `dist` 和检查版面的截图不进。打包好的站点放本地的 `notes/slides-archive/` | 源文件进 |
 | 会议转写、个人笔记 | 本地的 `notes/`，不放进本仓库，也不放进 Overleaf 仓库 | 不进 |
 | API key | `.secrets/` | 不进 |
 
@@ -121,6 +123,8 @@ GameWorldModel/
 | 同步用的「现实」 | 一份录像：每一步的动作，动手前后每个部件的位姿（`harness/world_sync.mjs` 的 `recordReality`）；带相机时多记相机位置和每一拍看得见哪些部件；循环只认这个格式 | 内核里录 / Isaac Sim 里录（`scripts/isaac/record_reality.py`，相机可见性用 `scripts/probes/visibility_of_recording.mjs` 补）/ 真实拍摄（还没有） |
 | 从深度图对齐副本 | `harness/depth_track.mjs`：一张图是每个像素的深度和它属于哪个物体（可以没有）；`trackTo(world, image, camera)` 原地改副本的位姿，返回改动和对上了的物体 | 内核照的图 / 加了深度噪声和分割错误的图（`observe`）/ 真实深度相机（还没有） |
 | 给别的引擎的世界描述 | `describeWorld` 写出的 JSON：每个刚体的位姿、固定还是能动、摩擦，每个部件的局部位姿、碰撞盒、颜色（y 朝上、米） | Isaac Sim（`scripts/isaac/world.py`） |
+| 换代码不停世界 | `harness/hot_reload.mjs`：`snapshot(world)` 是现场（每个部件按几何指纹记它所在的刚体从搭出来到现在走过的变换，加上 `world.state`）；`openAt(candidate, snapshot)` 用任意一份场景代码搭世界并放回这个现场。场景代码可选导出 `initialState()` 和 `use(id, state)` 来放非几何的状态 | 内核里整个重搭 / Isaac Sim 里原地比对打补丁（只有探针） |
+| 居民的预期 | `harness/expectation.mjs`：`{ action, check }`，动作是 push、shove、carry、use 加一个物体 id，check 是一段函数体，参数是动手前后的两次 `look(world)`（每样东西的包围盒中心、尺寸、压在谁上面，加状态），返回 true 才算成立 | 模型写的 / 测试里的剧本 |
 | 编排 | 每阶段幂等，产物存在即跳过，`--resume` 复用 | — |
 
 ## 环境怎么搭

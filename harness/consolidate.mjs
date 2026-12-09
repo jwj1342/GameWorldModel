@@ -10,23 +10,17 @@
 // 验不过把原因发回去再要一次，最多两次。模型走 OpenRouter，所以换一家的模型只是换 --model。
 import fs from 'node:fs';
 import path from 'node:path';
-import * as THREE from 'three';
 import { initRapier } from '../kernel/physics.js';
 import { buildBenchScene, makeContext } from '../kernel/bench_scene.js';
 import { structureOf } from '../kernel/live_edit.js';
 import { loadCandidate } from './bench_interact.mjs';
 import { openWorld, replay, runSync } from './world_sync.mjs';
 import { parseArgs } from './common.mjs';
+import { applyEdits, ask, openrouterKey, parseJson } from './code_agent.mjs';
+import { signature } from './hot_reload.mjs';
 
 const MAX_ATTEMPTS = 2;
 const round = (v) => Math.round(v * 10000) / 10000;
-
-/** 一个网格的几何指纹：世界坐标下包围盒的中心和尺寸，取到毫米。两份代码里指纹相同的网格算同一个部件。 */
-function signature(mesh) {
-  const box = new THREE.Box3().setFromObject(mesh);
-  const mm = (v) => v.toArray().map(x => Math.round(x * 1000)).join(',');
-  return `${mm(box.getCenter(new THREE.Vector3()))}/${mm(box.getSize(new THREE.Vector3()))}`;
-}
 
 function partsBySignature(candidate) {
   const { scene, registry } = buildBenchScene(candidate.module, makeContext({ materials: candidate.materials, mode: 'flat' }));
@@ -53,39 +47,6 @@ function describeFindings(learned, where) {
     if (e.op === 'merge') return `${i + 1}. \`${e.target}\` moved rigidly together with \`${e.into}\` when it was lifted. It is part of the rigid body \`${e.into}\`.`;
     return `${i + 1}. These parts of \`${e.target}\` moved separately from the rest of it. They form a rigid body of their own:\n${e.parts.map(p => `   - ${geometry(p)}`).join('\n')}`;
   }).join('\n');
-}
-
-async function ask(model, messages, key) {
-  const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, messages, max_tokens: 64000, reasoning: { effort: 'high' }, stream: true, usage: { include: true } }),
-  });
-  if (!response.ok) throw new Error(`模型接口返回 ${response.status}：${(await response.text()).slice(0, 300)}`);
-  const decoder = new TextDecoder();
-  let pending = '', text = '', usage = null, finish = null;
-  for await (const chunk of response.body) {      // 流式读：长请求不流式的话，等响应头就可能超时
-    pending += decoder.decode(chunk, { stream: true });
-    const lines = pending.split('\n');
-    pending = lines.pop();
-    for (const line of lines) {
-      if (!line.startsWith('data: ') || line.startsWith('data: [DONE]')) continue;
-      const event = JSON.parse(line.slice(6));
-      if (event.error) throw new Error(`模型接口报错：${JSON.stringify(event.error).slice(0, 300)}`);
-      text += event.choices?.[0]?.delta?.content ?? '';
-      finish = event.choices?.[0]?.finish_reason ?? finish;
-      usage = event.usage ?? usage;
-    }
-  }
-  return { text, usage, finish };
-}
-
-function applyEdits(source, edits) {
-  for (const [i, edit] of edits.entries()) {
-    const count = source.split(edit.find).length - 1;
-    if (count !== 1) throw new Error(`edit ${i + 1}: "find" occurs ${count} times in the file at the time it is applied (must be exactly once)`);
-    source = source.replace(edit.find, () => edit.replace);
-  }
-  return source;
 }
 
 /** 返回 null 表示全部验过，否则是一句给模型看的失败原因。checks 里记下走到了哪一步。 */
@@ -123,7 +84,7 @@ async function verify(dir, base, target, recording, checks) {
 const args = parseArgs(process.argv.slice(2));
 for (const k of ['cand', 'run', 'model', 'out']) if (!args[k]) throw new Error(`缺少 --${k}`);
 await initRapier();
-const key = fs.readFileSync(path.join(process.env.HOME, '.config/gwm-bench/openrouter_api_key_monthly'), 'utf8').trim();
+const key = openrouterKey();
 const candidate = await loadCandidate(args.cand);
 const recording = JSON.parse(fs.readFileSync(path.join(args.run, 'reality.json'), 'utf8'));
 const timeline = JSON.parse(fs.readFileSync(path.join(args.run, 'timeline_repair.json'), 'utf8'));
@@ -148,7 +109,7 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS && !report.passed; attempt++) {
   fs.writeFileSync(path.join(dir, 'reply.txt'), reply.text);
   let failure;
   try {
-    const parsed = JSON.parse(reply.text.slice(reply.text.indexOf('{'), reply.text.lastIndexOf('}') + 1));
+    const parsed = parseJson(reply.text);
     checks.parses = true; checks.edits = parsed.edits.length; checks.notes = parsed.notes;
     fs.writeFileSync(path.join(dir, 'scene.js'), applyEdits(source, parsed.edits));
     checks.applies = true;
