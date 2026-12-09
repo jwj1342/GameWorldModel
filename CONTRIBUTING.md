@@ -112,7 +112,7 @@ GameWorldModel/
 | 证据 | `evidence.json`（字段见 `architecture.md` 5.1） | 只依赖上面两个协议 |
 | 程序合成 | `VLMClient.chat(system, text, images, json_schema, temperature)` | OpenRouter（默认）/ 自托管 vLLM / 假模型 mock |
 | 程序 | `program.json` + JSON Schema + 语义校验 | Writer / Critic / 直译（`synthesis/direct.py`） |
-| 编译 | `validate → resolve_assets → bundle` 三个纯函数 | `AssetResolver` 策略链 |
+| 编译 | `validate → resolve_assets → bundle` 三个纯函数 | `resolve_assets` 里的策略链：素材库检索，分数不够退回基本体 |
 | 运行时 | 内核解释 `program.json`；对外只有 `window.__game` | 模板（`templates/*.js`）与运动节点注册表可扩展 |
 | 反馈 | harness 命令行契约：`render.mjs --game DIR --times ... --out DIR` | Python 不关心浏览器细节 |
 | 评测场景包 | `gwm.bench.run pack` 写出的场景包（照片、相机、留出视角、观测点）；智能体只该看到 `pack/agent/`（隔离还没做，见 `docs/bench-demo.md`） | 任意能写 `scene.js` + `materials.json` 的智能体 |
