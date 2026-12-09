@@ -12,5 +12,8 @@
     "playwright": "^1.63.0",
     "three": "^0.186.0"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "acorn": "^8.19.0"
+  }
 }
