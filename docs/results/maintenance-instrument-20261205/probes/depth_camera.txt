@@ -1,0 +1,162 @@
+#### horizontal position estimated from depth, height left to the copy's physics
+cameras 1: parts seen 0.4579, objects seen 0.8426
+cameras 1: parts seen 0.4487, objects seen 0.8145
+cameras 1: parts seen 0.4432, objects seen 0.83
+6 streams, 551 events with something moving
+part_poses           329  59.7%
+infer                358  65.0%
+told_on_sight        391  71.0%
+told_on_touch        409  74.2%
+told                 435  78.9%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   29  [-28, 82]
+told_on_sight - infer                33  [-14, 88]
+told_on_touch - told_on_sight        18  [-3, 46]
+told - told_on_touch                 26  [2, 52]
+infer: edits 38, false 13, found 25/39
+
+#### first version: all three coordinates estimated from depth; the copy drifts and some objects leave the scene
+cameras 1: parts seen 0.4579, objects seen 0.8426
+cameras 1: parts seen 0.4487, objects seen 0.8145
+cameras 1: parts seen 0.4432, objects seen 0.83
+6 streams, 575 events with something moving
+part_poses           322  56.0%
+infer                335  58.3%
+told_on_sight        318  55.3%
+told_on_touch        378  65.7%
+told                 369  64.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   13  [-60, 79]
+told_on_sight - infer               -17  [-111, 43]
+told_on_touch - told_on_sight        60  [-8, 136]
+told - told_on_touch                 -9  [-102, 69]
+infer: edits 34, false 11, found 22/39
+
+#### tighter gate: the copy realigns whenever the depth-derived offset exceeds 1.2 cm instead of 4 cm
+################ tight (--depth 1 --depth-sigma 0.003)
+6 streams, 561 events with something moving
+part_poses           349  62.2%
+infer                369  65.8%
+told_on_sight        332  59.2%
+told                 367  65.4%
+told, mean error in the last tenth of each stream (cm): 5.5 11.3 3.4 983496.8 6.4 7.2 
+
+#### looser gates, with every threshold following the assumed noise (2 cm and 3 cm)
+################ treated as 0.02 m of noise
+6 streams, 548 events with something moving
+part_poses           333  60.8%
+infer                371  67.7%
+told_on_sight        400  73.0%
+told                 444  81.0%
+told, mean error in the last tenth of each stream (cm): 7.4 7.4 7 137033.8 2.2 6.6 
+################ treated as 0.03 m of noise
+6 streams, 537 events with something moving
+part_poses           343  63.9%
+infer                369  68.7%
+told_on_sight        411  76.5%
+told                 458  85.3%
+told, mean error in the last tenth of each stream (cm): 5.3 8 4.3 0.9 2 2.7 
+
+#### alignment gate set on its own (12, 20, 50 cm); motion thresholds stay at the 1 cm noise level
+################ realign only beyond 0.12 m
+6 streams, 545 events with something moving
+part_poses           351  64.4%
+infer                382  70.1%
+told_on_sight        417  76.5%
+told_on_touch        414  76.0%
+told                 464  85.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   31  [-12, 72]
+told_on_sight - infer                35  [-11, 100]
+told_on_touch - told_on_sight        -3  [-21, 16]
+told - told_on_touch                 50  [12, 84]
+infer: edits 34, false 8, found 26/39
+told, mean error in the last tenth of each stream (cm): 5.3 8.4 4.3 1 2 2.7 
+################ realign only beyond 0.2 m
+6 streams, 539 events with something moving
+part_poses           330  61.2%
+infer                369  68.5%
+told_on_sight        384  71.2%
+told_on_touch        395  73.3%
+told                 459  85.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   39  [-3, 76]
+told_on_sight - infer                15  [0, 30]
+told_on_touch - told_on_sight        11  [-2, 28]
+told - told_on_touch                 64  [28, 96]
+infer: edits 38, false 12, found 25/39
+told, mean error in the last tenth of each stream (cm): 4.1 5.6 3.9 1 3.4 3.1 
+################ realign only beyond 0.5 m
+6 streams, 551 events with something moving
+part_poses           348  63.2%
+infer                396  71.9%
+told_on_sight        407  73.9%
+told_on_touch        412  74.8%
+told                 464  84.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   48  [9, 90]
+told_on_sight - infer                11  [0, 22]
+told_on_touch - told_on_sight         5  [-4, 16]
+told - told_on_touch                 52  [32, 74]
+infer: edits 41, false 12, found 27/39
+told, mean error in the last tenth of each stream (cm): 3.5 8.6 3.1 2.7 6.8 2.2 
+
+#### second estimator: correct by the difference between two looks (displacement), relocalise only when far off
+################ displacement correction; relocalise only beyond 0.15 m
+6 streams, 561 events with something moving
+part_poses           338  60.2%
+infer                358  63.8%
+told_on_sight        412  73.4%
+told_on_touch        343  61.1%
+told                 444  79.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   20  [-16, 66]
+told_on_sight - infer                54  [24, 101]
+told_on_touch - told_on_sight       -69  [-160, 9]
+told - told_on_touch                101  [20, 183]
+infer: edits 40, false 17, found 23/39
+told, mean error in the last tenth of each stream (cm): 5.2 9.2 4.9 152574.6 2.4 3.6 
+################ displacement correction; relocalise only beyond 0.3 m
+6 streams, 553 events with something moving
+part_poses           322  58.2%
+infer                372  67.3%
+told_on_sight        385  69.6%
+told_on_touch        400  72.3%
+told                 449  81.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   50  [9, 93]
+told_on_sight - infer                13  [-5, 34]
+told_on_touch - told_on_sight        15  [6, 24]
+told - told_on_touch                 49  [31, 73]
+infer: edits 42, false 18, found 24/39
+told, mean error in the last tenth of each stream (cm): 3 7.5 5.5 12 3.4 4.5 
+
+#### denser sensor model: nine points on each face of every part (54 per part), all four settings rerun
+################ abs04
+6 streams, 558 events with something moving
+part_poses           353  63.3%
+infer                378  67.7%
+told_on_sight        356  63.8%
+told                 456  81.7%
+told, mean error in the last tenth of each stream (cm): 2.4 11.2 8.2 952303.8 4 9.7 
+################ abs12
+6 streams, 547 events with something moving
+part_poses           341  62.3%
+infer                379  69.3%
+told_on_sight        390  71.3%
+told                 465  85.0%
+told, mean error in the last tenth of each stream (cm): 3.6 8.8 4.1 1.2 3.4 1.5 
+################ odo30
+6 streams, 560 events with something moving
+part_poses           342  61.1%
+infer                387  69.1%
+told_on_sight        364  65.0%
+told                 406  72.5%
+told, mean error in the last tenth of each stream (cm): 9.2 8.5 4.1 394632.2 3.4 10.9 
+################ none
+6 streams, 536 events with something moving
+part_poses           339  63.2%
+infer                384  71.6%
+told_on_sight        387  72.2%
+told                 444  82.8%
+told, mean error in the last tenth of each stream (cm): 3.5 8.5 3.1 2.7 6.4 11.1 

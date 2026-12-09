@@ -1,0 +1,97 @@
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+
+################ noise2
+10 streams, 919 events with something moving
+part_poses           611  66.5%
+infer                734  79.9%
+told_on_touch        737  80.2%
+told                 814  88.6%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  123  [80, 173]
+told_on_touch - infer                 3  [-18, 23]
+told - told_on_touch                 77  [47, 109]
+
+################ noise2_steady
+10 streams, 913 events with something moving
+part_poses           623  68.2%
+infer                744  81.5%
+told_on_touch        770  84.3%
+told                 842  92.2%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  121  [83, 163]
+told_on_touch - infer                26  [11, 42]
+told - told_on_touch                 72  [44, 101]
+
+################ cam: objects seen 0.84
+10 streams, 888 events with something moving
+part_poses           628  70.7%
+infer                767  86.4%
+told_on_sight        777  87.5%
+told_on_touch        805  90.7%
+told                 862  97.1%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  139  [113, 164]
+told_on_sight - infer                10  [-1, 27]
+told_on_touch - told_on_sight        28  [6, 56]
+told - told_on_touch                 57  [33, 80]
+
+################ cam_noise1: objects seen 0.84
+10 streams, 897 events with something moving
+part_poses           615  68.6%
+infer                723  80.6%
+told_on_sight        723  80.6%
+told_on_touch        759  84.6%
+told                 839  93.5%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  108  [81, 137]
+told_on_sight - infer                 0  [-15, 15]
+told_on_touch - told_on_sight        36  [9, 70]
+told - told_on_touch                 80  [58, 101]
+
+################ cam_noise2: objects seen 0.84
+10 streams, 912 events with something moving
+part_poses           611  67.0%
+infer                694  76.1%
+told_on_sight        716  78.5%
+told_on_touch        755  82.8%
+told                 829  90.9%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   83  [56, 114]
+told_on_sight - infer                22  [4, 40]
+told_on_touch - told_on_sight        39  [7, 72]
+told - told_on_touch                 74  [44, 104]
+
+################ arrivals three
+5 streams, 467 events with something moving
+part_poses           349  74.7%
+infer                349  74.7%
+appear               453  97.0%
+told_on_touch        447  95.7%
+told                 464  99.4%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                    0  [0, 0]
+appear - infer                      104  [88, 118]
+told_on_touch - appear               -6  [-15, 4]
+told - told_on_touch                 17  [15, 19]
+
+################ arrivals six
+5 streams, 469 events with something moving
+part_poses           292  62.3%
+infer                292  62.3%
+appear               439  93.6%
+told_on_touch        433  92.3%
+told                 464  98.9%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                    0  [0, 0]
+appear - infer                      147  [113, 180]
+told_on_touch - appear               -6  [-19, 8]
+told - told_on_touch                 31  [30, 33]

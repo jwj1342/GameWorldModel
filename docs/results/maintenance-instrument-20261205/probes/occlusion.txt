@@ -1,0 +1,234 @@
+################ 4 cameras: parts seen 0.55, objects seen 0.87 (mean over streams)
+6 streams, 529 events with something moving
+part_poses           365  69.0%
+infer                464  87.7%
+told_on_touch        477  90.2%
+told                 506  95.7%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   99  [51, 147]
+told_on_touch - infer                13  [2, 26]
+told - told_on_touch                 29  [11, 51]
+infer: edits 32, false 2, found 30/39
+################ 2 cameras: parts seen 0.54, objects seen 0.87 (mean over streams)
+6 streams, 529 events with something moving
+part_poses           365  69.0%
+infer                464  87.7%
+told_on_touch        477  90.2%
+told                 506  95.7%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   99  [51, 147]
+told_on_touch - infer                13  [2, 26]
+told - told_on_touch                 29  [11, 51]
+infer: edits 32, false 2, found 30/39
+################ 1 cameras: parts seen 0.45, objects seen 0.82 (mean over streams)
+6 streams, 532 events with something moving
+part_poses           367  69.0%
+infer                452  85.0%
+told_on_touch        476  89.5%
+told                 508  95.5%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   85  [43, 123]
+told_on_touch - infer                24  [4, 47]
+told - told_on_touch                 32  [15, 50]
+infer: edits 31, false 3, found 28/39
+
+#### one camera together with position noise, unmoved things averaged
+################ one camera, noise 0.01 m, averaged
+6 streams, 540 events with something moving
+part_poses           362  67.0%
+infer                432  80.0%
+told_on_touch        466  86.3%
+told                 497  92.0%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   70  [26, 116]
+told_on_touch - infer                34  [17, 48]
+told - told_on_touch                 31  [22, 42]
+infer: edits 39, false 12, found 27/39
+################ one camera, noise 0.02 m, averaged
+6 streams, 538 events with something moving
+part_poses           358  66.5%
+infer                421  78.3%
+told_on_touch        460  85.5%
+told                 492  91.4%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   63  [14, 112]
+told_on_touch - infer                39  [20, 58]
+told - told_on_touch                 32  [19, 46]
+infer: edits 40, false 15, found 25/39
+
+#### first placement: corners taken in a fixed order; the first corner is blocked, so one camera sees 1% of the parts
+################ 4 cameras: parts seen 0.55, objects seen 0.87 (mean over streams)
+6 streams, 529 events with something moving
+part_poses           365  69.0%
+infer                464  87.7%
+told_on_touch        477  90.2%
+told                 506  95.7%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   99  [51, 147]
+told_on_touch - infer                13  [2, 26]
+told - told_on_touch                 29  [11, 51]
+infer: edits 32, false 2, found 30/39
+################ 2 cameras: parts seen 0.46, objects seen 0.82 (mean over streams)
+6 streams, 532 events with something moving
+part_poses           367  69.0%
+infer                452  85.0%
+told_on_touch        476  89.5%
+told                 508  95.5%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   85  [43, 123]
+told_on_touch - infer                24  [4, 47]
+told - told_on_touch                 32  [15, 50]
+infer: edits 31, false 3, found 28/39
+################ 1 cameras: parts seen 0.01, objects seen 0.03 (mean over streams)
+6 streams, 538 events with something moving
+part_poses           322  59.9%
+infer                322  59.9%
+told_on_touch        412  76.6%
+told                 464  86.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                    0  [0, 0]
+told_on_touch - infer                90  [41, 141]
+told - told_on_touch                 52  [24, 84]
+infer: edits 0, false 0, found 0/39
+
+#### a bound that only uses what the camera saw (told_on_sight)
+################ clean 
+6 streams, 528 events with something moving
+part_poses           373  70.6%
+infer                477  90.3%
+told_on_sight        483  91.5%
+told_on_touch        483  91.5%
+told                 518  98.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  104  [53, 157]
+told_on_sight - infer                 6  [0, 16]
+told_on_touch - told_on_sight         0  [0, 0]
+told - told_on_touch                 35  [18, 53]
+################ cam --cameras 1
+6 streams, 532 events with something moving
+part_poses           367  69.0%
+infer                452  85.0%
+told_on_sight        458  86.1%
+told_on_touch        476  89.5%
+told                 508  95.5%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   85  [43, 123]
+told_on_sight - infer                 6  [-1, 13]
+told_on_touch - told_on_sight        18  [5, 34]
+told - told_on_touch                 32  [15, 50]
+################ cam1 --cameras 1 --noise 0.01 --steady 1
+6 streams, 541 events with something moving
+part_poses           363  67.1%
+infer                433  80.0%
+told_on_sight        444  82.1%
+told_on_touch        467  86.3%
+told                 498  92.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   70  [26, 116]
+told_on_sight - infer                11  [-6, 27]
+told_on_touch - told_on_sight        23  [8, 42]
+told - told_on_touch                 31  [22, 42]
+################ cam2 --cameras 1 --noise 0.02 --steady 1
+6 streams, 538 events with something moving
+part_poses           358  66.5%
+infer                421  78.3%
+told_on_sight        441  82.0%
+told_on_touch        460  85.5%
+told                 492  91.4%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   63  [14, 112]
+told_on_sight - infer                20  [3, 39]
+told_on_touch - told_on_sight        19  [4, 37]
+told - told_on_touch                 32  [19, 46]
+
+#### two strikes before declaring fixed (infer_twice)
+################ clean 
+6 streams, 528 events with something moving
+part_poses           373  70.6%
+infer                477  90.3%
+infer_twice          471  89.2%
+told_on_touch        483  91.5%
+told                 518  98.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  104  [53, 157]
+infer_twice - infer                  -6  [-20, 6]
+told_on_touch - infer_twice          12  [3, 23]
+told - told_on_touch                 35  [18, 53]
+infer_twice: edits 32, false 0, found 32/39
+infer: edits 33, false 1, found 32/39
+################ cam1 --cameras 1 --noise 0.01 --steady 1
+6 streams, 541 events with something moving
+part_poses           363  67.1%
+infer                433  80.0%
+infer_twice          431  79.7%
+told_on_touch        467  86.3%
+told                 498  92.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   70  [26, 116]
+infer_twice - infer                  -2  [-23, 16]
+told_on_touch - infer_twice          36  [15, 62]
+told - told_on_touch                 31  [22, 42]
+infer_twice: edits 29, false 1, found 28/39
+infer: edits 39, false 12, found 27/39
+################ cam2 --cameras 1 --noise 0.02 --steady 1
+6 streams, 539 events with something moving
+part_poses           359  66.6%
+infer                422  78.3%
+infer_twice          417  77.4%
+told_on_touch        461  85.5%
+told                 493  91.5%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   63  [14, 112]
+infer_twice - infer                  -5  [-22, 15]
+told_on_touch - infer_twice          44  [28, 63]
+told - told_on_touch                 32  [19, 46]
+infer_twice: edits 26, false 2, found 24/39
+infer: edits 40, false 15, found 25/39
+
+#### replay search under one camera plus 1 cm noise, and with clean poses
+################ cam1
+6 streams, 541 events with something moving
+part_poses           363  67.1%
+infer                433  80.0%
+repair_who           437  80.8%
+repair_who_acted     440  81.3%
+told_on_touch        467  86.3%
+told                 498  92.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   70  [26, 116]
+repair_who - infer                    4  [-8, 16]
+repair_who_acted - repair_who         3  [-13, 20]
+told_on_touch - repair_who_acted     27  [8, 46]
+told - told_on_touch                 31  [20, 42]
+repair_who_acted: edits 48, false 19, found 28/39
+repair_who: edits 45, false 17, found 28/39
+infer: edits 39, false 12, found 27/39
+infer: all 6 streams: infer loses 79 of 516 events to told: revealed by this very event 25, evidence there but not learned 42, a false edit 1, neither 11; wins 14
+repair_who_acted: all 6 streams: repair_who_acted loses 73 of 516 events to told: revealed by this very event 24, evidence there but not learned 36, a false edit 1, neither 12; wins 15
+################ clean
+6 streams, 528 events with something moving
+part_poses           373  70.6%
+infer                477  90.3%
+repair_who           478  90.5%
+repair_who_acted     479  90.7%
+told_on_touch        483  91.5%
+told                 518  98.1%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  104  [53, 157]
+repair_who - infer                    1  [-9, 16]
+repair_who_acted - repair_who         1  [0, 3]
+told_on_touch - repair_who_acted      4  [-1, 9]
+told - told_on_touch                 35  [18, 53]
+repair_who_acted: edits 40, false 8, found 32/39
+repair_who: edits 38, false 7, found 31/39
+infer: edits 33, false 1, found 32/39
+infer: all 6 streams: infer loses 43 of 490 events to told: revealed by this very event 30, evidence there but not learned 3, a false edit 4, neither 6; wins 2
+repair_who_acted: all 6 streams: repair_who_acted loses 41 of 491 events to told: revealed by this very event 32, evidence there but not learned 1, a false edit 2, neither 6; wins 2
+
+#### why the rules lose events, by condition
+######## clean infer: all 6 streams: infer loses 43 of 490 events to told: revealed by this very event 30, evidence there but not learned 3, a false edit 4, neither 6; wins 2
+######## clean infer_twice: all 6 streams: infer_twice loses 49 of 500 events to told: revealed by this very event 30, evidence there but not learned 14, a false edit 0, neither 5; wins 2
+######## cam1 infer: all 6 streams: infer loses 79 of 516 events to told: revealed by this very event 25, evidence there but not learned 42, a false edit 1, neither 11; wins 14
+######## cam1 infer_twice: all 6 streams: infer_twice loses 79 of 526 events to told: revealed by this very event 26, evidence there but not learned 44, a false edit 0, neither 9; wins 12
+######## cam2 infer: all 6 streams: infer loses 84 of 516 events to told: revealed by this very event 22, evidence there but not learned 55, a false edit 0, neither 7; wins 13
+######## cam2 infer_twice: all 6 streams: infer_twice loses 89 of 524 events to told: revealed by this very event 21, evidence there but not learned 62, a false edit 0, neither 6; wins 13

@@ -1,0 +1,170 @@
+#### noise 0 (from the first sweep; identical to the run without the noise option)
+################ noise 0 m
+6 streams, 528 events with something moving
+part_poses           373  70.6%
+repair_who           478  90.5%
+infer                477  90.3%
+told_on_touch        483  91.5%
+told                 518  98.1%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses             105  [58, 156]
+infer - repair_who                   -1  [-16, 9]
+told_on_touch - infer                 6  [0, 16]
+told - told_on_touch                 35  [18, 53]
+repair_who: edits 38, false 7, found 31/39
+infer: edits 33, false 1, found 32/39
+################ noise 0.005 m
+6 streams, 534 events with something moving
+part_poses           370  69.3%
+repair_who           462  86.5%
+infer                480  89.9%
+told_on_touch        481  90.1%
+told                 506  94.8%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses              92  [37, 150]
+infer - repair_who                   18  [6, 32]
+told_on_touch - infer                 1  [0, 3]
+told - told_on_touch                 25  [6, 42]
+repair_who: edits 58, false 26, found 32/39
+infer: edits 36, false 3, found 33/39
+################ noise 0.01 m
+6 streams, 540 events with something moving
+part_poses           368  68.1%
+repair_who           441  81.7%
+infer                452  83.7%
+told_on_touch        469  86.9%
+told                 501  92.8%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses              73  [18, 130]
+infer - repair_who                   11  [-1, 19]
+told_on_touch - infer                17  [8, 27]
+told - told_on_touch                 32  [19, 45]
+repair_who: edits 61, false 29, found 31/39
+infer: edits 44, false 12, found 31/39
+################ noise 0.02 m
+6 streams, 545 events with something moving
+part_poses           363  66.6%
+repair_who           425  78.0%
+infer                421  77.2%
+told_on_touch        453  83.1%
+told                 488  89.5%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses              62  [18, 110]
+infer - repair_who                   -4  [-10, 1]
+told_on_touch - infer                32  [12, 54]
+told - told_on_touch                 35  [9, 61]
+repair_who: edits 56, false 26, found 30/39
+infer: edits 47, false 18, found 28/39
+################ noise 0.03 m
+6 streams, 545 events with something moving
+part_poses           345  63.3%
+repair_who           396  72.7%
+infer                387  71.0%
+told_on_touch        412  75.6%
+told                 451  82.8%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses              51  [17, 92]
+infer - repair_who                   -9  [-21, 1]
+told_on_touch - infer                25  [12, 41]
+told - told_on_touch                 39  [9, 69]
+repair_who: edits 44, false 20, found 24/39
+infer: edits 51, false 25, found 25/39
+
+#### first sweep, with the moved threshold wrongly set to 12 sigma (kept for the record)
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+################ noise 0 m
+6 streams, 528 events with something moving
+part_poses           373  70.6%
+repair_who           478  90.5%
+infer                477  90.3%
+told_on_touch        483  91.5%
+told                 518  98.1%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses             105  [58, 156]
+infer - repair_who                   -1  [-16, 9]
+told_on_touch - infer                 6  [0, 16]
+told - told_on_touch                 35  [18, 53]
+repair_who: edits 38, false 7, found 31/39
+infer: edits 33, false 1, found 32/39
+################ noise 0.005 m
+6 streams, 535 events with something moving
+part_poses           371  69.3%
+repair_who           463  86.5%
+infer                472  88.2%
+told_on_touch        482  90.1%
+told                 507  94.8%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses              92  [39, 148]
+infer - repair_who                    9  [-1, 23]
+told_on_touch - infer                10  [5, 15]
+told - told_on_touch                 25  [6, 42]
+repair_who: edits 49, false 18, found 31/39
+infer: edits 34, false 2, found 32/39
+################ noise 0.01 m
+6 streams, 539 events with something moving
+part_poses           367  68.1%
+repair_who           442  82.0%
+infer                449  83.3%
+told_on_touch        468  86.8%
+told                 500  92.8%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses              75  [28, 128]
+infer - repair_who                    7  [1, 14]
+told_on_touch - infer                19  [10, 29]
+told - told_on_touch                 32  [19, 45]
+repair_who: edits 45, false 14, found 30/39
+infer: edits 35, false 6, found 28/39
+################ noise 0.02 m
+6 streams, 543 events with something moving
+part_poses           361  66.5%
+repair_who           401  73.8%
+infer                383  70.5%
+told_on_touch        451  83.1%
+told                 486  89.5%
+difference between neighbouring rows, events (95% interval over streams):
+repair_who - part_poses              40  [20, 60]
+infer - repair_who                  -18  [-34, -6]
+told_on_touch - infer                68  [37, 102]
+told - told_on_touch                 35  [9, 61]
+repair_who: edits 23, false 4, found 19/39
+infer: edits 16, false 1, found 15/39
+
+#### averaging the observations of things that did not move (--steady), against the same streams and the same noise without it
+################ noise 0.01 m, averaged
+6 streams, 540 events with something moving
+part_poses           373  69.1%
+infer                456  84.4%
+told_on_touch        472  87.4%
+told                 512  94.8%
+################ noise 0.01 m, not averaged (same rows)
+6 streams, 540 events with something moving
+part_poses           368  68.1%
+infer                452  83.7%
+told_on_touch        469  86.9%
+told                 501  92.8%
+################ noise 0.02 m, averaged
+6 streams, 541 events with something moving
+part_poses           372  68.8%
+infer                436  80.6%
+told_on_touch        473  87.4%
+told                 502  92.8%
+################ noise 0.02 m, not averaged (same rows)
+6 streams, 541 events with something moving
+part_poses           359  66.4%
+infer                417  77.1%
+told_on_touch        449  83.0%
+told                 484  89.5%
+################ noise 0.03 m, averaged
+6 streams, 540 events with something moving
+part_poses           361  66.9%
+infer                407  75.4%
+told_on_touch        457  84.6%
+told                 492  91.1%
+################ noise 0.03 m, not averaged (same rows)
+6 streams, 542 events with something moving
+part_poses           342  63.1%
+infer                384  70.8%
+told_on_touch        409  75.5%
+told                 448  82.7%

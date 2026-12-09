@@ -1,0 +1,75 @@
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed1/few: 3 changes, 67 of 100 events with something moving
+part_poses             58   42      -     -     -  false           7.828
+infer                  60   46      3     0   3/3  true            6.589
+told_on_touch          63   49      -     -     -  true            6.582
+told                   65   54      -     -     -  true            6.504
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed2/few: 3 changes, 76 of 100 events with something moving
+part_poses             62   37      -     -     -  false           8.716
+infer                  65   39      3     0   3/3  true            9.464
+told_on_touch          65   39      -     -     -  true            9.431
+told                   67   43      -     -     -  true            12.073
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed3/few: 3 changes, 72 of 100 events with something moving
+part_poses             62   41      -     -     -  false           9.486
+infer                  67   44      2     0   2/3  false           7.909
+told_on_touch          67   44      -     -     -  false           7.889
+told                   68   50      -     -     -  true            7.935
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed4/few: 3 changes, 64 of 100 events with something moving
+part_poses             60   42      -     -     -  false           7.808
+infer                  62   44      1     0   1/3  false           7.509
+told_on_touch          61   43      -     -     -  false           8.418
+told                   63   44      -     -     -  true            12.406
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed5/few: 3 changes, 75 of 100 events with something moving
+part_poses             62   42      -     -     -  false           7.88
+infer                  66   49      3     0   3/3  true            7.613
+told_on_touch          67   50      -     -     -  true            7.477
+told                   69   49      -     -     -  true            7.277
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed1/many: 10 changes, 78 of 100 events with something moving
+part_poses             62   38      -     -     -  false           8.03
+infer                  67   43      4     0  4/10  false           9.291
+told_on_touch          68   47      -     -     -  false           11.97
+told                   76   55      -     -     -  true            13.246
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed2/many: 10 changes, 75 of 100 events with something moving
+part_poses             41   30      -     -     -  false           10.007
+infer                  60   46      8     0  8/10  false           7.082
+told_on_touch          65   51      -     -     -  true            6.652
+told                   73   60      -     -     -  true            6.197
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed3/many: 10 changes, 75 of 100 events with something moving
+part_poses             54   41      -     -     -  false           9.307
+infer                  63   48      7     0  7/10  false           8.248
+told_on_touch          65   49      -     -     -  false           8.139
+told                   73   53      -     -     -  true            8.9
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed4/many: 10 changes, 66 of 100 events with something moving
+part_poses             42   29      -     -     -  false           8.438
+infer                  56   41      8     0  8/10  false           7.563
+told_on_touch          57   41      -     -     -  false           7.761
+told                   65   53      -     -     -  true            9.624
+
+== work/world-maintenance/20261205-next-experiments/touch/kernel/seed5/many: 10 changes, 79 of 100 events with something moving
+part_poses             47   26      -     -     -  false           10.557
+infer                  54   34      9     2  7/10  false           11.973
+told_on_touch          65   40      -     -     -  false           10.98
+told                   75   44      -     -     -  true            12.457
+
+== work/world-maintenance/20261205-next-experiments/touch/isaac/seed1/few: 3 changes, 67 of 100 events with something moving
+part_poses             52   27      -     -     -  false           8.645
+infer                  53   30     12     9   3/3  false           7.292
+told_on_touch          59   32      -     -     -  true            7.289
+told                   60   36      -     -     -  true            6.875
+
+== work/world-maintenance/20261205-next-experiments/touch/isaac/seed1/many: 10 changes, 80 of 100 events with something moving
+part_poses             56   35      -     -     -  false           8.031
+infer                  60   37      5     2  3/10  false           9.426
+told_on_touch          70   46      -     -     -  false           11.615
+told                   71   39      -     -     -  true            15.084

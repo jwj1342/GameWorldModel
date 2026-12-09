@@ -1,0 +1,663 @@
+# 位姿从深度图配出来（harness/depth_track.mjs），六条开发流（种子 6、7、8），同一个引擎，一台相机，--depth rays
+
+## 第一版：整个副本照一张图来比，160x120，只解水平平移和绕竖直轴的转角
+6 streams, 559 events with something moving
+part_poses           297  53.1%
+infer                316  56.5%
+told_on_sight        359  64.2%
+told_on_touch        370  66.2%
+told                 395  70.7%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   19  [6, 31]
+told_on_sight - infer                43  [18, 68]
+told_on_touch - told_on_sight        11  [-8, 27]
+told - told_on_touch                 25  [4, 47]
+infer: edits 12, false 2, found 10/39
+told, mean error in the last tenth of each stream (cm): 13.3 69.5 59.5 56.6 30.8 5.5 
+seconds per row: 77 76 77 76 77
+
+## 修掉「把被挡住当成挪了」之后，仍然 160x120、三个自由度（作业 2859561）
+6 streams, 542 events with something moving
+part_poses           343  63.3%
+infer                359  66.2%
+told_on_sight        370  68.3%
+told_on_touch        415  76.6%
+told                 455  83.9%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   16  [5, 28]
+told_on_sight - infer                11  [-8, 30]
+told_on_touch - told_on_sight        45  [32, 64]
+told - told_on_touch                 40  [10, 76]
+infer: edits 11, false 0, found 11/39
+told, mean error in the last tenth of each stream (cm): 2 10.1 2.9 2.6 2 1.5 
+seconds per row: 76 74 74 74 73
+
+### 这一版被告知真相那一行跟丢了什么（scripts/probes/track_loss.mjs 的第一版输出）
+depth_rays/seed6/few (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 0.3 2.6 5.1 5.4
+  still off by more than 5 cm at the end: 6 of 31 objects
+    piano_bench: 47.6 cm, since event 46 (carry piano_bench#0)
+    bowl: 25.2 cm, since event 39 (push coffee_table#0)
+    slipper_left: 22.8 cm, since event 55 (push armchair#0)
+    carafe: 22.1 cm, since event 47 (carry carafe#0)
+    tv: 18.2 cm, since event 78 (push speaker_right#0)
+    footstool: 15.1 cm, since event 91 (push tv#0)
+  pose corrections: 85 in all; most corrected: subwoofer 22 (largest 10.3 cm), footstool 15 (largest 7.4 cm), speaker_left 13 (largest 22 cm), coffee_table 10 (largest 8.6 cm), tv 10 (largest 5 cm), armchair 6 (largest 13.3 cm), piano_bench 5 (largest 5.6 cm), plant 1 (largest 1.5 cm)
+depth_rays/seed7/few (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 0.7 4.3 8.2 9.3
+  still off by more than 5 cm at the end: 9 of 31 objects
+    tv: 102.8 cm, since event 51 (carry subwoofer#0)
+    carafe: 51.1 cm, since event 52 (push subwoofer#0)
+    speaker_left: 44.1 cm, since event 29 (carry subwoofer#0)
+    subwoofer: 35.6 cm, since event 55 (carry subwoofer#0)
+    slipper_right: 24.2 cm, since event 61 (carry slipper_right#0)
+    coffee_table: 10.3 cm, since event 56 (push coffee_table#0)
+    bowl: 10.2 cm, since event 85 (push speaker_left#0)
+    wine_glass: 9.4 cm, since event 99 (shove wine_glass#0)
+    slipper_left: 7.3 cm, since event 93 (push tv#0)
+  pose corrections: 40 in all; most corrected: subwoofer 15 (largest 18.5 cm), tv 12 (largest 4.5 cm), plant 7 (largest 4.2 cm), footstool 6 (largest 5 cm)
+depth_rays/seed8/few (told, 100 events)
+  mean error by fifth of the stream (cm): 1.4 5.2 5.7 5.8 5.5
+  still off by more than 5 cm at the end: 6 of 31 objects
+    carafe: 85.5 cm, since event 13 (push coffee_table#0)
+    piano_bench: 30.1 cm, since event 29 (push plant#0)
+    coffee_table: 18.2 cm, since event 13 (push coffee_table#0)
+    bowl: 14.3 cm, since event 13 (push coffee_table#0)
+    slipper_right: 9.5 cm, since event 61 (push subwoofer#0)
+    subwoofer: 7.9 cm, since event 78 (push subwoofer#0)
+  pose corrections: 74 in all; most corrected: piano_bench 48 (largest 12.6 cm), armchair 8 (largest 2.3 cm), speaker_right 7 (largest 2.4 cm), plant 4 (largest 1.5 cm), footstool 4 (largest 2.6 cm), piano 3 (largest 6.2 cm)
+depth_rays/seed6/many (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 2 8.5 17.9 19.5
+  still off by more than 5 cm at the end: 14 of 31 objects
+    speaker_right: 132 cm, since event 53 (push tv_stand#0)
+    coffee_table: 104.1 cm, since event 34 (carry wine_glass#0)
+    tv_stand: 93.7 cm, since event 55 (push speaker_left#0)
+    tv: 44.9 cm, since event 38 (push tv#0)
+    slipper_right: 38.8 cm, since event 67 (push subwoofer#0)
+    subwoofer: 37 cm, since event 62 (carry subwoofer#0)
+    bowl: 31.6 cm, since event 27 (carry coffee_table#0)
+    slipper_left: 25.7 cm, since event 67 (push subwoofer#0)
+    wine_glass: 22.3 cm, since event 34 (carry wine_glass#0)
+    fireplace: 21.2 cm, since event 63 (shove slipper_left#0)
+    carafe: 18.1 cm, since event 41 (shove tv_stand#0)
+    speaker_left: 14.4 cm, since event 98 (push speaker_left#0)
+  pose corrections: 258 in all; most corrected: speaker_right 104 (largest 9.1 cm), rug_dark 50 (largest 4.4 cm), coffee_table 36 (largest 10.3 cm), tv 27 (largest 21 cm), armchair 20 (largest 8.9 cm), footstool 9 (largest 10.7 cm), tv_stand 6 (largest 8.8 cm), subwoofer 4 (largest 6.1 cm)
+depth_rays/seed7/many (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 0.9 2.1 2.8 4
+  still off by more than 5 cm at the end: 6 of 31 objects
+    tv_stand: 43.7 cm, since event 31 (carry piano_bench#0)
+    tv: 23.8 cm, since event 36 (push tv_stand#0)
+    subwoofer: 15.5 cm, since event 86 (push subwoofer#0)
+    fireplace: 9.9 cm, since event 61 (push cardboard_boxes#0)
+    carafe: 9.7 cm, since event 40 (shove carafe#0)
+    speaker_left: 6.9 cm, since event 72 (push subwoofer#0)
+  pose corrections: 81 in all; most corrected: speaker_right 24 (largest 11.5 cm), fireplace 20 (largest 2.6 cm), coffee_table 17 (largest 7.7 cm), plant 10 (largest 3.5 cm), tv_stand 6 (largest 1.9 cm), subwoofer 3 (largest 1.4 cm), speaker_left 1 (largest 1.4 cm)
+depth_rays/seed8/many (told, 100 events)
+  mean error by fifth of the stream (cm): 1.4 3.4 3.6 4.8 4.5
+  still off by more than 5 cm at the end: 4 of 31 objects
+    carafe: 80.1 cm, since event 13 (push coffee_table#0)
+    coffee_table: 25.9 cm, since event 13 (push coffee_table#0)
+    bowl: 8.2 cm, since event 13 (push coffee_table#0)
+    wine_glass: 7.3 cm, since event 70 (push sofa#0)
+  pose corrections: 48 in all; most corrected: tv 20 (largest 4.2 cm), coffee_table 20 (largest 7.5 cm), sofa 2 (largest 1.7 cm), footstool 2 (largest 3 cm), tv_stand 2 (largest 2.2 cm), subwoofer 1 (largest 1.1 cm), armchair 1 (largest 1.3 cm)
+
+## 640x480，前后像素不重叠时整体搬过去，仍然三个自由度（作业 2859633）
+6 streams, 558 events with something moving
+part_poses           345  61.8%
+infer                354  63.4%
+told_on_sight        378  67.7%
+told_on_touch        382  68.5%
+told                 434  77.8%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                    9  [-48, 62]
+told_on_sight - infer                24  [-6, 55]
+told_on_touch - told_on_sight         4  [-55, 61]
+told - told_on_touch                 52  [-5, 150]
+infer: edits 20, false 4, found 15/39
+told, mean error in the last tenth of each stream (cm): 8.3 1.7 2.6 819402.9 3.7 5.4 
+seconds per row: 256 246 243 240 238
+
+### 这一版跟丢的物体，在跟丢的那一步副本和现实差在哪
+depth_rays_fine/seed6/few (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 0.2 2.1 7.8 21.4
+  still off by more than 5 cm at the end: 9 of 31 objects
+    slipper_right: 199.6 cm, since event 55 (push armchair#0); at that event reality moved it 1.6 cm and tilted it 1 deg, the copy was off by 13.7 cm sideways, -10.9 cm in height, 90 deg in tilt
+    speaker_right: 106.8 cm, since event 75 (push plant#0); at that event reality moved it 6.6 cm and tilted it 4 deg, the copy was off by 232.1 cm sideways, -96.5 cm in height, 148 deg in tilt
+    speaker_left: 81.4 cm, since event 79 (push carafe#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 10.1 cm sideways, -8.5 cm in height, 39 deg in tilt
+    footstool: 73 cm, since event 65 (carry footstool#0); at that event reality moved it 0.4 cm and tilted it 0 deg, the copy was off by 3.2 cm sideways, -12.9 cm in height, 15 deg in tilt
+    tv: 72.4 cm, since event 67 (push armchair#0); at that event reality moved it 2.5 cm and tilted it 2 deg, the copy was off by 3 cm sideways, 4.4 cm in height, 0 deg in tilt
+    piano_bench: 47.4 cm, since event 46 (carry piano_bench#0); at that event reality moved it 22.1 cm and tilted it 95 deg, the copy was off by 21.2 cm sideways, -13 cm in height, 94 deg in tilt
+    carafe: 17.8 cm, since event 47 (carry carafe#0); at that event reality moved it 17.6 cm and tilted it 90 deg, the copy was off by 11.8 cm sideways, -2.5 cm in height, 90 deg in tilt
+    subwoofer: 15.5 cm, since event 85 (push tv#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 79.8 cm sideways, -39.3 cm in height, 70 deg in tilt
+    slipper_left: 11.4 cm, since event 73 (push slipper_left#0); at that event reality moved it 1.3 cm and tilted it 0 deg, the copy was off by 18.1 cm sideways, 0 cm in height, 0 deg in tilt
+  pose corrections: 681 in all; most corrected: footstool 151 (largest 86.5 cm), tv 148 (largest 100.8 cm), speaker_right 105 (largest 230.5 cm), speaker_left 94 (largest 57.1 cm), subwoofer 93 (largest 126.2 cm), plant 27 (largest 4.8 cm), carafe 16 (largest 5.6 cm), coffee_table 9 (largest 7.2 cm)
+depth_rays_fine/seed7/few (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 0.5 3 6.1 7.2
+  still off by more than 5 cm at the end: 8 of 31 objects
+    tv: 66.5 cm, since event 51 (carry subwoofer#0); at that event reality moved it 21.6 cm and tilted it 85 deg, the copy was off by 20.8 cm sideways, -6 cm in height, 85 deg in tilt
+    speaker_left: 56.3 cm, since event 29 (carry subwoofer#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 13.5 cm sideways, 1.7 cm in height, 7 deg in tilt
+    carafe: 32.8 cm, since event 52 (push subwoofer#0); at that event reality moved it 10.8 cm and tilted it 88 deg, the copy was off by 12.2 cm sideways, -1.4 cm in height, 67 deg in tilt
+    bowl: 14.3 cm, since event 52 (push subwoofer#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 7.7 cm sideways, 1.1 cm in height, 4 deg in tilt
+    coffee_table: 14 cm, since event 56 (push coffee_table#0); at that event reality moved it 2.5 cm and tilted it 8 deg, the copy was off by 3.8 cm sideways, 3.6 cm in height, 9 deg in tilt
+    subwoofer: 10.6 cm, since event 77 (carry bowl#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 19.1 cm sideways, -6.9 cm in height, 11 deg in tilt
+    rug_dark: 10 cm, since event 76 (push piano_bench#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 8.6 cm sideways, 0 cm in height, 0 deg in tilt
+    slipper_right: 9.1 cm, since event 61 (carry slipper_right#0); at that event reality moved it 37.6 cm and tilted it 9 deg, the copy was off by 1.4 cm sideways, 22.6 cm in height, 9 deg in tilt
+  pose corrections: 452 in all; most corrected: speaker_left 179 (largest 14.7 cm), subwoofer 101 (largest 36.7 cm), tv 101 (largest 62.5 cm), bowl 20 (largest 32.7 cm), coffee_table 14 (largest 6.8 cm), armchair 9 (largest 1.6 cm), slipper_left 6 (largest 4.8 cm), slipper_right 6 (largest 9.3 cm)
+depth_rays_fine/seed8/few (told, 100 events)
+  mean error by fifth of the stream (cm): 0.7 2 3.4 3.7 4.2
+  still off by more than 5 cm at the end: 8 of 31 objects
+    carafe: 48.5 cm, since event 13 (push coffee_table#0); at that event reality moved it 23 cm and tilted it 65 deg, the copy was off by 42.3 cm sideways, -0.8 cm in height, 64 deg in tilt
+    plant: 28.9 cm, since event 56 (push plant#0); at that event reality moved it 10.7 cm and tilted it 2 deg, the copy was off by 9 cm sideways, -0.4 cm in height, 2 deg in tilt
+    coffee_table: 24.7 cm, since event 13 (push coffee_table#0); at that event reality moved it 8 cm and tilted it 14 deg, the copy was off by 28.3 cm sideways, -1.1 cm in height, 14 deg in tilt
+    subwoofer: 9.7 cm, since event 64 (carry armchair_cushion#0); at that event reality moved it 11.1 cm and tilted it 2 deg, the copy was off by 5.9 cm sideways, 0.4 cm in height, 4 deg in tilt
+    slipper_right: 8.1 cm, since event 61 (push subwoofer#0); at that event reality moved it 2.6 cm and tilted it 1 deg, the copy was off by 6 cm sideways, -0.1 cm in height, 0 deg in tilt
+    speaker_right: 8 cm, since event 89 (push speaker_right#0); at that event reality moved it 11.3 cm and tilted it 1 deg, the copy was off by 11.6 cm sideways, 0.2 cm in height, 0 deg in tilt
+    slipper_left: 6.2 cm, since event 66 (push slipper_left#0); at that event reality moved it 10.7 cm and tilted it 0 deg, the copy was off by 6.2 cm sideways, 0 cm in height, 0 deg in tilt
+    piano_bench: 5.9 cm, since event 91 (shove piano_bench#0); at that event reality moved it 26.2 cm and tilted it 2 deg, the copy was off by 8.6 cm sideways, -0.3 cm in height, 5 deg in tilt
+  pose corrections: 221 in all; most corrected: speaker_right 50 (largest 8.4 cm), coffee_table 34 (largest 12.3 cm), piano_bench 34 (largest 9.3 cm), plant 34 (largest 4.6 cm), bowl 29 (largest 51.7 cm), carafe 23 (largest 45.4 cm), footstool 7 (largest 7.9 cm), armchair 6 (largest 3.5 cm)
+depth_rays_fine/seed6/many (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 0.2 0.4 2.1 4.1
+  still off by more than 5 cm at the end: 5 of 31 objects
+    tv: 42.2 cm, since event 62 (carry subwoofer#0); at that event reality moved it 2.8 cm and tilted it 2 deg, the copy was off by 0.9 cm sideways, -5.6 cm in height, 14 deg in tilt
+    slipper_right: 23.5 cm, since event 73 (carry slipper_right#0); at that event reality moved it 18.6 cm and tilted it 8 deg, the copy was off by 1.7 cm sideways, 2.5 cm in height, 83 deg in tilt
+    tv_stand: 16.5 cm, since event 87 (push door#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 0.4 cm sideways, -2.1 cm in height, 9 deg in tilt
+    slipper_left: 15.8 cm, since event 76 (shove alcove_shelves#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 6.7 cm sideways, 0 cm in height, 0 deg in tilt
+    piano_bench: 7.6 cm, since event 82 (push piano_bench#0); at that event reality moved it 12.6 cm and tilted it 3 deg, the copy was off by 3.3 cm sideways, 0.1 cm in height, 8 deg in tilt
+  pose corrections: 326 in all; most corrected: subwoofer 110 (largest 7.1 cm), tv 75 (largest 6 cm), coffee_table 57 (largest 10 cm), tv_stand 37 (largest 6.6 cm), armchair 15 (largest 6 cm), speaker_right 7 (largest 32.1 cm), rug_light 6 (largest 2.2 cm), piano_bench 5 (largest 6.3 cm)
+depth_rays_fine/seed7/many (told, 100 events)
+  mean error by fifth of the stream (cm): 0.2 1.3 19861.7 429812.7 983003.2
+  still off by more than 5 cm at the end: 13 of 31 objects
+    tv: 19863531 cm, since event 31 (carry piano_bench#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 13.9 cm sideways, -0.8 cm in height, 2 deg in tilt
+    fireplace: 18628012.9 cm, since event 35 (push slipper_left#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 11.7 cm sideways, -1.6 cm in height, 3 deg in tilt
+    door: 141.4 cm, since event 48 (carry slipper_right#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 18.9 cm sideways, 5.8 cm in height, 22 deg in tilt
+    speaker_right: 140.3 cm, since event 42 (push speaker_right#0); at that event reality moved it 4.8 cm and tilted it 0 deg, the copy was off by 70.6 cm sideways, -75.7 cm in height, 135 deg in tilt
+    plant: 109.9 cm, since event 43 (push piano#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 23.1 cm sideways, -30 cm in height, 87 deg in tilt
+    speaker_left: 80.8 cm, since event 50 (push footstool#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 34.1 cm sideways, -15.2 cm in height, 50 deg in tilt
+    piano: 80.6 cm, since event 64 (push cardboard_boxes#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 23 cm sideways, 0 cm in height, 0 deg in tilt
+    footstool: 61 cm, since event 50 (push footstool#0); at that event reality moved it 20.1 cm and tilted it 0 deg, the copy was off by 18.1 cm sideways, 0.1 cm in height, 0 deg in tilt
+    subwoofer: 54.1 cm, since event 76 (push sofa#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 9.6 cm sideways, 1.2 cm in height, 90 deg in tilt
+    tv_stand: 50.1 cm, since event 35 (push slipper_left#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 12.6 cm sideways, -2.1 cm in height, 1 deg in tilt
+    wine_glass: 11.8 cm, since event 46 (shove alcove_shelves#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 19.2 cm sideways, -0.2 cm in height, 1 deg in tilt
+    coffee_table: 11.1 cm, since event 46 (shove alcove_shelves#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 19.2 cm sideways, -0.1 cm in height, 1 deg in tilt
+  pose corrections: 873 in all; most corrected: tv_stand 226 (largest 174 cm), plant 110 (largest 95.9 cm), tv 96 (largest 236.1 cm), speaker_right 76 (largest 176.6 cm), door 61 (largest 189.2 cm), fireplace 60 (largest 229.8 cm), piano 53 (largest 23.1 cm), subwoofer 47 (largest 16.1 cm)
+depth_rays_fine/seed8/many (told, 100 events)
+  mean error by fifth of the stream (cm): 0.7 6.9 9.7 12.4 12.9
+  still off by more than 5 cm at the end: 10 of 31 objects
+    speaker_left: 76.5 cm, since event 22 (push door#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 52.8 cm sideways, -0.2 cm in height, 1 deg in tilt
+    tv_stand: 69.1 cm, since event 59 (push speaker_left#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 2.3 cm sideways, -1.3 cm in height, 4 deg in tilt
+    tv: 68.4 cm, since event 19 (push speaker_right#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 15.7 cm sideways, -0.1 cm in height, 2 deg in tilt
+    bowl: 54.9 cm, since event 54 (carry bowl#0); at that event reality moved it 31.5 cm and tilted it 8 deg, the copy was off by 4.4 cm sideways, 3.6 cm in height, 48 deg in tilt
+    coffee_table: 43.9 cm, since event 13 (push coffee_table#0); at that event reality moved it 8 cm and tilted it 14 deg, the copy was off by 28.3 cm sideways, -1.1 cm in height, 14 deg in tilt
+    slipper_right: 37.8 cm, since event 25 (push tv_stand#0); at that event reality moved it 7.9 cm and tilted it 1 deg, the copy was off by 7.1 cm sideways, -0.2 cm in height, 0 deg in tilt
+    subwoofer: 25.6 cm, since event 24 (push tv_stand#0); at that event reality moved it 1.1 cm and tilted it 2 deg, the copy was off by 24.1 cm sideways, -2.3 cm in height, 49 deg in tilt
+    footstool: 13.5 cm, since event 92 (push slipper_right#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 6.8 cm sideways, 0 cm in height, 0 deg in tilt
+    slipper_left: 13.1 cm, since event 38 (push coffee_table#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 10.9 cm sideways, 0.1 cm in height, 0 deg in tilt
+    carafe: 8.5 cm, since event 52 (push sofa#0); at that event reality moved it 20 cm and tilted it 0 deg, the copy was off by 5.3 cm sideways, 0 cm in height, 26 deg in tilt
+  pose corrections: 1102 in all; most corrected: coffee_table 261 (largest 51.9 cm), speaker_left 204 (largest 105.3 cm), tv 201 (largest 61.8 cm), subwoofer 149 (largest 17.6 cm), tv_stand 149 (largest 62.4 cm), bowl 74 (largest 51.7 cm), footstool 32 (largest 4 cm), carafe 13 (largest 45.4 cm)
+
+## 每个物体单独配、解完整的位姿、对不上时换起点（作业 2860271）
+### 小场景上桌子歪多少度还跟得上（scripts/probes/track_toppled.mjs），每格是桌子各部件离现实最远的那个
+tilted 10 deg: about x: 0.1 cm; about z: 0.1 cm
+tilted 20 deg: about x: 0.0 cm; about z: 0.0 cm
+tilted 30 deg: about x: 0.1 cm; about z: 0.3 cm
+tilted 45 deg: about x: 0.1 cm; about z: 0.7 cm
+tilted 60 deg: about x: 1.9 cm; about z: 0.0 cm
+tilted 70 deg: about x: 0.9 cm; about z: 0.0 cm
+tilted 80 deg: about x: 0.1 cm; about z: 0.1 cm
+tilted 90 deg: about x: 0.0 cm; about z: 1.2 cm
+tilted 120 deg: about x: 0.3 cm; about z: 3.7 cm
+tilted 150 deg: about x: 102.4 cm (not matched) (not moved); about z: 115.0 cm (not matched) (not moved)
+tilted 180 deg: about x: 0.2 cm; about z: 125.3 cm
+
+6 streams, 534 events with something moving
+part_poses           372  69.7%
+infer                442  82.8%
+told_on_sight        450  84.3%
+told_on_touch        480  89.9%
+told                 514  96.3%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   70  [19, 128]
+told_on_sight - infer                 8  [-3, 27]
+told_on_touch - told_on_sight        30  [18, 44]
+told - told_on_touch                 34  [14, 53]
+infer: edits 30, false 5, found 25/39
+told, mean error in the last tenth of each stream (cm): 0.6 0.4 0.3 0.4 0.6 0.3 
+seconds per row: 88 97 88 84 89
+
+每条流按「谁动了」预测对的事件数（全部 100 个事件）：
+seed6/few: part_poses 83, infer 82, told_on_touch 95, told_on_sight 91, told 95
+seed6/many: part_poses 72, infer 85, told_on_touch 86, told_on_sight 84, told 94
+seed7/few: part_poses 86, infer 87, told_on_touch 93, told_on_sight 87, told 95
+seed7/many: part_poses 60, infer 79, told_on_touch 89, told_on_sight 79, told 99
+seed8/few: part_poses 84, infer 90, told_on_touch 96, told_on_sight 90, told 99
+seed8/many: part_poses 53, infer 85, told_on_touch 87, told_on_sight 85, told 98
+
+## 同上，只改一处：配准出来的位姿不再当成有 1 厘米噪声（--depth-sigma 0，作业 2860506）
+6 streams, 532 events with something moving
+part_poses           370  69.5%
+infer                442  83.1%
+told_on_sight        452  85.0%
+told_on_touch        478  89.8%
+told                 512  96.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   72  [20, 131]
+told_on_sight - infer                10  [-4, 31]
+told_on_touch - told_on_sight        26  [13, 40]
+told - told_on_touch                 34  [14, 53]
+infer: edits 30, false 5, found 25/39
+told, mean error in the last tenth of each stream (cm): 0.6 0.4 0.3 0.4 0.6 0.3 
+seconds per row: 89 97 88 88 88
+
+## 留出集第三轮之后改过的配准，在开发数据上
+
+### 推倒探针（scripts/probes/track_toppled.mjs）：小场景的桌子和高瘦箱子，房间里的六样东西，各朝八个方向推倒
+#### 第三轮用的版本加上「先抬到地板上面」「八个倒下方向」
+table tipped over towards each heading:
+  0: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 137 cm)
+  45: 120.1 cm part by part, centre off by 57.5 cm (reality: tilted 88 deg, moved 47 cm; not matched)
+  90: 125.3 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 163 cm)
+  135: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 88 deg, moved 44 cm)
+  180: 0.1 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 137 cm)
+  225: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 88 deg, moved 45 cm)
+  270: 125.3 cm part by part, centre off by 0.1 cm (reality: tilted 180 deg, moved 163 cm)
+  315: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 88 deg, moved 45 cm)
+tower tipped over towards each heading:
+  0: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 90 deg, moved 48 cm)
+  45: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 90 deg, moved 47 cm)
+  90: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 48 cm)
+  135: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 47 cm)
+  180: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 90 deg, moved 48 cm)
+  225: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 52 cm)
+  270: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 52 cm)
+  315: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 46 cm)
+centre within 5 cm of reality: 15 of 16
+plant tipped over towards each heading:
+  0: 93.6 cm part by part, centre off by 44.7 cm (reality: tilted 96 deg, moved 32 cm; not matched)
+  45: 97.4 cm part by part, centre off by 45.9 cm (reality: tilted 103 deg, moved 31 cm; not matched)
+  90: 139.0 cm part by part, centre off by 94.0 cm (reality: tilted 84 deg, moved 88 cm; not matched)
+  135: 139.2 cm part by part, centre off by 87.4 cm (reality: tilted 111 deg, moved 77 cm; not matched)
+  180: 130.1 cm part by part, centre off by 83.3 cm (reality: tilted 96 deg, moved 74 cm; not matched)
+  225: 44.7 cm part by part, centre off by 13.5 cm (reality: tilted 35 deg, moved 16 cm; not matched)
+  270: 62.1 cm part by part, centre off by 18.9 cm (reality: tilted 52 deg, moved 21 cm; not matched)
+  315: 118.2 cm part by part, centre off by 72.7 cm (reality: tilted 96 deg, moved 63 cm; not matched)
+speaker_right tipped over towards each heading:
+  0: 81.4 cm part by part, centre off by 58.8 cm (reality: tilted 64 deg, moved 55 cm; not matched)
+  45: 132.8 cm part by part, centre off by 80.1 cm (reality: tilted 116 deg, moved 70 cm; not matched)
+  90: 1.5 cm part by part, centre off by 0.6 cm (reality: tilted 93 deg, moved 89 cm)
+  135: 142.6 cm part by part, centre off by 82.2 cm (reality: tilted 92 deg, moved 70 cm; not matched)
+  180: 106.2 cm part by part, centre off by 48.4 cm (reality: tilted 118 deg, moved 38 cm; not matched)
+  225: 1.7 cm part by part, centre off by 0.3 cm (reality: tilted 116 deg, moved 167 cm)
+  270: 120.1 cm part by part, centre off by 41.1 cm (reality: tilted 88 deg, moved 51 cm; not matched)
+  315: 37.9 cm part by part, centre off by 6.5 cm (reality: tilted 92 deg, moved 90 cm)
+piano_bench tipped over towards each heading:
+  0: 31.8 cm part by part, centre off by 12.5 cm (reality: tilted 84 deg, moved 13 cm; not matched)
+  45: 45.4 cm part by part, centre off by 23.4 cm (reality: tilted 118 deg, moved 24 cm; not matched)
+  90: 59.6 cm part by part, centre off by 21.1 cm (reality: tilted 84 deg, moved 21 cm; not matched)
+  135: 115.9 cm part by part, centre off by 67.4 cm (reality: tilted 180 deg, moved 67 cm; not matched)
+  180: 39.2 cm part by part, centre off by 20.0 cm (reality: tilted 85 deg, moved 20 cm; not matched)
+  225: 78.7 cm part by part, centre off by 50.3 cm (reality: tilted 180 deg, moved 50 cm; not matched)
+  270: 52.5 cm part by part, centre off by 0.4 cm (reality: tilted 153 deg, moved 61 cm)
+  315: 119.1 cm part by part, centre off by 70.8 cm (reality: tilted 179 deg, moved 71 cm; not matched)
+tv tipped over towards each heading:
+  0: 41.1 cm part by part, centre off by 27.0 cm (reality: tilted 60 deg, moved 6 cm; not matched)
+  45: 77.2 cm part by part, centre off by 42.1 cm (reality: tilted 128 deg, moved 73 cm; not matched)
+  90: 2.9 cm part by part, centre off by 1.5 cm (reality: tilted 122 deg, moved 68 cm)
+  135: 31.5 cm part by part, centre off by 20.1 cm (reality: tilted 50 deg, moved 9 cm; not matched)
+  180: 78.1 cm part by part, centre off by 49.6 cm (reality: tilted 59 deg, moved 7 cm)
+  225: 35.2 cm part by part, centre off by 24.2 cm (reality: tilted 47 deg, moved 9 cm; not matched)
+  270: 0.2 cm part by part, centre off by 0.1 cm (reality: tilted 83 deg, moved 28 cm)
+  315: 34.6 cm part by part, centre off by 24.1 cm (reality: tilted 45 deg, moved 10 cm; not matched)
+armchair_cushion tipped over towards each heading:
+  0: 16.6 cm part by part, centre off by 10.3 cm (reality: tilted 90 deg, moved 6 cm)
+  45: 0.3 cm part by part, centre off by 0.1 cm (reality: tilted 92 deg, moved 17 cm)
+  90: 1.4 cm part by part, centre off by 0.4 cm (reality: tilted 74 deg, moved 10 cm)
+  135: 0.4 cm part by part, centre off by 0.2 cm (reality: tilted 20 deg, moved 14 cm)
+  180: 14.2 cm part by part, centre off by 9.7 cm (reality: tilted 58 deg, moved 4 cm)
+  225: 0.4 cm part by part, centre off by 0.2 cm (reality: tilted 24 deg, moved 13 cm)
+  270: 27.3 cm part by part, centre off by 3.5 cm (reality: tilted 90 deg, moved 12 cm)
+  315: 16.2 cm part by part, centre off by 10.2 cm (reality: tilted 90 deg, moved 16 cm)
+slipper_right tipped over towards each heading:
+  0: 0.7 cm part by part, centre off by 0.6 cm (reality: tilted 0 deg, moved 10 cm)
+  45: 2.1 cm part by part, centre off by 1.4 cm (reality: tilted 0 deg, moved 7 cm)
+  90: 0.6 cm part by part, centre off by 0.4 cm (reality: tilted 90 deg, moved 3 cm)
+  135: 4.8 cm part by part, centre off by 0.4 cm (reality: tilted 0 deg, moved 10 cm)
+  180: 0.4 cm part by part, centre off by 0.2 cm (reality: tilted 0 deg, moved 11 cm)
+  225: 1.7 cm part by part, centre off by 1.2 cm (reality: tilted 90 deg, moved 7 cm)
+  270: 0.5 cm part by part, centre off by 0.3 cm (reality: tilted 90 deg, moved 3 cm)
+  315: 4.4 cm part by part, centre off by 0.2 cm (reality: tilted 90 deg, moved 8 cm)
+centre within 5 cm of reality: 18 of 48
+
+#### 最后定下来的版本（细长的按长轴、不细长的六个面朝下换起点；换起点的位姿要多对上一成以上才用）
+✔ 桌上的杯子挪了 5 厘米：杯子跟过去，桌子不动 (306.461994ms)
+✔ 桌上的杯子挪了 30 厘米：杯子跟过去，桌子不动 (263.140685ms)
+table tipped over towards each heading:
+  0: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 137 cm)
+  45: 120.1 cm part by part, centre off by 57.5 cm (reality: tilted 88 deg, moved 47 cm; not matched)
+  90: 125.3 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 163 cm)
+  135: 0.1 cm part by part, centre off by 0.0 cm (reality: tilted 88 deg, moved 44 cm)
+  180: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 137 cm)
+  225: 125.3 cm part by part, centre off by 0.0 cm (reality: tilted 88 deg, moved 45 cm)
+  270: 125.3 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 163 cm)
+  315: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 88 deg, moved 45 cm)
+tower tipped over towards each heading:
+  0: 0.2 cm part by part, centre off by 0.2 cm (reality: tilted 90 deg, moved 48 cm)
+  45: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 90 deg, moved 47 cm)
+  90: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 90 deg, moved 48 cm)
+  135: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 47 cm)
+  180: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 90 deg, moved 48 cm)
+  225: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 52 cm)
+  270: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 52 cm)
+  315: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 90 deg, moved 46 cm)
+centre within 5 cm of reality: 15 of 16
+plant tipped over towards each heading:
+  0: 93.6 cm part by part, centre off by 44.7 cm (reality: tilted 96 deg, moved 32 cm; not matched)
+  45: 97.4 cm part by part, centre off by 45.9 cm (reality: tilted 103 deg, moved 31 cm; not matched)
+  90: 139.0 cm part by part, centre off by 94.0 cm (reality: tilted 84 deg, moved 88 cm; not matched)
+  135: 139.2 cm part by part, centre off by 87.4 cm (reality: tilted 111 deg, moved 77 cm; not matched)
+  180: 130.1 cm part by part, centre off by 83.3 cm (reality: tilted 96 deg, moved 74 cm; not matched)
+  225: 44.7 cm part by part, centre off by 13.5 cm (reality: tilted 35 deg, moved 16 cm; not matched)
+  270: 0.1 cm part by part, centre off by 0.0 cm (reality: tilted 52 deg, moved 21 cm)
+  315: 0.6 cm part by part, centre off by 0.1 cm (reality: tilted 96 deg, moved 63 cm)
+speaker_right tipped over towards each heading:
+  0: 81.4 cm part by part, centre off by 58.8 cm (reality: tilted 64 deg, moved 55 cm; not matched)
+  45: 132.8 cm part by part, centre off by 80.1 cm (reality: tilted 116 deg, moved 70 cm; not matched)
+  90: 158.9 cm part by part, centre off by 101.6 cm (reality: tilted 93 deg, moved 89 cm; not matched)
+  135: 142.6 cm part by part, centre off by 82.2 cm (reality: tilted 92 deg, moved 70 cm; not matched)
+  180: 36.0 cm part by part, centre off by 5.0 cm (reality: tilted 118 deg, moved 38 cm)
+  225: 0.8 cm part by part, centre off by 0.1 cm (reality: tilted 116 deg, moved 167 cm)
+  270: 0.1 cm part by part, centre off by 0.0 cm (reality: tilted 88 deg, moved 51 cm)
+  315: 0.1 cm part by part, centre off by 0.0 cm (reality: tilted 92 deg, moved 90 cm)
+piano_bench tipped over towards each heading:
+  0: 31.8 cm part by part, centre off by 12.5 cm (reality: tilted 84 deg, moved 13 cm; not matched)
+  45: 45.4 cm part by part, centre off by 23.4 cm (reality: tilted 118 deg, moved 24 cm; not matched)
+  90: 59.6 cm part by part, centre off by 21.1 cm (reality: tilted 84 deg, moved 21 cm; not matched)
+  135: 51.9 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 67 cm)
+  180: 3.7 cm part by part, centre off by 2.1 cm (reality: tilted 85 deg, moved 20 cm)
+  225: 0.1 cm part by part, centre off by 0.0 cm (reality: tilted 180 deg, moved 50 cm)
+  270: 0.1 cm part by part, centre off by 0.1 cm (reality: tilted 153 deg, moved 61 cm)
+  315: 119.1 cm part by part, centre off by 70.8 cm (reality: tilted 179 deg, moved 71 cm; not matched)
+tv tipped over towards each heading:
+  0: 41.1 cm part by part, centre off by 27.0 cm (reality: tilted 60 deg, moved 6 cm; not matched)
+  45: 77.2 cm part by part, centre off by 42.1 cm (reality: tilted 128 deg, moved 73 cm; not matched)
+  90: 1.1 cm part by part, centre off by 0.6 cm (reality: tilted 122 deg, moved 68 cm)
+  135: 31.5 cm part by part, centre off by 20.1 cm (reality: tilted 50 deg, moved 9 cm; not matched)
+  180: 0.0 cm part by part, centre off by 0.0 cm (reality: tilted 59 deg, moved 7 cm)
+  225: 35.2 cm part by part, centre off by 24.2 cm (reality: tilted 47 deg, moved 9 cm; not matched)
+  270: 0.3 cm part by part, centre off by 0.3 cm (reality: tilted 83 deg, moved 28 cm)
+  315: 34.6 cm part by part, centre off by 24.1 cm (reality: tilted 45 deg, moved 10 cm; not matched)
+armchair_cushion tipped over towards each heading:
+  0: 16.6 cm part by part, centre off by 10.3 cm (reality: tilted 90 deg, moved 6 cm)
+  45: 16.8 cm part by part, centre off by 10.4 cm (reality: tilted 92 deg, moved 17 cm)
+  90: 1.7 cm part by part, centre off by 0.6 cm (reality: tilted 74 deg, moved 10 cm)
+  135: 0.4 cm part by part, centre off by 0.2 cm (reality: tilted 20 deg, moved 14 cm)
+  180: 14.2 cm part by part, centre off by 9.7 cm (reality: tilted 58 deg, moved 4 cm)
+  225: 0.4 cm part by part, centre off by 0.2 cm (reality: tilted 24 deg, moved 13 cm)
+  270: 22.4 cm part by part, centre off by 14.6 cm (reality: tilted 90 deg, moved 12 cm)
+  315: 16.2 cm part by part, centre off by 10.2 cm (reality: tilted 90 deg, moved 16 cm)
+slipper_right tipped over towards each heading:
+  0: 0.7 cm part by part, centre off by 0.6 cm (reality: tilted 0 deg, moved 10 cm)
+  45: 3.3 cm part by part, centre off by 2.3 cm (reality: tilted 0 deg, moved 7 cm)
+  90: 4.2 cm part by part, centre off by 1.7 cm (reality: tilted 90 deg, moved 3 cm)
+  135: 2.2 cm part by part, centre off by 1.7 cm (reality: tilted 0 deg, moved 10 cm)
+  180: 0.4 cm part by part, centre off by 0.2 cm (reality: tilted 0 deg, moved 11 cm)
+  225: 3.1 cm part by part, centre off by 1.3 cm (reality: tilted 90 deg, moved 7 cm)
+  270: 3.9 cm part by part, centre off by 3.0 cm (reality: tilted 90 deg, moved 3 cm; not matched)
+  315: 3.4 cm part by part, centre off by 1.4 cm (reality: tilted 90 deg, moved 8 cm)
+centre within 5 cm of reality: 24 of 48
+
+### 最后定下来的版本，六条开发流（种子 6、7、8），同一个引擎（作业 2866878）
+6 streams, 537 events with something moving
+part_poses           369  68.7%
+infer                434  80.8%
+told_on_sight        445  82.9%
+told_on_touch        473  88.1%
+told                 514  95.7%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   65  [19, 123]
+told_on_sight - infer                11  [0, 25]
+told_on_touch - told_on_sight        28  [12, 44]
+told - told_on_touch                 41  [20, 63]
+infer: edits 26, false 4, found 22/39
+told, mean error in the last tenth of each stream (cm): 0.2 0.3 0.3 0.4 0.5 0.3 
+seconds per row: 87 80 80 80 79
+
+### 最后定下来的版本，种子 11 到 15（第三轮看过，这里当开发数据），两个引擎（作业 2866879）
+################ kernel
+10 streams, 902 events with something moving
+part_poses           633  70.2%
+infer                777  86.1%
+told_on_sight        794  88.0%
+told_on_touch        812  90.0%
+told                 869  96.3%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  144  [109, 181]
+told_on_sight - infer                17  [5, 30]
+told_on_touch - told_on_sight        18  [4, 36]
+told - told_on_touch                 57  [33, 81]
+infer: edits 59, false 14, found 44/65
+mean error in the last tenth of each stream (cm), row by row:
+  part_poses: 0.6 1.2 0.3 1.5 0.7 22.8 1.5 0.7 0.7 13.9 
+  infer: 0.3 0.7 0.1 1 0.5 0.7 0.6 0.2 0.1 13.4 
+  told_on_sight: 0.3 0.6 0.1 1 0.3 0.7 0.6 0.3 0.1 14.5 
+  told_on_touch: 0.3 0.8 0.2 0.7 0.3 0.6 0.6 0.2 0.1 14.2 
+  told: 0.3 13.8 0.1 0.2 0.6 0.3 0.5 0.1 0.2 1.4 
+events right by who, per stream:
+  seed11/few: part_poses 91, infer 96, told_on_touch 96, told_on_sight 96, told 98
+  seed11/many: part_poses 61, infer 82, told_on_touch 85, told_on_sight 84, told 95
+  seed12/few: part_poses 83, infer 96, told_on_touch 96, told_on_sight 96, told 97
+  seed12/many: part_poses 66, infer 82, told_on_touch 90, told_on_sight 82, told 99
+  seed13/few: part_poses 78, infer 89, told_on_touch 94, told_on_sight 94, told 95
+  seed13/many: part_poses 53, infer 79, told_on_touch 85, told_on_sight 80, told 96
+  seed14/few: part_poses 80, infer 94, told_on_touch 94, told_on_sight 94, told 96
+  seed14/many: part_poses 75, infer 83, told_on_touch 89, told_on_sight 87, told 98
+  seed15/few: part_poses 77, infer 94, told_on_touch 94, told_on_sight 94, told 97
+  seed15/many: part_poses 67, infer 80, told_on_touch 87, told_on_sight 85, told 96
+################ isaac
+10 streams, 902 events with something moving
+part_poses           594  65.9%
+infer                721  79.9%
+told_on_sight        751  83.3%
+told_on_touch        759  84.1%
+told                 802  88.9%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  127  [93, 165]
+told_on_sight - infer                30  [14, 47]
+told_on_touch - told_on_sight         8  [-14, 32]
+told - told_on_touch                 43  [23, 64]
+infer: edits 66, false 23, found 40/65
+mean error in the last tenth of each stream (cm), row by row:
+  part_poses: 8 0.7 0.5 13.9 11.1 1.4 1.2 0.7 10.1 1.2 
+  infer: 7.7 0.5 0.2 13.7 0.4 0.9 0.6 0.4 4.6 1.1 
+  told_on_sight: 7.7 0.4 0.2 12.5 0.5 1.2 0.8 0.4 8.8 0.9 
+  told_on_touch: 7.7 3.1 0.2 12.2 0.5 0.9 0.8 0.3 6.1 0.9 
+  told: 7.8 17.9 0.2 14.5 10.6 0.7 0.5 0.3 5.4 0.9 
+events right by who, per stream:
+  seed11/few: part_poses 84, infer 88, told_on_touch 90, told_on_sight 90, told 92
+  seed11/many: part_poses 56, infer 75, told_on_touch 81, told_on_sight 82, told 86
+  seed12/few: part_poses 77, infer 87, told_on_touch 89, told_on_sight 89, told 90
+  seed12/many: part_poses 64, infer 74, told_on_touch 84, told_on_sight 79, told 85
+  seed13/few: part_poses 69, infer 79, told_on_touch 82, told_on_sight 82, told 82
+  seed13/many: part_poses 52, infer 77, told_on_touch 86, told_on_sight 77, told 96
+  seed14/few: part_poses 82, infer 91, told_on_touch 91, told_on_sight 91, told 94
+  seed14/many: part_poses 74, infer 87, told_on_touch 88, told_on_sight 87, told 96
+  seed15/few: part_poses 67, infer 76, told_on_touch 78, told_on_sight 84, told 84
+  seed15/many: part_poses 67, infer 85, told_on_touch 88, told_on_sight 88, told 95
+
+### 房间里每个物体最低的角离地板顶面多远（三块地毯埋进去 3 厘米）
+floor box y from -0.060 to -0.000
+floor (static, 1 parts): lowest corner -6.0 cm above the floor top
+walls (static, 34 parts): lowest corner -0.0 cm above the floor top
+door (object, 10 parts): lowest corner -0.0 cm above the floor top
+window (static, 8 parts): lowest corner 76.0 cm above the floor top
+radiator (static, 1 parts): lowest corner 18.0 cm above the floor top
+cardboard_boxes (static, 2 parts): lowest corner -0.0 cm above the floor top
+bay_window (static, 6 parts): lowest corner 2.0 cm above the floor top
+alcove_shelves (static, 41 parts): lowest corner -0.0 cm above the floor top
+fireplace (static, 11 parts): lowest corner 0.0 cm above the floor top
+rug_dark (static, 3 parts): lowest corner -3.0 cm above the floor top
+rug_light (static, 3 parts): lowest corner -3.0 cm above the floor top
+piano_rug (static, 1 parts): lowest corner -3.0 cm above the floor top
+sofa (static, 24 parts): lowest corner 0.0 cm above the floor top
+floor_lamp (static, 1 parts): lowest corner 0.0 cm above the floor top
+armchair (object, 6 parts): lowest corner -0.0 cm above the floor top
+armchair_cushion (object, 5 parts): lowest corner 37.8 cm above the floor top
+footstool (object, 8 parts): lowest corner -0.0 cm above the floor top
+coffee_table (object, 12 parts): lowest corner -0.0 cm above the floor top
+bowl (object, 2 parts): lowest corner 57.7 cm above the floor top
+carafe (object, 2 parts): lowest corner 57.8 cm above the floor top
+wine_glass (object, 1 parts): lowest corner 57.8 cm above the floor top
+slipper_left (object, 3 parts): lowest corner 0.3 cm above the floor top
+slipper_right (object, 3 parts): lowest corner 0.3 cm above the floor top
+subwoofer (object, 1 parts): lowest corner -0.0 cm above the floor top
+tv_stand (static, 10 parts): lowest corner 2.0 cm above the floor top
+tv (object, 3 parts): lowest corner 35.0 cm above the floor top
+speaker_left (object, 7 parts): lowest corner -0.0 cm above the floor top
+speaker_right (object, 10 parts): lowest corner -0.0 cm above the floor top
+plant (object, 42 parts): lowest corner -0.0 cm above the floor top
+piano (static, 25 parts): lowest corner 0.5 cm above the floor top
+piano_bench (object, 6 parts): lowest corner -0.0 cm above the floor top
+
+## 第四轮之后：规则为什么比直接给位姿低（已经看过的流，开发数据）
+三份对照，每份五批：种子 6 7 8 同引擎（dev_kernel）、种子 11 到 15 两个引擎（seen_*）、种子 41 到 45 两个引擎（new_*）。
+第四轮冻结版本在这几批上的数见上面和 heldout_depth_new_seeds/tables.txt。
+
+### 只把「小于 1 厘米、1.1 度的修正不做」收到 2 毫米、半度（作业 2868521）
+################ dev_kernel
+6 streams, 538 events with something moving
+part_poses           370  68.8%
+infer                436  81.0%
+told_on_sight        445  82.7%
+told_on_touch        477  88.7%
+told                 524  97.4%
+infer: edits 31, false 8, found 23/39
+largest mean error in the last tenth of a stream, any row (cm): 14.5
+################ seen_kernel
+10 streams, 900 events with something moving
+part_poses           633  70.3%
+infer                771  85.7%
+told_on_sight        783  87.0%
+told_on_touch        809  89.9%
+told                 865  96.1%
+infer: edits 62, false 16, found 45/65
+largest mean error in the last tenth of a stream, any row (cm): 15
+################ seen_isaac
+10 streams, 892 events with something moving
+part_poses           587  65.8%
+infer                712  79.8%
+told_on_sight        741  83.1%
+told_on_touch        760  85.2%
+told                 804  90.1%
+infer: edits 63, false 22, found 40/65
+largest mean error in the last tenth of a stream, any row (cm): 14.3
+################ new_kernel
+10 streams, 879 events with something moving
+part_poses           570  64.8%
+infer                721  82.0%
+told_on_sight        755  85.9%
+told_on_touch        776  88.3%
+told                 849  96.6%
+infer: edits 67, false 21, found 45/65
+largest mean error in the last tenth of a stream, any row (cm): 16.8
+################ new_isaac
+10 streams, 897 events with something moving
+part_poses           535  59.6%
+infer                675  75.3%
+told_on_sight        707  78.8%
+told_on_touch        735  81.9%
+told                 791  88.2%
+infer: edits 80, false 34, found 44/65
+largest mean error in the last tenth of a stream, any row (cm): 21.2
+
+### 只把判「动没动」的门槛收回到不带噪声，--depth-sigma 0，配准是第四轮冻结的那一份（作业 2868569）
+################ dev_kernel
+6 streams, 536 events with something moving
+part_poses           368  68.7%
+infer                434  81.0%
+told_on_sight        447  83.4%
+told_on_touch        472  88.1%
+told                 513  95.7%
+infer: edits 26, false 3, found 23/39
+largest mean error in the last tenth of a stream, any row (cm): 1.6
+################ seen_kernel
+10 streams, 898 events with something moving
+part_poses           629  70.0%
+infer                776  86.4%
+told_on_sight        792  88.2%
+told_on_touch        808  90.0%
+told                 865  96.3%
+infer: edits 56, false 6, found 50/65
+largest mean error in the last tenth of a stream, any row (cm): 22.8
+################ seen_isaac
+10 streams, 902 events with something moving
+part_poses           594  65.9%
+infer                722  80.0%
+told_on_sight        749  83.0%
+told_on_touch        759  84.1%
+told                 802  88.9%
+infer: edits 61, false 14, found 45/65
+largest mean error in the last tenth of a stream, any row (cm): 17.9
+################ new_kernel
+10 streams, 878 events with something moving
+part_poses           558  63.6%
+infer                737  83.9%
+told_on_sight        758  86.3%
+told_on_touch        775  88.3%
+told                 858  97.7%
+infer: edits 60, false 13, found 47/65
+largest mean error in the last tenth of a stream, any row (cm): 17.1
+################ new_isaac
+10 streams, 890 events with something moving
+part_poses           540  60.7%
+infer                669  75.2%
+told_on_sight        692  77.8%
+told_on_touch        723  81.2%
+told                 787  88.4%
+infer: edits 59, false 13, found 46/65
+largest mean error in the last tenth of a stream, any row (cm): 23.6
+
+### 两处都收（作业 2868567）
+################ dev_kernel
+6 streams, 535 events with something moving
+part_poses           367  68.6%
+infer                436  81.5%
+told_on_sight        447  83.6%
+told_on_touch        474  88.6%
+told                 521  97.4%
+infer: edits 26, false 3, found 23/39
+largest mean error in the last tenth of a stream, any row (cm): 14.5
+################ seen_kernel
+10 streams, 901 events with something moving
+part_poses           634  70.4%
+infer                775  86.0%
+told_on_sight        788  87.5%
+told_on_touch        810  89.9%
+told                 866  96.1%
+infer: edits 55, false 6, found 49/65
+largest mean error in the last tenth of a stream, any row (cm): 15
+################ seen_isaac
+10 streams, 890 events with something moving
+part_poses           585  65.7%
+infer                714  80.2%
+told_on_sight        739  83.0%
+told_on_touch        758  85.2%
+told                 802  90.1%
+infer: edits 60, false 12, found 47/65
+largest mean error in the last tenth of a stream, any row (cm): 14.3
+################ new_kernel
+10 streams, 879 events with something moving
+part_poses           570  64.8%
+infer                730  83.0%
+told_on_sight        765  87.0%
+told_on_touch        776  88.3%
+told                 849  96.6%
+infer: edits 63, false 15, found 47/65
+largest mean error in the last tenth of a stream, any row (cm): 16.8
+################ new_isaac
+10 streams, 896 events with something moving
+part_poses           534  59.6%
+infer                685  76.5%
+told_on_sight        710  79.2%
+told_on_touch        734  81.9%
+told                 790  88.2%
+infer: edits 59, false 14, found 45/65
+largest mean error in the last tenth of a stream, any row (cm): 21.3

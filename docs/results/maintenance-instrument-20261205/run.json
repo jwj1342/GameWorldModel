@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05 到 2026-12-08",
+  "git_commit": "010dd6f409758adf0b93523c8e273364ae8bcea6",
+  "working_tree": "全部运行都在这个提交上加未提交的改动跑的：harness/world_sync.mjs、harness/depth_track.mjs、kernel/live_edit.js、scripts/isaac/、scripts/probes/。每次运行当时的代码快照和作业脚本在 work/world-maintenance/20261205-next-experiments/<运行>/ 的 code/ 或 tree/ 里（scratch 上，不进 git）。",
+  "cluster": "Vulcan，CPU 作业；Isaac Sim 录现实用一张 L40S",
+  "scene": "docs/results/bench-room-20261125（Mip-NeRF 360 room，31 个物体、292 个部件）",
+  "streams": {
+    "sampler": "scripts/probes/sample_sync_stream.mjs --events 100 --changes 0|3|10 --pool movable --near 0.3 --carry 0.4 --free-check 1 --push-accel 20（「结果」一节的种子 1 到 5 用的是改之前的抽样，不带这些选项）",
+    "development_seeds": "1 到 8、21 到 23；种子 11 到 15 和 41 到 45 在各自那一轮留出集跑完之后也当开发数据用过",
+    "heldout_seeds": {
+      "heldout/": "11 到 15（规则对重放搜索）",
+      "heldout_observation/、heldout_observation_isaac/": "11 到 15（噪声、遮挡），31 到 35（多了新东西）",
+      "heldout_depth/": "11 到 15（位姿从深度图配，没有全过）",
+      "heldout_depth_new_seeds/": "41 到 45（规则差 5 个点）",
+      "heldout_depth_exact_thresholds/": "51 到 55（五条预期都满足）",
+      "heldout_no_segmentation/": "51 到 55（没有分割；这批种子在有分割的配准上已经看过）"
+    }
+  },
+  "kernel": {
+    "environment": "module load StdEnv/2023 nodejs/24.22.3；three 与 rapier 取自 work/bench/node/node_modules",
+    "command": "node harness/world_sync.mjs --cand docs/results/bench-room-20261125 --scenario STREAM --push-accel 20 --rows ROWS --out DIR，观测的选项见 world_sync.mjs 开头",
+    "determinism": "随机数都带固定种子。同一份代码同一输入重跑过一次（probes/depth_robustness.txt 的 clean 一档），结果相同。"
+  },
+  "isaac": {
+    "image": "nvcr.io/nvidia/isaac-sim:6.2.0，做成 work/isaac/isaac-sim_6.2.0.sif",
+    "environment": "scripts/setup_isaac_env.sh，PUSH_ACCEL=20",
+    "command": "isaac_python scripts/isaac/record_reality.py WORLD.json STREAM.json OUT.json；相机可见性和相机位置由 scripts/probes/visibility_of_recording.mjs 在内核里补"
+  },
+  "models": "没有用到任何模型"
+}

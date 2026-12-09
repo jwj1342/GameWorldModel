@@ -1,0 +1,84 @@
+# 留出集：观测里只有深度、没有分割（--segmentation none），种子 51 到 55，两个引擎（作业 2888445）。对照见 ../heldout_depth_exact_thresholds/tables.txt。
+
+################ kernel
+10 streams, 888 events with something moving
+part_poses           576  64.9%
+infer                659  74.2%
+told_on_sight        672  75.7%
+told_on_touch        739  83.2%
+told                 808  91.0%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   83  [35, 135]
+told_on_sight - infer                13  [-4, 31]
+told_on_touch - told_on_sight        67  [31, 108]
+told - told_on_touch                 69  [20, 118]
+infer: edits 28, false 5, found 23/65
+mean error in the last tenth of each stream (cm), row by row:
+  part_poses: 7.7 8.5 0.4 7.3 0.6 7.8 7.9 8.4 1.2 3.8 
+  infer: 5.5 10.2 1.2 4 0.6 5.4 4.5 9 1.6 10.1 
+  told_on_sight: 5.5 7 0.4 4.9 0.4 13.2 4.6 7.9 1.6 7.8 
+  told_on_touch: 1.8 7.2 0.3 2.3 0.4 4.9 4.5 6.5 1.3 1.8 
+  told: 4.6 5.7 2 0.5 0.3 6.4 7.5 1.2 1.4 1.6 
+events right by who, per stream:
+  seed51/few: part_poses 73, infer 89, told_on_touch 91, told_on_sight 89, told 94
+  seed51/many: part_poses 45, infer 56, told_on_touch 72, told_on_sight 63, told 80
+  seed52/few: part_poses 89, infer 88, told_on_touch 90, told_on_sight 91, told 92
+  seed52/many: part_poses 56, infer 78, told_on_touch 84, told_on_sight 80, told 100
+  seed53/few: part_poses 93, infer 92, told_on_touch 95, told_on_sight 94, told 100
+  seed53/many: part_poses 41, infer 61, told_on_touch 71, told_on_sight 57, told 87
+  seed54/few: part_poses 83, infer 87, told_on_touch 87, told_on_sight 86, told 79
+  seed54/many: part_poses 71, infer 71, told_on_touch 78, told_on_sight 71, told 98
+  seed55/few: part_poses 78, infer 86, told_on_touch 97, told_on_sight 86, told 100
+  seed55/many: part_poses 59, infer 63, told_on_touch 86, told_on_sight 67, told 90
+told, objects tracked at the end:
+kernel/seed51/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 27 of 31 (astray: rug_light 7.5 cm, coffee_table 82.5 cm, slipper_left 5.3 cm, speaker_left 5.4 cm)
+kernel/seed52/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: speaker_right 20.1 cm, plant 6.4 cm)
+kernel/seed53/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: armchair_cushion 11.5 cm)
+kernel/seed54/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 22 of 31 (astray: rug_light 11 cm, armchair_cushion 65.9 cm, footstool 78.3 cm, slipper_left 33 cm, slipper_right 30.4 cm, subwoofer 50.5 cm, tv 5.8 cm, speaker_
+kernel/seed55/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: speaker_left 12.7 cm, speaker_right 25.5 cm)
+kernel/seed51/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 26 of 31 (astray: coffee_table 88.3 cm, carafe 95.2 cm, wine_glass 62.8 cm, tv 12.6 cm, piano_bench 11.1 cm)
+kernel/seed52/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: carafe 47.3 cm)
+kernel/seed53/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 28 of 31 (astray: wine_glass 5.3 cm, slipper_left 7.2 cm, speaker_left 156.1 cm)
+kernel/seed54/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: piano_bench 17.9 cm)
+kernel/seed55/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 28 of 31 (astray: slipper_left 41.3 cm, slipper_right 19 cm, tv 46.2 cm)
+################ isaac
+10 streams, 889 events with something moving
+part_poses           559  62.9%
+infer                602  67.7%
+told_on_sight        650  73.1%
+told_on_touch        688  77.4%
+told                 750  84.4%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   43  [20, 68]
+told_on_sight - infer                48  [16, 86]
+told_on_touch - told_on_sight        38  [7, 78]
+told - told_on_touch                 62  [37, 89]
+infer: edits 35, false 11, found 23/65
+mean error in the last tenth of each stream (cm), row by row:
+  part_poses: 1.5 11.6 2.7 5.4 1 16.7 19.2 13.4 3.1 21.6 
+  infer: 6.2 7.3 4.2 6.1 1.2 16.2 19.2 14.7 4.6 19 
+  told_on_sight: 6.2 7.4 5 5.6 0.6 22.3 19.3 14.8 3.1 30 
+  told_on_touch: 6.2 7.4 4.8 3.5 0.6 17.3 19.2 9 3.5 20.2 
+  told: 1.1 4.4 3 1.7 1.9 11.3 18.6 7 5 1.4 
+events right by who, per stream:
+  seed51/few: part_poses 78, infer 80, told_on_touch 80, told_on_sight 80, told 92
+  seed51/many: part_poses 60, infer 66, told_on_touch 75, told_on_sight 74, told 85
+  seed52/few: part_poses 81, infer 83, told_on_touch 84, told_on_sight 84, told 86
+  seed52/many: part_poses 55, infer 59, told_on_touch 80, told_on_sight 69, told 86
+  seed53/few: part_poses 90, infer 88, told_on_touch 91, told_on_sight 90, told 94
+  seed53/many: part_poses 39, infer 44, told_on_touch 67, told_on_sight 49, told 70
+  seed54/few: part_poses 87, infer 89, told_on_touch 89, told_on_sight 88, told 90
+  seed54/many: part_poses 61, infer 63, told_on_touch 69, told_on_sight 64, told 76
+  seed55/few: part_poses 71, infer 83, told_on_touch 87, told_on_sight 86, told 91
+  seed55/many: part_poses 48, infer 58, told_on_touch 77, told_on_sight 77, told 91
+told, objects tracked at the end:
+isaac/seed51/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 26 of 31 (astray: slipper_left 26.8 cm, slipper_right 11.3 cm, subwoofer 5.8 cm, speaker_left 5.8 cm, speaker_right 6.1 cm)
+isaac/seed52/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 25 of 31 (astray: rug_dark 6.9 cm, rug_light 29.7 cm, wine_glass 11.8 cm, slipper_left 11.4 cm, slipper_right 76.6 cm, speaker_right 33.5 cm)
+isaac/seed53/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: armchair_cushion 105.3 cm, slipper_right 10.3 cm)
+isaac/seed54/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 23 of 31 (astray: rug_light 77.6 cm, armchair_cushion 43.9 cm, slipper_left 10.3 cm, slipper_right 19.3 cm, subwoofer 47 cm, speaker_left 5.9 cm, plant 87.3 cm, p
+isaac/seed55/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 28 of 31 (astray: bowl 8.2 cm, speaker_right 43.8 cm, plant 20.7 cm)
+isaac/seed51/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 24 of 31 (astray: rug_light 86.4 cm, slipper_right 11.2 cm, tv_stand 19.6 cm, tv 65 cm, speaker_left 10 cm, plant 7.4 cm, piano_bench 19.9 cm)
+isaac/seed52/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 26 of 31 (astray: carafe 18.5 cm, slipper_left 41.8 cm, slipper_right 24.3 cm, subwoofer 7.3 cm, piano_bench 49 cm)
+isaac/seed53/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 26 of 31 (astray: slipper_left 61.3 cm, speaker_left 8.1 cm, plant 45.2 cm, piano_bench 34 cm, carafe 102.4 cm)
+isaac/seed54/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 23 of 31 (astray: door 110.7 cm, carafe 10.3 cm, slipper_right 86.2 cm, subwoofer 37.3 cm, tv_stand 7.4 cm, tv 7.9 cm, speaker_left 8.7 cm, piano_bench 13 cm)
+isaac/seed55/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: carafe 115.4 cm, speaker_left 10.2 cm)

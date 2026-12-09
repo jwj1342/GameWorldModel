@@ -1,0 +1,891 @@
+{
+ "scene": "room",
+ "note": "抽出来的事件流：100 个随机动作，中途结构悄悄变 10 次，种子 51。由 scripts/probes/sample_sync_stream.mjs 生成，不要手改。",
+ "sampler": {
+  "adds": 0,
+  "carry": 0.4,
+  "near": 0.3,
+  "pool": "movable",
+  "free_check": true,
+  "push_accel": 20
+ },
+ "hidden": [],
+ "interventions": [],
+ "changes": [
+  {
+   "before_step": 11,
+   "edit": {
+    "op": "to_movable",
+    "target": "alcove_shelves"
+   }
+  },
+  {
+   "before_step": 13,
+   "edit": {
+    "op": "merge",
+    "target": "carafe",
+    "into": "coffee_table"
+   }
+  },
+  {
+   "before_step": 15,
+   "edit": {
+    "op": "to_movable",
+    "target": "piano"
+   }
+  },
+  {
+   "before_step": 23,
+   "edit": {
+    "op": "merge",
+    "target": "armchair_cushion",
+    "into": "armchair"
+   }
+  },
+  {
+   "before_step": 27,
+   "edit": {
+    "op": "to_movable",
+    "target": "sofa"
+   }
+  },
+  {
+   "before_step": 48,
+   "edit": {
+    "op": "to_movable",
+    "target": "tv_stand"
+   }
+  },
+  {
+   "before_step": 52,
+   "edit": {
+    "op": "to_movable",
+    "target": "fireplace"
+   }
+  },
+  {
+   "before_step": 69,
+   "edit": {
+    "op": "to_static",
+    "target": "subwoofer"
+   }
+  },
+  {
+   "before_step": 75,
+   "edit": {
+    "op": "to_static",
+    "target": "plant"
+   }
+  },
+  {
+   "before_step": 79,
+   "edit": {
+    "op": "to_static",
+    "target": "footstool"
+   }
+  }
+ ],
+ "plan": [
+  {
+   "kind": "push",
+   "part": "footstool#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "armchair_cushion#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "slipper_left#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "piano_bench#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "subwoofer#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "coffee_table#0",
+   "by": [
+    -0.3,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "armchair_cushion#0",
+   "by": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "subwoofer#0",
+   "by": [
+    -0.25,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "speaker_right#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "slipper_right#0",
+   "by": [
+    0,
+    -0.25
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "alcove_shelves#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "carafe#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "slipper_left#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "wine_glass#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "armchair#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "speaker_right#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "slipper_left#0",
+   "by": [
+    -0.25,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "piano#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "coffee_table#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "bowl#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "alcove_shelves#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "wine_glass#0",
+   "by": [
+    -0.3,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "speaker_left#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "armchair_cushion#0",
+   "by": [
+    -0.3,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "sofa#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "slipper_left#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "bowl#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "piano#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "slipper_right#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "armchair_cushion#0",
+   "by": [
+    0,
+    0.25
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "armchair#0",
+   "by": [
+    0,
+    -0.25
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "subwoofer#0",
+   "by": [
+    -0.3,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "slipper_left#0",
+   "by": [
+    0,
+    0.25
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "speaker_right#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "sofa#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "bowl#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "armchair_cushion#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "sofa#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "coffee_table#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "armchair#0",
+   "by": [
+    -0.25,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "sofa#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "sofa#0",
+   "by": [
+    0,
+    -0.25
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "bowl#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "coffee_table#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "bowl#0",
+   "by": [
+    0.25,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "coffee_table#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "slipper_left#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "wine_glass#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "carafe#0",
+   "by": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "carafe#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "slipper_right#0",
+   "by": [
+    0,
+    -0.3
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "slipper_right#0",
+   "by": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "alcove_shelves#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "carafe#0",
+   "by": [
+    -0.25,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "armchair#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "fireplace#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "subwoofer#0",
+   "by": [
+    0,
+    0.25
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "fireplace#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "fireplace#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "piano_bench#0",
+   "by": [
+    0,
+    0.25
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "coffee_table#0",
+   "by": [
+    -0.3,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "carafe#0",
+   "by": [
+    0.25,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "subwoofer#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "subwoofer#0",
+   "by": [
+    -0.3,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "footstool#0",
+   "by": [
+    -0.3,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "bowl#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "subwoofer#0",
+   "by": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "carafe#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "footstool#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "subwoofer#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "piano#0",
+   "by": [
+    0,
+    -0.25
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "footstool#0",
+   "by": [
+    0,
+    -0.25
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "wine_glass#0",
+   "by": [
+    0,
+    -0.25
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "plant#0",
+   "by": [
+    0,
+    0.2
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "footstool#0",
+   "by": [
+    0,
+    -0.3
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "piano_bench#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "footstool#0",
+   "by": [
+    0,
+    -0.3
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "footstool#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    0,
+    -0.2
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "tv_stand#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "piano_bench#0",
+   "by": [
+    -0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "slipper_left#0",
+   "by": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "kind": "push",
+   "part": "footstool#0",
+   "by": [
+    0.2,
+    0
+   ]
+  },
+  {
+   "kind": "carry",
+   "part": "footstool#0",
+   "by": [
+    0.3,
+    0
+   ]
+  },
+  {
+   "kind": "shove",
+   "part": "armchair#0",
+   "by": [
+    0,
+    -0.25
+   ]
+  }
+ ],
+ "heldout": []
+}

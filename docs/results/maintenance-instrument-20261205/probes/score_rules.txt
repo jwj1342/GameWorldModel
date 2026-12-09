@@ -1,0 +1,311 @@
+######## reality recorded by Isaac
+events 300; affected by structure 81
+  work/routes/20261202-stream-pilot/isaac/still/sync: 100 events, 0 affected
+  work/routes/20261202-stream-pilot/isaac/few/sync: 100 events, 33 affected
+  work/routes/20261202-stream-pilot/isaac/many/sync: 100 events, 48 affected
+
+== rules: told right | affected judged wrong (part_poses) | unaffected judged right (part_poses) | smaller of the first two
+all moved parts within 2 cm                        65% (196/300)    86% (70/81)    72% (158/219)    65%
+all moved parts within 3 cm                        74% (223/300)    84% (68/81)    79% (174/219)    74%
+all moved parts within 5 cm                        80% (239/300)    52% (42/81)    84% (184/219)    52%
+all moved parts within 8 cm                        82% (246/300)    44% (36/81)    84% (185/219)    44%
+all moved parts within 10 cm                       85% (256/300)    42% (34/81)    87% (190/219)    42%
+within max(2 cm, 0.1 x real move)                  66% (199/300)    85% (69/81)    73% (159/219)    66%
+within max(3 cm, 0.1 x real move)                  74% (223/300)    84% (68/81)    79% (174/219)    74%
+within max(5 cm, 0.1 x real move)                  80% (239/300)    52% (42/81)    84% (184/219)    52%
+within max(2 cm, 0.25 x real move)                 70% (209/300)    83% (67/81)    76% (166/219)    70%
+within max(3 cm, 0.25 x real move)                 77% (230/300)    81% (66/81)    81% (178/219)    77%
+within max(5 cm, 0.25 x real move)                 80% (240/300)    52% (42/81)    84% (184/219)    52%
+within max(2 cm, 0.5 x real move)                  73% (220/300)    83% (67/81)    80% (176/219)    73%
+within max(3 cm, 0.5 x real move)                  79% (238/300)    81% (66/81)    84% (185/219)    79%
+within max(5 cm, 0.5 x real move)                  83% (248/300)    51% (41/81)    87% (191/219)    51%
+80% of moved parts within 2 cm                     69% (208/300)    77% (62/81)    75% (164/219)    69%
+80% of moved parts within 5 cm                     81% (243/300)    42% (34/81)    85% (187/219)    42%
+90% of moved parts within 2 cm                     67% (200/300)    80% (65/81)    73% (159/219)    67%
+90% of moved parts within 5 cm                     80% (239/300)    52% (42/81)    84% (184/219)    52%
+acted object only, within 2 cm                     78% (234/300)    57% (46/81)    81% (177/219)    57%
+acted object only, within 5 cm                     87% (260/300)    41% (33/81)    92% (201/219)    41%
+acted object only, within 10 cm                    92% (277/300)    30% (24/81)    95% (209/219)    30%
+same objects move (still < 1, moved > 3 cm)        96% (287/300)    58% (47/81)    98% (215/219)    58%
+  + acted object within a factor of 2              92% (275/300)    65% (53/81)    96% (210/219)    65%
+same objects move (still < 1, moved > 5 cm)        98% (294/300)    25% (20/81)    99% (217/219)    25%
+  + acted object within a factor of 2              95% (284/300)    33% (27/81)    97% (213/219)    33%
+same objects move (still < 2, moved > 5 cm)        98% (293/300)    26% (21/81)    99% (216/219)    26%
+  + acted object within a factor of 2              94% (283/300)    35% (28/81)    97% (212/219)    35%
+same objects move (still < 2, moved > 10 cm)       98% (295/300)    22% (18/81)    99% (216/219)    22%
+  + acted object within a factor of 2              96% (288/300)    28% (23/81)    97% (212/219)    28%
+same parts move (still < 1, moved > 3 cm)          94% (282/300)    59% (48/81)    98% (214/219)    59%
+  + acted part within a factor of 2                90% (269/300)    64% (52/81)    95% (209/219)    64%
+same parts move (still < 1, moved > 5 cm)          97% (292/300)    26% (21/81)    99% (217/219)    26%
+  + acted part within a factor of 2                94% (281/300)    30% (24/81)    97% (213/219)    30%
+same parts move (still < 2, moved > 5 cm)          96% (288/300)    28% (23/81)    99% (216/219)    28%
+  + acted part within a factor of 2                92% (277/300)    32% (26/81)    97% (212/219)    32%
+
+== told events judged wrong by the current rule (all moved parts within 2 cm): what is off
+wrong 104 of 300; by action kind: push 55/201, shove 44/87, carry 5/12
+off parts per wrong event: median 7, 90th 42; objects off: median 1
+worst part error (cm): 25th 2.8, median 8.6, 75th 17.4, max 178.1
+worst part error over its real move: median 1.00
+only the acted object is off: 31; only bystanders: 38; both: 35
+  sync   6 shove coffee_table       off 17 parts on coffee_table,bowl,carafe,wine_glass worst 17.4 cm (real move 34.4, predicted 35.0)
+  sync   8 shove slipper_left       off  3 parts on slipper_left                       worst 9.0 cm (real move 19.3, predicted 12.2)
+  sync  10 push  tv                 off 42 parts on plant                              worst 18.4 cm (real move 31.9, predicted 13.7)
+  sync  11 shove bowl               off 43 parts on bowl,plant                         worst 37.9 cm (real move 93.9, predicted 96.7)
+  sync  12 shove sofa               off 42 parts on plant                              worst 12.3 cm (real move 52.6, predicted 53.1)
+  sync  17 shove piano_bench        off  2 parts on piano_bench                        worst 3.4 cm (real move 16.5, predicted 19.1)
+  sync  18 shove armchair           off 11 parts on armchair,armchair_cushion          worst 22.7 cm (real move 10.0, predicted 28.7)
+  sync  20 push  speaker_right      off  3 parts on speaker_right                      worst 2.3 cm (real move 6.5, predicted 5.4)
+  sync  21 push  door               off  6 parts on door,speaker_right                 worst 2.4 cm (real move 0.0, predicted 2.4)
+  sync  28 push  speaker_left       off  1 parts on subwoofer                          worst 2.4 cm (real move 2.5, predicted 4.5)
+  sync  30 push  armchair           off  5 parts on armchair_cushion                   worst 3.2 cm (real move 19.9, predicted 18.2)
+  sync  33 shove subwoofer          off  8 parts on subwoofer,speaker_left             worst 7.6 cm (real move 4.5, predicted 8.2)
+  sync  38 shove armchair_cushion   off  5 parts on armchair                           worst 3.5 cm (real move 2.3, predicted 5.6)
+  sync  40 shove speaker_left       off  7 parts on speaker_left                       worst 2.7 cm (real move 2.6, predicted 2.0)
+  sync  43 carry armchair_cushion   off  5 parts on armchair_cushion                   worst 21.0 cm (real move 7.0, predicted 24.2)
+  sync  45 push  footstool          off  3 parts on slipper_left                       worst 13.5 cm (real move 9.8, predicted 22.6)
+  sync  46 push  armchair           off  5 parts on armchair_cushion                   worst 9.0 cm (real move 18.0, predicted 12.2)
+  sync  48 shove door               off 10 parts on door                               worst 26.3 cm (real move 39.0, predicted 13.3)
+  sync  50 carry armchair_cushion   off  4 parts on armchair_cushion                   worst 2.8 cm (real move 64.8, predicted 67.1)
+  sync  51 shove coffee_table       off 12 parts on coffee_table                       worst 4.4 cm (real move 1.5, predicted 3.3)
+  sync  53 push  speaker_left       off  4 parts on speaker_left                       worst 2.1 cm (real move 0.3, predicted 2.3)
+  sync  55 push  armchair_cushion   off  1 parts on armchair                           worst 2.2 cm (real move 0.5, predicted 2.7)
+  sync  65 push  armchair           off  5 parts on armchair,armchair_cushion          worst 3.7 cm (real move 0.0, predicted 3.7)
+  sync  73 push  door               off 10 parts on door                               worst 14.1 cm (real move 20.0, predicted 8.4)
+  sync  80 push  footstool          off  1 parts on slipper_left                       worst 2.1 cm (real move 13.3, predicted 14.3)
+  sync  86 push  speaker_left       off  8 parts on subwoofer,speaker_left             worst 14.3 cm (real move 3.3, predicted 17.4)
+  sync  94 push  slipper_right      off  3 parts on slipper_right                      worst 4.4 cm (real move 1.3, predicted 4.8)
+  sync  98 shove coffee_table       off 12 parts on coffee_table                       worst 62.7 cm (real move 87.6, predicted 29.1)
+  sync  99 push  speaker_left       off 15 parts on coffee_table,subwoofer,speaker_left worst 4.1 cm (real move 0.6, predicted 4.7)
+  sync   6 shove coffee_table       off 17 parts on coffee_table,bowl,carafe,wine_glass worst 17.4 cm (real move 34.4, predicted 35.0)
+  sync   8 shove slipper_left       off  3 parts on slipper_left                       worst 9.0 cm (real move 19.3, predicted 12.2)
+  sync  10 push  tv                 off 42 parts on plant                              worst 18.4 cm (real move 31.9, predicted 13.7)
+  sync  11 shove bowl               off 43 parts on bowl,plant                         worst 37.9 cm (real move 93.9, predicted 96.7)
+  sync  12 shove sofa               off 42 parts on plant                              worst 12.3 cm (real move 52.6, predicted 53.1)
+  sync  17 shove piano_bench        off  2 parts on piano_bench                        worst 3.4 cm (real move 16.5, predicted 19.1)
+  sync  18 shove armchair           off 11 parts on armchair,armchair_cushion          worst 22.7 cm (real move 10.0, predicted 28.7)
+  sync  20 push  speaker_right      off  3 parts on speaker_right                      worst 2.3 cm (real move 6.5, predicted 5.4)
+  sync  21 push  door               off  6 parts on door,speaker_right                 worst 2.4 cm (real move 0.0, predicted 2.4)
+  sync  28 push  speaker_left       off  7 parts on speaker_left                       worst 12.3 cm (real move 12.3, predicted 0.5)
+  sync  38 shove armchair_cushion   off 11 parts on armchair,armchair_cushion          worst 13.2 cm (real move 6.8, predicted 19.5)
+  sync  40 shove speaker_left       off  7 parts on speaker_left                       worst 8.4 cm (real move 4.3, predicted 7.3)
+  sync  43 carry armchair_cushion   off 11 parts on armchair,armchair_cushion          worst 19.5 cm (real move 28.2, predicted 10.5)
+  sync  44 shove slipper_right      off 11 parts on armchair,armchair_cushion          worst 15.2 cm (real move 0.0, predicted 15.2)
+  sync  45 push  footstool          off 14 parts on armchair,slipper_left,armchair_cushion worst 15.2 cm (real move 0.0, predicted 15.2)
+  sync  46 push  armchair           off 11 parts on armchair,armchair_cushion          worst 8.1 cm (real move 15.2, predicted 20.9)
+  sync  48 shove door               off 10 parts on door                               worst 26.3 cm (real move 39.0, predicted 13.3)
+  sync  55 push  armchair_cushion   off  5 parts on armchair                           worst 3.0 cm (real move 15.4, predicted 14.5)
+  sync  65 push  armchair           off 11 parts on armchair,armchair_cushion          worst 15.3 cm (real move 5.4, predicted 15.7)
+  sync  73 push  door               off 10 parts on door                               worst 14.1 cm (real move 20.0, predicted 8.4)
+  sync  75 shove speaker_left       off  6 parts on speaker_left                       worst 9.8 cm (real move 33.8, predicted 24.0)
+  sync  80 push  footstool          off  1 parts on slipper_left                       worst 2.2 cm (real move 13.3, predicted 14.3)
+  sync  82 shove carafe             off 10 parts on coffee_table,carafe                worst 6.8 cm (real move 43.6, predicted 36.9)
+  sync  83 shove coffee_table       off 14 parts on coffee_table,carafe                worst 134.3 cm (real move 147.7, predicted 14.2)
+  sync  84 shove plant              off  8 parts on coffee_table                       worst 3.7 cm (real move 31.0, predicted 31.7)
+  sync  86 push  speaker_left       off  7 parts on speaker_left                       worst 9.9 cm (real move 15.7, predicted 9.6)
+  sync  94 push  slipper_right      off  3 parts on slipper_right                      worst 6.4 cm (real move 2.5, predicted 6.5)
+  sync  98 shove coffee_table       off  2 parts on carafe                             worst 2.8 cm (real move 31.8, predicted 29.2)
+  sync  99 push  speaker_left       off  7 parts on speaker_left                       worst 8.8 cm (real move 5.8, predicted 6.4)
+  sync   6 shove coffee_table       off 17 parts on coffee_table,bowl,carafe,wine_glass worst 17.4 cm (real move 34.4, predicted 35.0)
+  sync   8 shove slipper_left       off  3 parts on slipper_left                       worst 9.0 cm (real move 19.3, predicted 12.2)
+  sync  10 push  tv                 off 42 parts on plant                              worst 18.4 cm (real move 31.9, predicted 13.7)
+  sync  11 shove bowl               off 43 parts on bowl,plant                         worst 37.9 cm (real move 93.9, predicted 96.7)
+  sync  12 shove sofa               off 42 parts on plant                              worst 12.3 cm (real move 52.6, predicted 53.1)
+  sync  17 shove piano_bench        off  2 parts on piano_bench                        worst 3.4 cm (real move 16.5, predicted 19.1)
+  sync  20 push  speaker_right      off  3 parts on speaker_right                      worst 2.3 cm (real move 6.5, predicted 5.4)
+  sync  21 push  door               off  6 parts on door,speaker_right                 worst 2.4 cm (real move 0.0, predicted 2.4)
+  sync  27 push  carafe             off 14 parts on coffee_table,carafe                worst 19.8 cm (real move 14.1, predicted 6.2)
+  sync  28 push  speaker_left       off  1 parts on subwoofer                          worst 2.4 cm (real move 2.5, predicted 4.4)
+  sync  33 shove subwoofer          off  8 parts on subwoofer,speaker_left             worst 8.6 cm (real move 4.3, predicted 4.3)
+  sync  34 push  carafe             off 14 parts on coffee_table,carafe                worst 19.0 cm (real move 0.0, predicted 19.0)
+  sync  37 push  fireplace          off  5 parts on subwoofer,speaker_right            worst 2.7 cm (real move 0.0, predicted 2.7)
+  sync  40 shove speaker_left       off  7 parts on speaker_left                       worst 4.0 cm (real move 6.8, predicted 3.2)
+  sync  43 carry armchair_cushion   off  5 parts on armchair_cushion                   worst 46.8 cm (real move 32.0, predicted 16.8)
+  sync  45 push  footstool          off  3 parts on slipper_left                       worst 13.5 cm (real move 9.8, predicted 22.6)
+  sync  47 push  alcove_shelves     off 17 parts on speaker_left,speaker_right         worst 5.0 cm (real move 0.0, predicted 5.0)
+  sync  48 shove door               off 10 parts on door                               worst 26.3 cm (real move 39.0, predicted 13.3)
+  sync  49 push  sofa               off  1 parts on speaker_right                      worst 2.1 cm (real move 0.0, predicted 2.1)
+  sync  50 carry armchair_cushion   off  1 parts on speaker_right                      worst 2.0 cm (real move 0.0, predicted 2.0)
+  sync  53 push  speaker_left       off 10 parts on speaker_left,speaker_right         worst 3.2 cm (real move 0.0, predicted 3.2)
+  sync  55 push  armchair_cushion   off  1 parts on speaker_right                      worst 2.0 cm (real move 0.0, predicted 2.0)
+  sync  56 push  slipper_right      off  1 parts on speaker_right                      worst 2.0 cm (real move 0.1, predicted 2.1)
+  sync  57 push  slipper_left       off  1 parts on speaker_right                      worst 2.1 cm (real move 0.0, predicted 2.1)
+  sync  58 push  wine_glass         off  1 parts on speaker_right                      worst 2.1 cm (real move 0.0, predicted 2.1)
+  sync  59 push  cardboard_boxes    off  1 parts on speaker_right                      worst 2.1 cm (real move 0.0, predicted 2.1)
+  sync  60 shove alcove_shelves     off 58 parts on alcove_shelves,speaker_left,speaker_right worst 178.1 cm (real move 4.2, predicted 181.7)
+  sync  62 push  piano              off  6 parts on piano_bench                        worst 58.4 cm (real move 59.9, predicted 6.2)
+  sync  63 shove alcove_shelves     off 17 parts on alcove_shelves,speaker_left        worst 3.1 cm (real move 0.2, predicted 3.3)
+  sync  66 push  piano_bench        off 48 parts on plant,piano_bench                  worst 13.4 cm (real move 16.5, predicted 28.7)
+  sync  69 push  alcove_shelves     off 11 parts on fireplace                          worst 5.0 cm (real move 0.0, predicted 5.0)
+  sync  71 shove alcove_shelves     off  2 parts on speaker_left                       worst 2.0 cm (real move 0.0, predicted 2.0)
+  sync  72 shove alcove_shelves     off 11 parts on fireplace                          worst 5.1 cm (real move 0.0, predicted 5.1)
+  sync  73 push  door               off 10 parts on door                               worst 14.1 cm (real move 20.0, predicted 8.4)
+  sync  74 shove coffee_table       off 14 parts on coffee_table,carafe                worst 5.8 cm (real move 18.4, predicted 12.7)
+  sync  76 push  piano_bench        off 48 parts on plant,piano_bench                  worst 23.4 cm (real move 19.1, predicted 17.0)
+  sync  80 push  footstool          off  1 parts on slipper_left                       worst 2.2 cm (real move 13.3, predicted 14.3)
+  sync  82 shove carafe             off 14 parts on coffee_table,carafe                worst 12.8 cm (real move 23.3, predicted 11.2)
+  sync  83 shove coffee_table       off 14 parts on coffee_table,carafe                worst 99.2 cm (real move 112.0, predicted 19.0)
+  sync  85 shove fireplace          off  3 parts on slipper_right                      worst 5.0 cm (real move 0.2, predicted 4.8)
+  sync  86 push  speaker_left       off  8 parts on subwoofer,speaker_left             worst 77.6 cm (real move 22.5, predicted 83.0)
+  sync  89 push  fireplace          off 26 parts on fireplace,slipper_right,tv_stand,speaker_left worst 11.1 cm (real move 2.5, predicted 9.5)
+  sync  90 push  slipper_right      off  1 parts on speaker_left                       worst 2.2 cm (real move 0.1, predicted 2.2)
+  sync  94 push  slipper_right      off  3 parts on slipper_right                      worst 5.1 cm (real move 0.4, predicted 5.0)
+  sync  98 shove coffee_table       off  1 parts on carafe                             worst 2.3 cm (real move 31.5, predicted 29.4)
+  sync  99 push  speaker_left       off 11 parts on slipper_left,subwoofer,speaker_left worst 41.3 cm (real move 5.6, predicted 46.0)
+
+== affected events under part_poses: worst part error (cm), to compare with the engine gap above
+n 81: 10th 0.1, 25th 3.4, median 5.5, 75th 27.5
+told, all events: median 0.1, 75th 3.2, 90th 15.2, 95th 23.4
+
+== the same rules against a label defined by construction: a changed object is acted on or moves (72 events; 70 of them also differ between told and part_poses)
+all moved parts within 2 cm                        65% (196/300)    94% (68/72)    72% (165/228)
+all moved parts within 3 cm                        74% (223/300)    93% (67/72)    80% (182/228)
+all moved parts within 5 cm                        80% (239/300)    60% (43/72)    85% (194/228)
+all moved parts within 8 cm                        82% (246/300)    51% (37/72)    86% (195/228)
+all moved parts within 10 cm                       85% (256/300)    50% (36/72)    88% (201/228)
+within max(2 cm, 0.1 x real move)                  66% (199/300)    94% (68/72)    73% (167/228)
+within max(3 cm, 0.1 x real move)                  74% (223/300)    93% (67/72)    80% (182/228)
+within max(5 cm, 0.1 x real move)                  80% (239/300)    60% (43/72)    85% (194/228)
+within max(2 cm, 0.25 x real move)                 70% (209/300)    92% (66/72)    76% (174/228)
+within max(3 cm, 0.25 x real move)                 77% (230/300)    90% (65/72)    82% (186/228)
+within max(5 cm, 0.25 x real move)                 80% (240/300)    60% (43/72)    85% (194/228)
+within max(2 cm, 0.5 x real move)                  73% (220/300)    92% (66/72)    81% (184/228)
+within max(3 cm, 0.5 x real move)                  79% (238/300)    90% (65/72)    85% (193/228)
+within max(5 cm, 0.5 x real move)                  83% (248/300)    58% (42/72)    88% (201/228)
+80% of moved parts within 2 cm                     69% (208/300)    85% (61/72)    75% (172/228)
+80% of moved parts within 5 cm                     81% (243/300)    49% (35/72)    86% (197/228)
+90% of moved parts within 2 cm                     67% (200/300)    88% (63/72)    73% (166/228)
+90% of moved parts within 5 cm                     80% (239/300)    60% (43/72)    85% (194/228)
+acted object only, within 2 cm                     78% (234/300)    58% (42/72)    80% (182/228)
+acted object only, within 5 cm                     87% (260/300)    44% (32/72)    92% (209/228)
+acted object only, within 10 cm                    92% (277/300)    33% (24/72)    96% (218/228)
+same objects move (still < 1, moved > 3 cm)        96% (287/300)    67% (48/72)    99% (225/228)
+  + acted object within a factor of 2              92% (275/300)    75% (54/72)    96% (220/228)
+same objects move (still < 1, moved > 5 cm)        98% (294/300)    31% (22/72)    100% (228/228)
+  + acted object within a factor of 2              95% (284/300)    40% (29/72)    98% (224/228)
+same objects move (still < 2, moved > 5 cm)        98% (293/300)    32% (23/72)    100% (227/228)
+  + acted object within a factor of 2              94% (283/300)    42% (30/72)    98% (223/228)
+same objects move (still < 2, moved > 10 cm)       98% (295/300)    28% (20/72)    100% (227/228)
+  + acted object within a factor of 2              96% (288/300)    35% (25/72)    98% (223/228)
+same parts move (still < 1, moved > 3 cm)          94% (282/300)    68% (49/72)    98% (224/228)
+  + acted part within a factor of 2                90% (269/300)    74% (53/72)    96% (219/228)
+same parts move (still < 1, moved > 5 cm)          97% (292/300)    32% (23/72)    100% (228/228)
+  + acted part within a factor of 2                94% (281/300)    36% (26/72)    98% (224/228)
+same parts move (still < 2, moved > 5 cm)          96% (288/300)    33% (24/72)    99% (226/228)
+  + acted part within a factor of 2                92% (277/300)    38% (27/72)    97% (222/228)
+
+######## reality recorded by the kernel itself
+events 300; affected by structure 72
+  work/routes/20261202-stream-pilot/kernel/still: 100 events, 0 affected
+  work/routes/20261202-stream-pilot/kernel/few: 100 events, 34 affected
+  work/routes/20261202-stream-pilot/kernel/many: 100 events, 38 affected
+
+== rules: told right | affected judged wrong (part_poses) | unaffected judged right (part_poses) | smaller of the first two
+all moved parts within 2 cm                        91% (274/300)    94% (68/72)    100% (228/228)   91%
+all moved parts within 3 cm                        92% (277/300)    76% (55/72)    100% (228/228)   76%
+all moved parts within 5 cm                        94% (282/300)    63% (45/72)    100% (228/228)   63%
+all moved parts within 8 cm                        95% (286/300)    51% (37/72)    100% (228/228)   51%
+all moved parts within 10 cm                       97% (290/300)    47% (34/72)    100% (228/228)   47%
+within max(2 cm, 0.1 x real move)                  91% (274/300)    93% (67/72)    100% (228/228)   91%
+within max(3 cm, 0.1 x real move)                  92% (277/300)    76% (55/72)    100% (228/228)   76%
+within max(5 cm, 0.1 x real move)                  94% (282/300)    63% (45/72)    100% (228/228)   63%
+within max(2 cm, 0.25 x real move)                 92% (276/300)    86% (62/72)    100% (228/228)   86%
+within max(3 cm, 0.25 x real move)                 93% (278/300)    68% (49/72)    100% (228/228)   68%
+within max(5 cm, 0.25 x real move)                 94% (283/300)    61% (44/72)    100% (228/228)   61%
+within max(2 cm, 0.5 x real move)                  93% (280/300)    82% (59/72)    100% (228/228)   82%
+within max(3 cm, 0.5 x real move)                  94% (282/300)    64% (46/72)    100% (228/228)   64%
+within max(5 cm, 0.5 x real move)                  95% (286/300)    57% (41/72)    100% (228/228)   57%
+80% of moved parts within 2 cm                     93% (278/300)    89% (64/72)    100% (228/228)   89%
+80% of moved parts within 5 cm                     95% (285/300)    50% (36/72)    100% (228/228)   50%
+90% of moved parts within 2 cm                     92% (275/300)    94% (68/72)    100% (228/228)   92%
+90% of moved parts within 5 cm                     94% (283/300)    60% (43/72)    100% (228/228)   60%
+acted object only, within 2 cm                     94% (282/300)    67% (48/72)    100% (228/228)   67%
+acted object only, within 5 cm                     96% (288/300)    46% (33/72)    100% (228/228)   46%
+acted object only, within 10 cm                    98% (293/300)    31% (22/72)    100% (228/228)   31%
+same objects move (still < 1, moved > 3 cm)        98% (293/300)    44% (32/72)    100% (228/228)   44%
+  + acted object within a factor of 2              97% (291/300)    46% (33/72)    100% (228/228)   46%
+same objects move (still < 1, moved > 5 cm)        99% (297/300)    38% (27/72)    100% (228/228)   38%
+  + acted object within a factor of 2              99% (296/300)    39% (28/72)    100% (228/228)   39%
+same objects move (still < 2, moved > 5 cm)        99% (296/300)    39% (28/72)    100% (228/228)   39%
+  + acted object within a factor of 2              98% (295/300)    40% (29/72)    100% (228/228)   40%
+same objects move (still < 2, moved > 10 cm)       99% (298/300)    26% (19/72)    100% (228/228)   26%
+  + acted object within a factor of 2              99% (298/300)    29% (21/72)    100% (228/228)   29%
+same parts move (still < 1, moved > 3 cm)          97% (290/300)    47% (34/72)    100% (228/228)   47%
+  + acted part within a factor of 2                96% (288/300)    50% (36/72)    100% (228/228)   50%
+same parts move (still < 1, moved > 5 cm)          98% (294/300)    39% (28/72)    100% (228/228)   39%
+  + acted part within a factor of 2                97% (292/300)    42% (30/72)    100% (228/228)   42%
+same parts move (still < 2, moved > 5 cm)          98% (294/300)    42% (30/72)    100% (228/228)   42%
+  + acted part within a factor of 2                97% (292/300)    44% (32/72)    100% (228/228)   44%
+
+== told events judged wrong by the current rule (all moved parts within 2 cm): what is off
+wrong 26 of 300; by action kind: push 10/201, shove 14/87, carry 2/12
+off parts per wrong event: median 13, 90th 41; objects off: median 2
+worst part error (cm): 25th 4.6, median 8.2, 75th 20.3, max 81.7
+worst part error over its real move: median 0.85
+only the acted object is off: 4; only bystanders: 8; both: 14
+  few  26 push  coffee_table       off 14 parts on coffee_table,carafe                worst 13.9 cm (real move 7.6, predicted 19.9)
+  few  43 carry armchair_cushion   off 11 parts on armchair,armchair_cushion          worst 40.4 cm (real move 20.5, predicted 21.4)
+  few  50 carry armchair_cushion   off  8 parts on footstool                          worst 8.8 cm (real move 19.7, predicted 12.6)
+  few  74 shove coffee_table       off 11 parts on coffee_table,carafe                worst 4.0 cm (real move 5.6, predicted 4.3)
+  few  82 shove carafe             off 14 parts on coffee_table,carafe                worst 4.4 cm (real move 8.1, predicted 9.5)
+  few  94 push  slipper_right      off  3 parts on slipper_right                      worst 14.0 cm (real move 2.7, predicted 12.3)
+  few  98 shove coffee_table       off 13 parts on coffee_table,carafe                worst 8.3 cm (real move 23.2, predicted 26.2)
+  many  33 shove subwoofer          off 52 parts on subwoofer,speaker_right,plant      worst 27.8 cm (real move 27.8, predicted 0.0)
+  many  34 push  carafe             off 38 parts on speaker_left,plant                 worst 7.1 cm (real move 82.7, predicted 80.8)
+  many  40 shove speaker_left       off  7 parts on speaker_left                       worst 6.0 cm (real move 2.7, predicted 8.7)
+  many  47 push  alcove_shelves     off  7 parts on speaker_left                       worst 2.6 cm (real move 2.3, predicted 4.9)
+  many  60 shove alcove_shelves     off 35 parts on coffee_table,carafe,slipper_left,subwoofer,speaker_left,speaker_right worst 50.5 cm (real move 169.5, predicted 154.7)
+  many  62 push  piano              off  6 parts on piano_bench                        worst 69.6 cm (real move 81.8, predicted 14.0)
+  many  63 shove alcove_shelves     off 41 parts on alcove_shelves                     worst 8.2 cm (real move 2.3, predicted 10.6)
+  many  71 shove alcove_shelves     off 64 parts on alcove_shelves,plant               worst 11.7 cm (real move 1.8, predicted 13.5)
+  many  74 shove coffee_table       off 24 parts on coffee_table,carafe,speaker_right  worst 6.1 cm (real move 26.8, predicted 27.2)
+  many  75 shove speaker_left       off 22 parts on footstool,slipper_left,slipper_right,subwoofer,speaker_left worst 81.7 cm (real move 49.9, predicted 127.3)
+  many  82 shove carafe             off  2 parts on coffee_table                       worst 2.1 cm (real move 11.5, predicted 10.0)
+  many  83 shove coffee_table       off 11 parts on footstool,coffee_table,carafe      worst 4.6 cm (real move 23.9, predicted 20.7)
+  many  84 shove plant              off 32 parts on plant,piano_bench                  worst 5.4 cm (real move 9.3, predicted 14.2)
+  many  89 push  fireplace          off  2 parts on alcove_shelves,subwoofer           worst 4.4 cm (real move 6.5, predicted 2.2)
+  many  93 push  carafe             off 10 parts on coffee_table,carafe                worst 4.6 cm (real move 22.2, predicted 20.2)
+  many  94 push  slipper_right      off  3 parts on slipper_right                      worst 23.9 cm (real move 18.3, predicted 6.1)
+  many  95 push  slipper_right      off 13 parts on slipper_right,tv_stand             worst 8.1 cm (real move 2.7, predicted 5.5)
+  many  98 shove coffee_table       off 14 parts on coffee_table,carafe                worst 20.3 cm (real move 23.6, predicted 34.3)
+  many  99 push  speaker_left       off  3 parts on footstool                          worst 2.3 cm (real move 11.3, predicted 13.3)
+
+== affected events under part_poses: worst part error (cm), to compare with the engine gap above
+n 72: 10th 2.4, 25th 3.2, median 8.4, 75th 22.9
+told, all events: median 0.0, 75th 0.0, 90th 1.7, 95th 7.1
+
+== the same rules against a label defined by construction: a changed object is acted on or moves (61 events; 56 of them also differ between told and part_poses)
+all moved parts within 2 cm                        91% (274/300)    92% (56/61)    95% (227/239)
+all moved parts within 3 cm                        92% (277/300)    74% (45/61)    96% (229/239)
+all moved parts within 5 cm                        94% (282/300)    64% (39/61)    97% (233/239)
+all moved parts within 8 cm                        95% (286/300)    54% (33/61)    98% (235/239)
+all moved parts within 10 cm                       97% (290/300)    51% (31/61)    99% (236/239)
+within max(2 cm, 0.1 x real move)                  91% (274/300)    92% (56/61)    95% (228/239)
+within max(3 cm, 0.1 x real move)                  92% (277/300)    74% (45/61)    96% (229/239)
+within max(5 cm, 0.1 x real move)                  94% (282/300)    64% (39/61)    97% (233/239)
+within max(2 cm, 0.25 x real move)                 92% (276/300)    87% (53/61)    96% (230/239)
+within max(3 cm, 0.25 x real move)                 93% (278/300)    67% (41/61)    97% (231/239)
+within max(5 cm, 0.25 x real move)                 94% (283/300)    62% (38/61)    97% (233/239)
+within max(2 cm, 0.5 x real move)                  93% (280/300)    84% (51/61)    97% (231/239)
+within max(3 cm, 0.5 x real move)                  94% (282/300)    64% (39/61)    97% (232/239)
+within max(5 cm, 0.5 x real move)                  95% (286/300)    59% (36/61)    98% (234/239)
+80% of moved parts within 2 cm                     93% (278/300)    87% (53/61)    95% (228/239)
+80% of moved parts within 5 cm                     95% (285/300)    49% (30/61)    97% (233/239)
+90% of moved parts within 2 cm                     92% (275/300)    92% (56/61)    95% (227/239)
+90% of moved parts within 5 cm                     94% (283/300)    61% (37/61)    97% (233/239)
+acted object only, within 2 cm                     94% (282/300)    59% (36/61)    95% (227/239)
+acted object only, within 5 cm                     96% (288/300)    44% (27/61)    97% (233/239)
+acted object only, within 10 cm                    98% (293/300)    33% (20/61)    99% (237/239)
+same objects move (still < 1, moved > 3 cm)        98% (293/300)    48% (29/61)    99% (236/239)
+  + acted object within a factor of 2              97% (291/300)    49% (30/61)    99% (236/239)
+same objects move (still < 1, moved > 5 cm)        99% (297/300)    39% (24/61)    99% (236/239)
+  + acted object within a factor of 2              99% (296/300)    41% (25/61)    99% (236/239)
+same objects move (still < 2, moved > 5 cm)        99% (296/300)    39% (24/61)    98% (235/239)
+  + acted object within a factor of 2              98% (295/300)    41% (25/61)    98% (235/239)
+same objects move (still < 2, moved > 10 cm)       99% (298/300)    28% (17/61)    99% (237/239)
+  + acted object within a factor of 2              99% (298/300)    30% (18/61)    99% (236/239)
+same parts move (still < 1, moved > 3 cm)          97% (290/300)    49% (30/61)    98% (235/239)
+  + acted part within a factor of 2                96% (288/300)    52% (32/61)    98% (235/239)
+same parts move (still < 1, moved > 5 cm)          98% (294/300)    41% (25/61)    99% (236/239)
+  + acted part within a factor of 2                97% (292/300)    44% (27/61)    99% (236/239)
+same parts move (still < 2, moved > 5 cm)          98% (294/300)    43% (26/61)    98% (235/239)
+  + acted part within a factor of 2                97% (292/300)    46% (28/61)    98% (235/239)

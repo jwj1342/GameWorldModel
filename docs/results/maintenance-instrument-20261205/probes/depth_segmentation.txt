@@ -1,0 +1,74 @@
+# 配准经不经得起分割的错（--label-bleed）：物体边界上的像素有一半被标成隔壁的物体，做 1、2、4 遍（边界大约错 1、2、4 个像素宽）。
+# 六条开发流（种子 6、7、8），同一个引擎，一台相机，两行（三条规则、被告知真相），第五轮用的版本。作业 2871814。
+################ clean
+6 streams, 502 events with something moving
+infer                400  79.7%
+told                 479  95.4%
+infer: edits 26, false 3, found 23/39
+told, mean error in the last tenth of each stream (cm): 0.2 0.3 0.3 0.4 0.5 0.3 
+seconds per row: 86 78
+################ bleed_1
+6 streams, 521 events with something moving
+infer                363  69.7%
+told                 442  84.8%
+infer: edits 20, false 3, found 17/39
+told, mean error in the last tenth of each stream (cm): 0.9 3.5 1.4 1.6 2 1.3 
+seconds per row: 355 352
+################ bleed_2
+6 streams, 526 events with something moving
+infer                340  64.6%
+told                 411  78.1%
+infer: edits 18, false 4, found 14/39
+told, mean error in the last tenth of each stream (cm): 1.8 4.8 3.8 2.8 1.3 1.4 
+seconds per row: 745 759
+################ bleed_4
+6 streams, 534 events with something moving
+infer                342  64.0%
+told                 452  84.6%
+infer: edits 9, false 0, found 9/39
+told, mean error in the last tenth of each stream (cm): 3.7 6.3 2.2 1.9 3.3 2.1 
+seconds per row: 1362 1303
+
+# 对策：配准不用离标签边界 N 个像素以内的像素（--ignore-edges N）。名字里 bleed 是分割错几个像素宽，ignore 是不用几个像素宽。作业 2872111。
+################ bleed_0_ignore_2
+6 streams, 529 events with something moving
+infer                379  71.6%
+told                 488  92.2%
+infer: edits 19, false 0, found 19/39
+told, mean error in the last tenth of each stream (cm): 0.5 1 1.5 15.6 1.4 1.1 
+seconds per row: 81 78
+################ bleed_1_ignore_1
+6 streams, 528 events with something moving
+infer                387  73.3%
+told                 472  89.4%
+infer: edits 20, false 0, found 20/39
+told, mean error in the last tenth of each stream (cm): 0.6 1 0.4 0.3 0.5 0.7 
+seconds per row: 78 82
+################ bleed_1_ignore_2
+6 streams, 543 events with something moving
+infer                366  67.4%
+told                 449  82.7%
+infer: edits 19, false 0, found 19/39
+told, mean error in the last tenth of each stream (cm): 1 4.5 0.7 283592.7 0.9 2.3 
+seconds per row: 84 84
+################ bleed_2_ignore_2
+6 streams, 546 events with something moving
+infer                344  63.0%
+told                 456  83.5%
+infer: edits 17, false 1, found 16/39
+told, mean error in the last tenth of each stream (cm): 0.7 1 1.2 283010.4 2.2 5.4 
+seconds per row: 86 79
+################ bleed_2_ignore_3
+6 streams, 539 events with something moving
+infer                316  58.6%
+told                 468  86.8%
+infer: edits 17, false 0, found 17/39
+told, mean error in the last tenth of each stream (cm): 0.7 5.2 3 2.4 2 1.4 
+seconds per row: 88 84
+################ bleed_4_ignore_5
+6 streams, 552 events with something moving
+infer                350  63.4%
+told                 392  71.0%
+infer: edits 9, false 0, found 9/39
+told, mean error in the last tenth of each stream (cm): 1.5 653846.6 4.1 551346.4 2.2 1.5 
+seconds per row: 96 94

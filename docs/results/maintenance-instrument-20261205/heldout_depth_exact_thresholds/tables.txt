@@ -1,0 +1,147 @@
+# 留出集第五轮：新种子 51 到 55，位姿从深度图配，判「动没动」的门槛不放宽（作业 2869715）；对照是同一批流上直接给位姿（作业 2869714）
+
+## 对照：一台相机，看得见的部件直接给位姿
+################ poses given, kernel: objects seen 0.86
+10 streams, 860 events with something moving
+part_poses           587  68.3%
+infer                755  87.8%
+told_on_sight        771  89.7%
+told_on_touch        765  89.0%
+told                 841  97.8%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  168  [92, 242]
+told_on_sight - infer                16  [1, 39]
+told_on_touch - told_on_sight        -6  [-29, 10]
+told - told_on_touch                 76  [38, 128]
+events right by who, per stream:
+  seed51/few: part_poses 78, infer 92, told_on_touch 91, told_on_sight 92, told 96
+  seed51/many: part_poses 59, infer 88, told_on_touch 90, told_on_sight 90, told 100
+  seed52/few: part_poses 92, infer 91, told_on_touch 94, told_on_sight 94, told 97
+  seed52/many: part_poses 56, infer 89, told_on_touch 92, told_on_sight 89, told 99
+  seed53/few: part_poses 95, infer 96, told_on_touch 97, told_on_sight 96, told 100
+  seed53/many: part_poses 44, infer 77, told_on_touch 66, told_on_sight 76, told 94
+  seed54/few: part_poses 97, infer 99, told_on_touch 99, told_on_sight 99, told 100
+  seed54/many: part_poses 74, infer 90, told_on_touch 92, told_on_sight 91, told 100
+  seed55/few: part_poses 75, infer 96, told_on_touch 96, told_on_sight 96, told 98
+  seed55/many: part_poses 57, infer 77, told_on_touch 88, told_on_sight 88, told 97
+################ poses given, isaac: objects seen 0.84
+10 streams, 875 events with something moving
+part_poses           576  65.8%
+infer                718  82.1%
+told_on_sight        733  83.8%
+told_on_touch        735  84.0%
+told                 792  90.5%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  142  [76, 211]
+told_on_sight - infer                15  [7, 25]
+told_on_touch - told_on_sight         2  [-3, 9]
+told - told_on_touch                 57  [29, 92]
+events right by who, per stream:
+  seed51/few: part_poses 76, infer 84, told_on_touch 86, told_on_sight 86, told 88
+  seed51/many: part_poses 51, infer 83, told_on_touch 85, told_on_sight 85, told 94
+  seed52/few: part_poses 93, infer 93, told_on_touch 94, told_on_sight 94, told 95
+  seed52/many: part_poses 58, infer 85, told_on_touch 88, told_on_sight 85, told 95
+  seed53/few: part_poses 94, infer 95, told_on_touch 95, told_on_sight 95, told 98
+  seed53/many: part_poses 46, infer 69, told_on_touch 73, told_on_sight 74, told 91
+  seed54/few: part_poses 85, infer 87, told_on_touch 87, told_on_sight 87, told 88
+  seed54/many: part_poses 64, infer 76, told_on_touch 78, told_on_sight 78, told 81
+  seed55/few: part_poses 77, infer 92, told_on_touch 93, told_on_sight 93, told 96
+  seed55/many: part_poses 57, infer 79, told_on_touch 81, told_on_sight 81, told 91
+
+## 位姿从深度图配
+################ kernel
+10 streams, 878 events with something moving
+part_poses           604  68.8%
+infer                757  86.2%
+told_on_sight        777  88.5%
+told_on_touch        781  89.0%
+told                 836  95.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  153  [83, 223]
+told_on_sight - infer                20  [-1, 48]
+told_on_touch - told_on_sight         4  [0, 8]
+told - told_on_touch                 55  [33, 79]
+infer: edits 52, false 10, found 42/65
+mean error in the last tenth of each stream (cm), row by row:
+  part_poses: 0.3 1.6 2.2 1.4 0.5 1.7 0.9 6.7 0.5 2 
+  infer: 0.3 0.8 0.6 0.4 0.5 1.3 0.9 8.9 0.5 1.6 
+  told_on_sight: 0.9 0.8 1.9 0.4 0.5 1.4 0.9 4.6 0.5 1.4 
+  told_on_touch: 0.9 0.8 0.3 0.2 0.5 1.4 0.9 4.6 0.5 1.4 
+  told: 1.1 2.6 0.2 0.1 0.5 1.3 0.9 0.2 0.4 0.6 
+events right by who, per stream:
+  seed51/few: part_poses 79, infer 93, told_on_touch 93, told_on_sight 93, told 95
+  seed51/many: part_poses 59, infer 88, told_on_touch 88, told_on_sight 88, told 98
+  seed52/few: part_poses 90, infer 90, told_on_touch 90, told_on_sight 90, told 92
+  seed52/many: part_poses 53, infer 86, told_on_touch 87, told_on_sight 85, told 99
+  seed53/few: part_poses 95, infer 96, told_on_touch 96, told_on_sight 96, told 99
+  seed53/many: part_poses 49, infer 75, told_on_touch 83, told_on_sight 83, told 93
+  seed54/few: part_poses 94, infer 95, told_on_touch 96, told_on_sight 95, told 97
+  seed54/many: part_poses 76, infer 87, told_on_touch 89, told_on_sight 88, told 96
+  seed55/few: part_poses 77, infer 94, told_on_touch 94, told_on_sight 94, told 98
+  seed55/many: part_poses 54, infer 75, told_on_touch 87, told_on_sight 87, told 91
+told, objects tracked at the end:
+kernel/seed51/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: slipper_right 9.3 cm)
+kernel/seed52/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 31 of 31
+kernel/seed53/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: armchair_cushion 11.8 cm, slipper_right 7.1 cm)
+kernel/seed54/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: armchair_cushion 14.5 cm, speaker_left 11.2 cm)
+kernel/seed55/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: armchair_cushion 14 cm)
+kernel/seed51/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: tv_stand 8.1 cm, tv 7.9 cm)
+kernel/seed52/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 31 of 31
+kernel/seed53/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 31 of 31
+kernel/seed54/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 31 of 31
+kernel/seed55/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: slipper_right 9.6 cm)
+################ isaac
+10 streams, 881 events with something moving
+part_poses           587  66.6%
+infer                737  83.7%
+told_on_sight        746  84.7%
+told_on_touch        753  85.5%
+told                 804  91.3%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  150  [80, 223]
+told_on_sight - infer                 9  [-4, 27]
+told_on_touch - told_on_sight         7  [2, 12]
+told - told_on_touch                 51  [27, 77]
+infer: edits 60, false 12, found 47/65
+mean error in the last tenth of each stream (cm), row by row:
+  part_poses: 0.7 3.1 0.6 1.3 0.4 0.6 0.4 4.3 4.3 1.3 
+  infer: 0.4 1.3 0.7 0.8 0.2 0.5 0.4 4.1 4.6 1.3 
+  told_on_sight: 0.4 1.3 0.3 0.8 0.2 0.3 0.4 4.1 4.5 5.6 
+  told_on_touch: 0.3 1.3 0.3 0.7 0.2 0.3 0.4 4 4.6 5.6 
+  told: 0.5 1.4 0.4 0.7 0.4 0.3 0.5 3.1 1.8 0.8 
+events right by who, per stream:
+  seed51/few: part_poses 83, infer 90, told_on_touch 94, told_on_sight 92, told 94
+  seed51/many: part_poses 52, infer 85, told_on_touch 87, told_on_sight 86, told 95
+  seed52/few: part_poses 90, infer 90, told_on_touch 89, told_on_sight 89, told 92
+  seed52/many: part_poses 56, infer 82, told_on_touch 84, told_on_sight 83, told 92
+  seed53/few: part_poses 92, infer 94, told_on_touch 94, told_on_sight 94, told 97
+  seed53/many: part_poses 43, infer 68, told_on_touch 76, told_on_sight 76, told 83
+  seed54/few: part_poses 88, infer 90, told_on_touch 90, told_on_sight 90, told 91
+  seed54/many: part_poses 72, infer 84, told_on_touch 85, told_on_sight 84, told 90
+  seed55/few: part_poses 76, infer 92, told_on_touch 94, told_on_sight 92, told 96
+  seed55/many: part_poses 54, infer 81, told_on_touch 79, told_on_sight 79, told 93
+told, objects tracked at the end:
+isaac/seed51/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: slipper_right 23.2 cm)
+isaac/seed52/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 28 of 31 (astray: carafe 9.2 cm, wine_glass 11.8 cm, slipper_left 8 cm)
+isaac/seed53/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: armchair_cushion 9.9 cm, slipper_right 10.3 cm)
+isaac/seed54/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 29 of 31 (astray: armchair_cushion 19.9 cm, tv 6.2 cm)
+isaac/seed55/few (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: speaker_right 46 cm)
+isaac/seed51/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: plant 8.5 cm)
+isaac/seed52/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 30 of 31 (astray: piano_bench 48.7 cm)
+isaac/seed53/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 31 of 31
+isaac/seed54/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 31 of 31
+isaac/seed55/many (told, 100 events)	  at the end, objects whose centre is within 5 cm of reality: 31 of 31
+
+## 规则那一行：改动次数，以及比被告知真相少对的事件各是因为什么（scripts/probes/explain_gap.mjs）
+poses_given kernel: infer edits 54, false 6, found 48/65
+depth kernel: infer edits 52, false 10, found 42/65
+poses_given isaac: infer edits 65, false 13, found 50/65
+depth isaac: infer edits 60, false 12, found 47/65
+== explain_gap, depth, kernel
+all 10 streams: infer loses 90 of 782 events to told: revealed by this very event 41, evidence there but not learned 38, a false edit 2, neither 9; wins 11
+== explain_gap, poses given, kernel
+all 10 streams: infer loses 91 of 770 events to told: revealed by this very event 47, evidence there but not learned 38, a false edit 0, neither 6; wins 5
+== explain_gap, depth, isaac
+all 10 streams: infer loses 88 of 791 events to told: revealed by this very event 42, evidence there but not learned 36, a false edit 3, neither 7; wins 21
+== explain_gap, poses given, isaac
+all 10 streams: infer loses 89 of 791 events to told: revealed by this very event 44, evidence there but not learned 33, a false edit 7, neither 5; wins 15

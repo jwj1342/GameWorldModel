@@ -1,0 +1,60 @@
+# 配准经不经得起：观测到的深度带噪声、配准用的形状和现实有出入（--depth-noise、--shape-error）
+# 六条开发流（种子 6、7、8），同一个引擎，一台相机，两行（三条规则、被告知真相）。作业 2868670。
+# 代码是第四轮冻结的配准加这两个旋钮；判「动没动」的门槛还是放宽的那一版（--depth-sigma 0.01），所以规则那一行的绝对值偏低，看的是随扰动怎么变。
+# clean 那一档什么都不加，应该和冻结版本在这六条流上一样：规则 497、被告知真相 577（全部 600 个事件），一样。
+################ clean
+6 streams, 506 events with something moving
+infer                403  79.6%
+told                 483  95.5%
+infer: edits 26, false 4, found 22/39
+told, mean error in the last tenth of each stream (cm): 0.2 0.3 0.3 0.4 0.5 0.3 
+seconds per row: 86 84
+################ noise_0.005
+6 streams, 513 events with something moving
+infer                375  73.1%
+told                 492  95.9%
+infer: edits 37, false 12, found 24/39
+told, mean error in the last tenth of each stream (cm): 0.2 0.4 0.2 0.5 1.3 0.6 
+seconds per row: 99 95
+################ noise_0.01
+6 streams, 511 events with something moving
+infer                400  78.3%
+told                 490  95.9%
+infer: edits 30, false 5, found 25/39
+told, mean error in the last tenth of each stream (cm): 0.6 0.6 0.2 0.5 0.4 0.2 
+seconds per row: 102 101
+################ noise_0.02
+6 streams, 510 events with something moving
+infer                392  76.9%
+told                 489  95.9%
+infer: edits 35, false 9, found 25/39
+told, mean error in the last tenth of each stream (cm): 0.2 0.4 1.3 0.5 0.3 0.4 
+seconds per row: 103 102
+################ noise_0.04
+6 streams, 518 events with something moving
+infer                385  74.3%
+told                 484  93.4%
+infer: edits 28, false 4, found 24/39
+told, mean error in the last tenth of each stream (cm): 0.9 0.5 0.6 0.3 1.7 0.5 
+seconds per row: 126 126
+################ shape_0.02
+6 streams, 507 events with something moving
+infer                402  79.3%
+told                 484  95.5%
+infer: edits 27, false 3, found 24/39
+told, mean error in the last tenth of each stream (cm): 0.2 0.3 0.3 0.6 0.4 0.3 
+seconds per row: 136 134
+################ shape_0.05
+6 streams, 506 events with something moving
+infer                400  79.1%
+told                 494  97.6%
+infer: edits 30, false 8, found 22/39
+told, mean error in the last tenth of each stream (cm): 0.5 0.5 0.8 1 1.9 0.5 
+seconds per row: 240 228
+################ shape_0.1
+6 streams, 509 events with something moving
+infer                392  77.0%
+told                 457  89.8%
+infer: edits 28, false 5, found 23/39
+told, mean error in the last tenth of each stream (cm): 1.6 1.3 1.3 1 2.6 1.8 
+seconds per row: 1320 1264

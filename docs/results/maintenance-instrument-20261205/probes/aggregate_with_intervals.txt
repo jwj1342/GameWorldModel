@@ -1,0 +1,48 @@
+######## same engine, unlimited push
+10 streams, 727 events with something moving
+part_poses           550  75.7%
+infer                620  85.3%
+told_on_touch        643  88.4%
+told                 694  95.5%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   70  [41, 106]
+told_on_touch - infer                23  [6, 46]
+told - told_on_touch                 51  [30, 72]
+
+######## same engine, push limited to 20 m/s2
+10 streams, 646 events with something moving
+part_poses           510  78.9%
+infer                582  90.1%
+told_on_touch        592  91.6%
+told                 638  98.8%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   72  [41, 110]
+told_on_touch - infer                10  [4, 18]
+told - told_on_touch                 46  [30, 63]
+
+sampler without options vs the 2026-12-02 script (plan and changes): same
+######## second engine, unlimited push, seeds 1-5
+10 streams, 743 events with something moving
+part_poses           513  69.0%
+infer                580  78.1%
+told_on_touch        609  82.0%
+told                 634  85.3%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   67  [37, 102]
+told_on_touch - infer                29  [8, 52]
+told - told_on_touch                 25  [5, 45]
+
+######## same, seeds 2-5 only
+8 streams, 596 events with something moving
+part_poses           405  68.0%
+infer                467  78.4%
+told_on_touch        480  80.5%
+told                 503  84.4%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   62  [34, 93]
+told_on_touch - infer                13  [-1, 29]
+told - told_on_touch                 23  [4, 43]

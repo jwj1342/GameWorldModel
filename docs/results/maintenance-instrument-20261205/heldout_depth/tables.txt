@@ -1,0 +1,91 @@
+# 留出集第三轮：位姿由副本自己从深度图配出来。作业 2860836（同一个引擎；换一个引擎的那一半一开始就停了，见 PLAN.md）和 2861424（换一个引擎，重跑）
+
+################ kernel: objects seen 0.84
+10 streams, 903 events with something moving
+part_poses           627  69.4%
+infer                721  79.8%
+told_on_sight        789  87.4%
+told_on_touch        817  90.5%
+told                 867  96.0%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                   94  [-11, 167]
+told_on_sight - infer                68  [0, 191]
+told_on_touch - told_on_sight        28  [9, 51]
+told - told_on_touch                 50  [28, 71]
+infer: edits 58, false 12, found 45/65
+told, mean error in the last tenth of each stream (cm): 0.3 13.9 0.1 0.4 0.5 0.4 0.3 0.2 4.3 0.5 
+events right by who, per stream:
+  seed11/few: part_poses 91, infer 96, told_on_touch 96, told_on_sight 96, told 98
+  seed11/many: part_poses 62, infer 84, told_on_touch 86, told_on_sight 83, told 95
+  seed12/few: part_poses 84, infer 97, told_on_touch 97, told_on_sight 97, told 99
+  seed12/many: part_poses 62, infer 85, told_on_touch 91, told_on_sight 85, told 99
+  seed13/few: part_poses 76, infer 89, told_on_touch 94, told_on_sight 94, told 93
+  seed13/many: part_poses 51, infer 17, told_on_touch 89, told_on_sight 78, told 95
+  seed14/few: part_poses 79, infer 92, told_on_touch 92, told_on_sight 92, told 96
+  seed14/many: part_poses 74, infer 84, told_on_touch 88, told_on_sight 87, told 97
+  seed15/few: part_poses 78, infer 90, told_on_touch 92, told_on_sight 90, told 94
+  seed15/many: part_poses 67, infer 84, told_on_touch 89, told_on_sight 84, told 98
+
+################ isaac: objects seen 0.83
+10 streams, 911 events with something moving
+part_poses           597  65.5%
+infer                728  79.9%
+told_on_sight        760  83.4%
+told_on_touch        719  78.9%
+told                 785  86.2%
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  131  [94, 170]
+told_on_sight - infer                32  [13, 54]
+told_on_touch - told_on_sight       -41  [-120, 16]
+told - told_on_touch                 66  [12, 138]
+infer: edits 59, false 19, found 39/65
+told, mean error in the last tenth of each stream (cm): 0.6 14.5 0.2 14.6 11.1 0.5 0.3 0.2 440265.4 0.9 
+events right by who, per stream:
+  seed11/few: part_poses 86, infer 89, told_on_touch 90, told_on_sight 90, told 92
+  seed11/many: part_poses 57, infer 77, told_on_touch 85, told_on_sight 87, told 91
+  seed12/few: part_poses 76, infer 86, told_on_touch 91, told_on_sight 86, told 91
+  seed12/many: part_poses 63, infer 71, told_on_touch 54, told_on_sight 70, told 89
+  seed13/few: part_poses 69, infer 77, told_on_touch 85, told_on_sight 85, told 82
+  seed13/many: part_poses 52, infer 76, told_on_touch 86, told_on_sight 81, told 94
+  seed14/few: part_poses 82, infer 92, told_on_touch 94, told_on_sight 94, told 95
+  seed14/many: part_poses 70, infer 84, told_on_touch 88, told_on_sight 87, told 98
+  seed15/few: part_poses 64, infer 80, told_on_touch 49, told_on_sight 83, told 46
+  seed15/many: part_poses 67, infer 85, told_on_touch 86, told_on_sight 86, told 96
+
+# 出问题的三条同引擎流上跟丢了什么（scripts/probes/track_loss.mjs）
+kernel/seed13/many (infer, 100 events)
+  mean error by fifth of the stream (cm): 1 128905.6 407298 674562.3 954661
+  still off by more than 5 cm at the end: 3 of 31 objects
+    slipper_right: 33784821 cm, since event 19 (push tv#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 8 cm sideways, -3.7 cm in height, 90 deg in tilt
+    cardboard_boxes: 39.6 cm, since event 36 (push cardboard_boxes#0); at that event reality moved it 20 cm and tilted it 0 deg, the copy was off by 20 cm sideways, 0 cm in height, 0 deg in tilt
+    bowl: 8.1 cm, since event 5 (shove carafe#0); at that event reality moved it 62.5 cm and tilted it 90 deg, the copy was off by 17.1 cm sideways, 4.8 cm in height, 90 deg in tilt
+  pose corrections: 106 in all; most corrected: bowl 22 (largest 17.9 cm), slipper_left 20 (largest 21.2 cm), carafe 19 (largest 33.5 cm), coffee_table 8 (largest 18.7 cm), speaker_left 8 (largest 71.5 cm), speaker_right 7 (largest 73.6 cm), footstool 5 (largest 23.8 cm), tv 5 (largest 79.4 cm)
+kernel/seed13/many (part_poses, 100 events)
+  mean error by fifth of the stream (cm): 1.2 5.7 9.2 7.1 7.5
+  still off by more than 5 cm at the end: 4 of 31 objects
+    plant: 160.4 cm, since event 30 (push plant#0); at that event reality moved it 1.7 cm and tilted it 0 deg, the copy was off by 11.3 cm sideways, 0.5 cm in height, 2 deg in tilt
+    cardboard_boxes: 39.6 cm, since event 36 (push cardboard_boxes#0); at that event reality moved it 20 cm and tilted it 0 deg, the copy was off by 20 cm sideways, 0 cm in height, 0 deg in tilt
+    tv: 14.5 cm, since event 88 (push tv#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 5.1 cm sideways, 0.4 cm in height, 2 deg in tilt
+    bowl: 8.4 cm, since event 5 (shove carafe#0); at that event reality moved it 62.5 cm and tilted it 90 deg, the copy was off by 17.1 cm sideways, 4.8 cm in height, 90 deg in tilt
+  pose corrections: 213 in all; most corrected: wine_glass 52 (largest 54.3 cm), speaker_right 41 (largest 43.6 cm), bowl 29 (largest 17.9 cm), carafe 23 (largest 33.6 cm), coffee_table 19 (largest 30.1 cm), slipper_left 14 (largest 35.1 cm), speaker_left 11 (largest 71.7 cm), footstool 7 (largest 13.3 cm)
+kernel/seed13/many (told_on_sight, 100 events)
+  mean error by fifth of the stream (cm): 0.5 6.6 9.8 8.7 10.7
+  still off by more than 5 cm at the end: 6 of 31 objects
+    plant: 165.4 cm, since event 30 (push plant#0); at that event reality moved it 1.7 cm and tilted it 0 deg, the copy was off by 11.3 cm sideways, 0.7 cm in height, 4 deg in tilt
+    piano_bench: 89.9 cm, since event 77 (push plant#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 61.4 cm sideways, 20.8 cm in height, 121 deg in tilt
+    cardboard_boxes: 39.6 cm, since event 36 (push cardboard_boxes#0); at that event reality moved it 20 cm and tilted it 0 deg, the copy was off by 20 cm sideways, 0 cm in height, 0 deg in tilt
+    speaker_left: 28.2 cm, since event 20 (shove speaker_left#0); at that event reality moved it 29.3 cm and tilted it 30 deg, the copy was off by 1.9 cm sideways, 0.1 cm in height, 9 deg in tilt
+    tv: 14.3 cm, since event 17 (push tv#0); at that event reality moved it 0 cm and tilted it 0 deg, the copy was off by 14 cm sideways, -0.3 cm in height, 2 deg in tilt
+    bowl: 8.9 cm, since event 5 (shove carafe#0); at that event reality moved it 62.5 cm and tilted it 90 deg, the copy was off by 17.1 cm sideways, 4.8 cm in height, 90 deg in tilt
+  pose corrections: 168 in all; most corrected: speaker_left 86 (largest 12.8 cm), bowl 21 (largest 17.9 cm), carafe 15 (largest 13 cm), speaker_right 13 (largest 71.1 cm), coffee_table 9 (largest 18.7 cm), piano_bench 7 (largest 17.8 cm), wine_glass 3 (largest 16.3 cm), subwoofer 3 (largest 3.3 cm)
+kernel/seed11/many (told, 100 events)
+  mean error by fifth of the stream (cm): 1.4 4.6 5.4 4.8 4.8
+  still off by more than 5 cm at the end: 1 of 31 objects
+    plant: 141.8 cm, since event 14 (push tv#0); at that event reality moved it 44.8 cm and tilted it 96 deg, the copy was off by 19.5 cm sideways, 39.5 cm in height, 93 deg in tilt
+  pose corrections: 61 in all; most corrected: piano_bench 17 (largest 48 cm), piano 13 (largest 1.8 cm), speaker_right 11 (largest 3.3 cm), wine_glass 5 (largest 7.9 cm), coffee_table 4 (largest 4.3 cm), tv_stand 3 (largest 12.5 cm), bowl 2 (largest 4.3 cm), speaker_left 2 (largest 6.5 cm)
+kernel/seed15/few (told, 100 events)
+  mean error by fifth of the stream (cm): 0.1 5 5.7 6.4 7
+  still off by more than 5 cm at the end: 2 of 31 objects
+    speaker_right: 157.9 cm, since event 23 (push speaker_right#0); at that event reality moved it 33.9 cm and tilted it 95 deg, the copy was off by 33.4 cm sideways, 3.9 cm in height, 95 deg in tilt
+    coffee_table: 10 cm, since event 58 (shove carafe#0); at that event reality moved it 2 cm and tilted it 4 deg, the copy was off by 5.2 cm sideways, 1.5 cm in height, 5 deg in tilt
+  pose corrections: 105 in all; most corrected: carafe 55 (largest 41.8 cm), coffee_table 18 (largest 37.4 cm), wine_glass 12 (largest 19.9 cm), armchair 5 (largest 18.7 cm), slipper_left 4 (largest 14.6 cm), bowl 3 (largest 15.2 cm), footstool 3 (largest 17.3 cm), speaker_left 1 (largest 2 cm)

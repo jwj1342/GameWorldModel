@@ -1,0 +1,138 @@
+seed 21 three: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed21/three/stream.json: 100 actions on 18 things, changes 25:add(arrival_1) 70:add(arrival_2) 81:add(arrival_3)
+seed 21 mixed: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed21/mixed/stream.json: 100 actions on 19 things, changes 25:add(arrival_1) 26:merge(armchair_cushion->armchair) 70:add(arrival_2) 79:to_movable(tv_stand) 81:add(arrival_3) 85:to_static(piano_be
+seed 21 six: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed21/six/stream.json: 100 actions on 21 things, changes 25:add(arrival_1) 55:add(arrival_2) 65:add(arrival_3) 70:add(arrival_4) 81:add(arrival_5) 84:add(arrival_6)
+seed 22 three: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed22/three/stream.json: 100 actions on 18 things, changes 11:add(arrival_1) 32:add(arrival_2) 88:add(arrival_3)
+seed 22 mixed: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed22/mixed/stream.json: 100 actions on 21 things, changes 11:add(arrival_1) 32:add(arrival_2) 37:to_movable(tv_stand) 61:to_movable(sofa) 81:to_movable(piano) 88:add(arrival_3)
+seed 22 six: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed22/six/stream.json: 100 actions on 21 things, changes 11:add(arrival_1) 29:add(arrival_2) 32:add(arrival_3) 68:add(arrival_4) 78:add(arrival_5) 88:add(arrival_6)
+seed 23 three: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed23/three/stream.json: 100 actions on 18 things, changes 34:add(arrival_1) 47:add(arrival_2) 77:add(arrival_3)
+seed 23 mixed: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed23/mixed/stream.json: 100 actions on 20 things, changes 26:to_movable(tv_stand) 34:add(arrival_1) 47:add(arrival_2) 52:merge(armchair_cushion->armchair) 77:add(arrival_3) 85:to_movable(sofa)
+seed 23 six: wrote work/world-maintenance/20261205-next-experiments/arrivals/seed23/six/stream.json: 100 actions on 21 things, changes 32:add(arrival_1) 34:add(arrival_2) 47:add(arrival_3) 63:add(arrival_4) 77:add(arrival_5) 80:add(arrival_6)
+
+################ three
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed21/three/kernel: 3 changes, 94 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  71   65      -     -     -  false           6.301
+part_poses             73   68      -     -     -  false           7.256
+infer                  73   68      0     0   0/3  false           7.163
+appear                 92   81      3     0   3/3  true            9.055
+told_on_touch          91   83      -     -     -  true            8.664
+told                   94   85      -     -     -  true            8.816
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed22/three/kernel: 3 changes, 99 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  63   33      -     -     -  false           6.52
+part_poses             68   55      -     -     -  false           9.695
+infer                  66   53      5     5   0/3  false           9.473
+appear                 89   70      5     2   3/3  true            10.826
+told_on_touch          90   74      -     -     -  true            8.426
+told                   95   82      -     -     -  true            8.604
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed23/three/kernel: 3 changes, 94 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  74   74      -     -     -  false           5.845
+part_poses             73   70      -     -     -  false           6.346
+infer                  73   70      0     0   0/3  false           6.251
+appear                 93   85      3     0   3/3  true            7.982
+told_on_touch          90   87      -     -     -  true            7.72
+told                   93   89      -     -     -  true            7.914
+3 streams, 287 events with something moving
+never                208  72.5%
+part_poses           214  74.6%
+infer                212  73.9%
+appear               274  95.5%
+told_on_touch        271  94.4%
+told                 282  98.3%
+
+difference between neighbouring rows, events (95% interval over streams):
+part_poses - never                    6  [-3, 15]
+infer - part_poses                   -2  [-6, 0]
+appear - infer                       62  [57, 69]
+told_on_touch - appear               -3  [-9, 3]
+told - told_on_touch                 11  [9, 15]
+
+################ mixed
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed21/mixed/kernel: 6 changes, 91 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  65   53      -     -     -  false           7.441
+part_poses             68   62      -     -     -  false           7.286
+infer                  78   74      2     0   2/6  false           7.194
+appear                 89   83      5     0   5/6  false           8.181
+told_on_touch          86   82      -     -     -  false           7.871
+told                   91   87      -     -     -  true            8.16
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed22/mixed/kernel: 6 changes, 97 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  54   26      -     -     -  false           6.492
+part_poses             64   50      -     -     -  false           11.476
+infer                  66   50      7     4   3/6  false           13.459
+appear                 85   65     10     4   6/6  true            13.309
+told_on_touch          86   72      -     -     -  true            10.125
+told                   93   76      -     -     -  true            10.433
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed23/mixed/kernel: 6 changes, 93 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  44   41      -     -     -  false           5.724
+part_poses             65   51      -     -     -  false           6.819
+infer                  74   66      3     0   3/6  false           7.122
+appear                 87   71      6     0   6/6  true            8.85
+told_on_touch          86   73      -     -     -  true            8.695
+told                   93   83      -     -     -  true            8.879
+3 streams, 281 events with something moving
+never                163  58.0%
+part_poses           197  70.1%
+infer                218  77.6%
+appear               261  92.9%
+told_on_touch        258  91.8%
+told                 277  98.6%
+
+difference between neighbouring rows, events (95% interval over streams):
+part_poses - never                   34  [9, 63]
+infer - part_poses                   21  [6, 30]
+appear - infer                       43  [33, 57]
+told_on_touch - appear               -3  [-9, 3]
+told - told_on_touch                 19  [15, 21]
+
+################ six
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed21/six/kernel: 6 changes, 93 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  65   59      -     -     -  false           5.449
+part_poses             65   61      -     -     -  false           6.726
+infer                  65   61      0     0   0/6  false           6.618
+appear                 88   79      7     1   6/6  false           9.47
+told_on_touch          85   80      -     -     -  true            8.518
+told                   91   87      -     -     -  true            8.99
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed22/six/kernel: 6 changes, 98 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  54   30      -     -     -  false           5.58
+part_poses             62   46      -     -     -  false           6.537
+infer                  60   44      2     2   0/6  false           6.275
+appear                 93   69      8     2   6/6  true            9.885
+told_on_touch          89   72      -     -     -  true            9.257
+told                   94   78      -     -     -  true            9.704
+
+== work/world-maintenance/20261205-next-experiments/arrivals/seed23/six/kernel: 6 changes, 94 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  64   56      -     -     -  false           5.821
+part_poses             65   58      -     -     -  false           6.313
+infer                  65   58      0     0   0/6  false           6.195
+appear                 91   78      6     0   6/6  true            8.596
+told_on_touch          87   80      -     -     -  true            8.01
+told                   93   87      -     -     -  true            8.279
+3 streams, 285 events with something moving
+never                183  64.2%
+part_poses           192  67.4%
+infer                190  66.7%
+appear               272  95.4%
+told_on_touch        261  91.6%
+told                 278  97.5%
+
+difference between neighbouring rows, events (95% interval over streams):
+part_poses - never                    9  [0, 24]
+infer - part_poses                   -2  [-6, 0]
+appear - infer                       82  [69, 99]
+told_on_touch - appear              -11  [-12, -9]
+told - told_on_touch                 17  [15, 18]

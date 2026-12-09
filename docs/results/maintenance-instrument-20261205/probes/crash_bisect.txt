@@ -1,0 +1,59 @@
+compute2
+== drop []
+replayed 125 items; splits [["armchair_cushion#0"]]; now carry armchair_cushion#0
+wasm://wasm/007b5d42:1
+RuntimeError: unreachable
+    at s.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:45332)
+    at Rg.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:125066)
+    at pg.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:135959)
+    at Physics.step (file:///scratch/jwj/research/GameWorldModel/kernel/physics.js:198:23)
+Node.js v24.22.3
+exit 1
+== drop [NOSPLIT]
+replayed 125 items; splits []; now carry armchair_cushion#0
+survived
+exit 0
+== drop [to_static:armchair_cushion_1]
+replayed 124 items; splits [["armchair_cushion#0"]]; now carry armchair_cushion#0
+survived
+exit 0
+== drop [to_static:armchair]
+replayed 124 items; splits [["armchair_cushion#0"]]; now carry armchair_cushion#0
+survived
+exit 0
+== drop [to_static:armchair,to_static:armchair_cushion_1]
+replayed 123 items; splits [["armchair_cushion#0"]]; now carry armchair_cushion#0
+survived
+exit 0
+== drop [*:armchair_cushion_1]
+replayed 121 items; splits [["armchair_cushion#0","armchair_cushion#1","armchair_cushion#2","armchair_cushion#3","armchair_cushion#4"]]; now carry armchair_cushion#0
+survived
+exit 0
+== drop [merge:armchair_cushion,*:armchair_cushion_1,to_static:armchair]
+replayed 119 items; splits []; now carry armchair_cushion#0
+survived
+exit 0
+== drop [friction:*]
+replayed 121 items; splits [["armchair_cushion#0"]]; now carry armchair_cushion#0
+wasm://wasm/007b5d42:1
+RuntimeError: unreachable
+    at s.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:45332)
+    at Rg.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:125066)
+    at pg.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:135959)
+    at Physics.step (file:///scratch/jwj/research/GameWorldModel/kernel/physics.js:198:23)
+Node.js v24.22.3
+exit 1
+== drop [to_static:speaker_right]
+replayed 124 items; splits [["armchair_cushion#0"]]; now carry armchair_cushion#0
+wasm://wasm/007b5d42:1
+RuntimeError: unreachable
+    at s.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:45332)
+    at Rg.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:125066)
+    at pg.step (file:///scratch/jwj/research/GameWorldModel/work/bench/node/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs:1:135959)
+    at Physics.step (file:///scratch/jwj/research/GameWorldModel/kernel/physics.js:198:23)
+Node.js v24.22.3
+exit 1
+== drop [set_pose:*]
+replayed 52 items; splits [["armchair_cushion#0"]]; now carry armchair_cushion#0
+survived
+exit 0

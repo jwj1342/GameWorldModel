@@ -1,0 +1,95 @@
+######## same engine, seeds 1-5, rules
+work/world-maintenance/20261205-next-experiments/awake/kernel/few: infer loses 6 of 67 events to told: revealed by this very event 3, evidence there but not learned 3, a false edit 0, neither 0; wins 1 that told gets wrong
+  27 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  28 push speaker_left#0: to_static(subwoofer) still not learned; moved differently: subwoofer
+  43 carry armchair_cushion#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair
+work/world-maintenance/20261205-next-experiments/awake/kernel/many: infer loses 9 of 74 events to told: revealed by this very event 4, evidence there but not learned 5, a false edit 0, neither 0; wins 0 that told gets wrong
+  27 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  69 push alcove_shelves#0: to_movable(alcove_shelves) still not learned; moved differently: fireplace
+  82 shove carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  85 shove fireplace#0: to_static(speaker_right) still not learned; moved differently: speaker_right
+  89 push fireplace#0: to_movable(tv_stand) still not learned; moved differently: tv_stand
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed2/few: infer loses 5 of 73 events to told: revealed by this very event 2, evidence there but not learned 0, a false edit 0, neither 3; wins 3 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed3/few: infer loses 4 of 72 events to told: revealed by this very event 2, evidence there but not learned 0, a false edit 0, neither 2; wins 3 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed4/few: infer loses 2 of 62 events to told: revealed by this very event 1, evidence there but not learned 1, a false edit 0, neither 0; wins 1 that told gets wrong
+  72 push fireplace#0: to_movable(fireplace) still not learned; moved differently: tv, speaker_left, speaker_right
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed5/few: infer loses 4 of 73 events to told: revealed by this very event 3, evidence there but not learned 1, a false edit 0, neither 0; wins 1 that told gets wrong
+  82 push speaker_right#0: to_static(plant) still not learned; moved differently: speaker_right, plant
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed2/many: infer loses 14 of 59 events to told: revealed by this very event 8, evidence there but not learned 6, a false edit 0, neither 0; wins 1 that told gets wrong
+  29 push tv#0: to_static(speaker_right) still not learned; moved differently: speaker_right
+  47 shove armchair_cushion#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair
+  77 push armchair_cushion#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair
+  80 push coffee_table#0: to_static(wine_glass) still not learned; moved differently: wine_glass
+  84 push sofa#0: to_static(wine_glass) still not learned; moved differently: sofa, wine_glass
+  87 carry armchair_cushion#0: merge(armchair_cushion->armchair) still not learned; moved differently: sofa
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed3/many: infer loses 10 of 69 events to told: revealed by this very event 7, evidence there but not learned 1, a false edit 0, neither 2; wins 0 that told gets wrong
+  37 push armchair#0: merge(armchair_cushion->armchair), to_static(footstool) still not learned; moved differently: footstool
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed4/many: infer loses 10 of 58 events to told: revealed by this very event 8, evidence there but not learned 2, a false edit 0, neither 0; wins 1 that told gets wrong
+  54 shove footstool#0: to_movable(sofa) still not learned; moved differently: sofa
+  84 push radiator#0: to_movable(cardboard_boxes) still not learned; moved differently: cardboard_boxes
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed5/many: infer loses 22 of 76 events to told: revealed by this very event 6, evidence there but not learned 15, a false edit 0, neither 1; wins 1 that told gets wrong
+  32 shove armchair_cushion#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair, footstool, bowl, wine_glass, slipper_left, subwoofer, tv, speaker_right
+  34 push slipper_left#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair_cushion, bowl, wine_glass
+  45 shove armchair_cushion#0: merge(armchair_cushion->armchair) still not learned; moved differently: 
+  47 push armchair#0: merge(armchair_cushion->armchair) still not learned; moved differently: 
+  50 push slipper_left#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair_cushion, footstool
+  53 shove armchair#0: merge(armchair_cushion->armchair) still not learned; moved differently: 
+  63 shove sofa#0: merge(armchair_cushion->armchair), to_static(door) still not learned; moved differently: door, armchair, armchair_cushion, speaker_right
+  64 shove footstool#0: to_static(tv) still not learned; moved differently: tv, speaker_right
+  66 push carafe#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair, armchair_cushion, footstool
+  80 push armchair#0: merge(armchair_cushion->armchair) still not learned; moved differently: footstool
+  91 carry slipper_left#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair_cushion, footstool
+  93 shove slipper_left#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair_cushion, footstool, slipper_left
+  94 push slipper_left#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair_cushion, footstool, slipper_left
+  96 push footstool#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair_cushion
+  97 push armchair_cushion#0: merge(armchair_cushion->armchair) still not learned; moved differently: armchair, slipper_left
+
+all 10 streams: infer loses 86 of 683 events to told: revealed by this very event 44, evidence there but not learned 34, a false edit 0, neither 8; wins 12
+
+######## same engine, seeds 1-5, search by who moved
+work/world-maintenance/20261205-next-experiments/awake/kernel/few: repair_who loses 4 of 66 events to told: revealed by this very event 3, evidence there but not learned 0, a false edit 1, neither 0; wins 0 that told gets wrong
+work/world-maintenance/20261205-next-experiments/awake/kernel/many: repair_who loses 7 of 74 events to told: revealed by this very event 5, evidence there but not learned 2, a false edit 0, neither 0; wins 0 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed2/few: repair_who loses 8 of 73 events to told: revealed by this very event 1, evidence there but not learned 1, a false edit 3, neither 3; wins 3 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed3/few: repair_who loses 4 of 72 events to told: revealed by this very event 2, evidence there but not learned 0, a false edit 0, neither 2; wins 2 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed4/few: repair_who loses 2 of 62 events to told: revealed by this very event 1, evidence there but not learned 1, a false edit 0, neither 0; wins 1 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed5/few: repair_who loses 5 of 71 events to told: revealed by this very event 3, evidence there but not learned 0, a false edit 2, neither 0; wins 1 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed2/many: repair_who loses 12 of 58 events to told: revealed by this very event 10, evidence there but not learned 1, a false edit 1, neither 0; wins 1 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed3/many: repair_who loses 8 of 68 events to told: revealed by this very event 7, evidence there but not learned 0, a false edit 0, neither 1; wins 0 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed4/many: repair_who loses 9 of 58 events to told: revealed by this very event 9, evidence there but not learned 0, a false edit 0, neither 0; wins 1 that told gets wrong
+work/world-maintenance/20261205-next-experiments/seeds_awake/seed5/many: repair_who loses 21 of 75 events to told: revealed by this very event 6, evidence there but not learned 14, a false edit 0, neither 1; wins 1 that told gets wrong
+
+all 10 streams: repair_who loses 80 of 677 events to told: revealed by this very event 47, evidence there but not learned 19, a false edit 7, neither 7; wins 10
+
+######## second engine, seed 1, rules
+work/world-maintenance/20261205-next-experiments/awake/fast/isaac/still: infer loses 0 of 67 events to told: revealed by this very event 0, evidence there but not learned 0, a false edit 0, neither 0; wins 0 that told gets wrong
+work/world-maintenance/20261205-next-experiments/awake/fast/isaac/few: infer loses 7 of 67 events to told: revealed by this very event 2, evidence there but not learned 1, a false edit 4, neither 0; wins 0 that told gets wrong
+  28 push speaker_left#0: to_static(subwoofer) still not learned; moved differently: subwoofer
+work/world-maintenance/20261205-next-experiments/awake/fast/isaac/many: infer loses 15 of 76 events to told: revealed by this very event 3, evidence there but not learned 9, a false edit 1, neither 2; wins 4 that told gets wrong
+  27 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  34 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  51 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: carafe
+  63 shove alcove_shelves#0: to_movable(alcove_shelves) still not learned; moved differently: alcove_shelves
+  74 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: carafe
+  82 shove carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  83 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: carafe
+  93 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  98 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: carafe
+
+all 3 streams: infer loses 22 of 210 events to told: revealed by this very event 5, evidence there but not learned 10, a false edit 5, neither 2; wins 4
+
+######## second engine, seed 1, search by who moved
+work/world-maintenance/20261205-next-experiments/awake/search/isaac/still: repair_who loses 0 of 67 events to told: revealed by this very event 0, evidence there but not learned 0, a false edit 0, neither 0; wins 0 that told gets wrong
+work/world-maintenance/20261205-next-experiments/awake/search/isaac/few: repair_who loses 7 of 67 events to told: revealed by this very event 2, evidence there but not learned 1, a false edit 4, neither 0; wins 0 that told gets wrong
+  28 push speaker_left#0: to_static(subwoofer) still not learned; moved differently: subwoofer
+work/world-maintenance/20261205-next-experiments/awake/search/isaac/many: repair_who loses 19 of 76 events to told: revealed by this very event 3, evidence there but not learned 9, a false edit 2, neither 5; wins 4 that told gets wrong
+  27 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  34 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  51 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: carafe
+  63 shove alcove_shelves#0: to_movable(alcove_shelves) still not learned; moved differently: door, alcove_shelves, piano_bench
+  74 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: door, plant, carafe
+  82 shove carafe#0: merge(carafe->coffee_table) still not learned; moved differently: door, coffee_table
+  83 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: door, carafe
+  93 push carafe#0: merge(carafe->coffee_table) still not learned; moved differently: coffee_table
+  98 shove coffee_table#0: merge(carafe->coffee_table) still not learned; moved differently: carafe
+
+all 3 streams: repair_who loses 26 of 210 events to told: revealed by this very event 5, evidence there but not learned 10, a false edit 6, neither 5; wins 4

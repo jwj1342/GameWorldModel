@@ -1,0 +1,40 @@
+compute1
+== merge a rider into what it sits on (4 pairs)
+armchair_cushion -> armchair
+   merge:               moved 0.68 cm (dy -0.68); most-moved other: floor 0.00 cm
+   wake only:           moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   600 more frames:     moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   then merge:          moved 0.68 cm (dy -0.68); most-moved other: floor 0.00 cm
+bowl -> coffee_table
+   merge:               moved 0.86 cm (dy 0.00); most-moved other: wine_glass 4.77 cm
+   wake only:           moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   600 more frames:     moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   then merge:          moved 0.86 cm (dy 0.00); most-moved other: wine_glass 4.77 cm
+carafe -> coffee_table
+   merge:               moved 1.27 cm (dy 0.00); most-moved other: wine_glass 3.52 cm
+   wake only:           moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   600 more frames:     moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   then merge:          moved 1.27 cm (dy 0.00); most-moved other: wine_glass 3.52 cm
+wine_glass -> coffee_table
+   merge:               moved 1.49 cm (dy -1.38); most-moved other: bowl 0.69 cm
+   wake only:           moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   600 more frames:     moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+   then merge:          moved 1.49 cm (dy -1.38); most-moved other: bowl 0.69 cm
+
+== make a fixed thing movable and leave it alone for 60 frames, then 240 more
+radiator           moved 17.99 cm (dy -17.99); most-moved other: floor 0.00 cm
+                   +240: moved 0.12 cm (dy -0.02); most-moved other: floor 0.00 cm
+cardboard_boxes    moved 0.01 cm (dy -0.01); most-moved other: floor 0.00 cm
+                   +240: moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+alcove_shelves     moved 0.00 cm (dy -0.00); most-moved other: plant 0.00 cm
+                   +240: moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+fireplace          moved 0.01 cm (dy -0.01); most-moved other: speaker_left 0.00 cm
+                   +240: moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+sofa               moved 0.00 cm (dy -0.00); most-moved other: wine_glass 0.00 cm
+                   +240: moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+tv_stand           moved 0.00 cm (dy -0.00); most-moved other: tv 0.03 cm
+                   +240: moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+piano              moved 0.20 cm (dy -0.20); most-moved other: door 0.03 cm
+                   +240: moved 0.00 cm (dy 0.00); most-moved other: floor 0.00 cm
+
+== leave the untouched world alone for 600 frames: who is still moving after the 150-frame settle

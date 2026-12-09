@@ -1,0 +1,49 @@
+== seed6_few
+probe when untouched for more than 0     events: 100 probes, 5 of them revealed something; use events right 63/75
+probe when untouched for more than 5     events:  70 probes, 3 of them revealed something; use events right 66/77
+probe when untouched for more than 10    events:  49 probes, 2 of them revealed something; use events right 69/81
+probe when untouched for more than 20    events:  32 probes, 0 of them revealed something; use events right 75/86
+probe when untouched for more than 50    events:  18 probes, 0 of them revealed something; use events right 71/83
+probe when untouched for more than never events:   0 probes, 0 of them revealed something; use events right 75/84
+== seed6_many
+probe when untouched for more than 0     events: 100 probes, 6 of them revealed something; use events right 57/71
+probe when untouched for more than 5     events:  76 probes, 5 of them revealed something; use events right 61/75
+probe when untouched for more than 10    events:  56 probes, 5 of them revealed something; use events right 63/75
+probe when untouched for more than 20    events:  44 probes, 5 of them revealed something; use events right 68/76
+probe when untouched for more than 50    events:  26 probes, 6 of them revealed something; use events right 72/82
+probe when untouched for more than never events:   0 probes, 0 of them revealed something; use events right 75/84
+== seed7_few
+probe when untouched for more than 0     events: 100 probes, 3 of them revealed something; use events right 76/77
+probe when untouched for more than 5     events:  73 probes, 2 of them revealed something; use events right 72/74
+probe when untouched for more than 10    events:  58 probes, 2 of them revealed something; use events right 82/82
+probe when untouched for more than 20    events:  36 probes, 2 of them revealed something; use events right 78/79
+probe when untouched for more than 50    events:  20 probes, 1 of them revealed something; use events right 77/79
+probe when untouched for more than never events:   0 probes, 0 of them revealed something; use events right 80/85
+== seed7_many
+probe when untouched for more than 0     events: 100 probes, 8 of them revealed something; use events right 62/64
+probe when untouched for more than 5     events:  66 probes, 7 of them revealed something; use events right 60/63
+probe when untouched for more than 10    events:  50 probes, 5 of them revealed something; use events right 61/70
+probe when untouched for more than 20    events:  40 probes, 5 of them revealed something; use events right 62/67
+probe when untouched for more than 50    events:  21 probes, 4 of them revealed something; use events right 65/71
+probe when untouched for more than never events:   0 probes, 0 of them revealed something; use events right 62/75
+== seed8_few
+probe when untouched for more than 0     events: 100 probes, 4 of them revealed something; use events right 70/79
+probe when untouched for more than 5     events:  77 probes, 3 of them revealed something; use events right 65/70
+probe when untouched for more than 10    events:  59 probes, 3 of them revealed something; use events right 74/78
+probe when untouched for more than 20    events:  38 probes, 2 of them revealed something; use events right 76/79
+probe when untouched for more than 50    events:  19 probes, 2 of them revealed something; use events right 80/81
+probe when untouched for more than never events:   0 probes, 0 of them revealed something; use events right 82/85
+== seed8_many
+probe when untouched for more than 0     events: 100 probes, 9 of them revealed something; use events right 63/64
+probe when untouched for more than 5     events:  65 probes, 7 of them revealed something; use events right 57/61
+probe when untouched for more than 10    events:  53 probes, 6 of them revealed something; use events right 59/67
+probe when untouched for more than 20    events:  37 probes, 4 of them revealed something; use events right 61/67
+probe when untouched for more than 50    events:  23 probes, 2 of them revealed something; use events right 59/69
+probe when untouched for more than never events:   0 probes, 0 of them revealed something; use events right 64/76
+== all six streams
+untouched for more than 0: probes 600, revealed by a probe 35, use events right 391/430 = 90.9%
+untouched for more than 5: probes 427, revealed by a probe 27, use events right 381/420 = 90.7%
+untouched for more than 10: probes 325, revealed by a probe 23, use events right 408/453 = 90.1%
+untouched for more than 20: probes 227, revealed by a probe 18, use events right 420/454 = 92.5%
+untouched for more than 50: probes 127, revealed by a probe 15, use events right 424/465 = 91.2%
+untouched for more than never: probes 0, revealed by a probe 0, use events right 438/489 = 89.6%

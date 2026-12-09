@@ -1,0 +1,134 @@
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed2/few: 3 changes, 76 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  36   12      -     -     -  false           7.548
+part_poses             52   25      -     -     -  false           7.695
+rules_told             41   18      -     -     -  true            5.562
+infer                  58   31      4     1   3/3  false           9.364
+infer_all              54   30     21    18   3/3  false           8.655
+infer_all_twice        56   28      8     5   3/3  true            9.472
+told                   57   31      -     -     -  true            12.332
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed3/few: 3 changes, 73 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  41    6      -     -     -  false           8.09
+part_poses             60   24      -     -     -  false           8.546
+rules_told             44   17      -     -     -  true            3.873
+infer                  64   27      5     3   2/3  false           8.188
+infer_all              62   26      9     7   2/3  false           8.06
+infer_all_twice        65   26      2     0   2/3  false           8.316
+told                   62   26      -     -     -  true            8.37
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed4/few: 3 changes, 68 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  47   16      -     -     -  false           8.112
+part_poses             59   35      -     -     -  false           10.037
+rules_told             44   19      -     -     -  true            6.899
+infer                  60   42      2     1   1/3  false           9.059
+infer_all              59   40      7     6   1/3  false           9.163
+infer_all_twice        59   35      1     0   1/3  false           9.766
+told                   59   38      -     -     -  true            20.52
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed5/few: 3 changes, 82 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  48   16      -     -     -  false           7.497
+part_poses             65   29      -     -     -  false           7.912
+rules_told             63   38      -     -     -  true            3.48
+infer                  67   36      6     3   3/3  false           7.712
+infer_all              68   30     12     8   3/3  false           7.098
+infer_all_twice        70   31      3     0   3/3  true            7.635
+told                   75   42      -     -     -  true            7.489
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed2/many: 10 changes, 77 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  28   13      -     -     -  false           6.938
+part_poses             34   15      -     -     -  false           9.539
+rules_told             60   35      -     -     -  true            3.107
+infer                  52   33     11     2  9/10  false           7.715
+infer_all              58   38     18     7 10/10  false           6.667
+infer_all_twice        53   31     11     3  8/10  false           7.483
+told                   65   41      -     -     -  true            7.208
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed3/many: 10 changes, 75 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  35    6      -     -     -  false           8.328
+part_poses             54   24      -     -     -  false           8.135
+rules_told             52   24      -     -     -  true            4.425
+infer                  63   31      7     0  7/10  false           8.343
+infer_all              62   31      9     2  7/10  false           8.126
+infer_all_twice        60   30      7     0  7/10  false           8.396
+told                   66   35      -     -     -  true            9.123
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed4/many: 10 changes, 69 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  30   11      -     -     -  false           8.033
+part_poses             34   21      -     -     -  false           8.435
+rules_told             46   24      -     -     -  true            4.725
+infer                  45   29      9     2  7/10  false           7.98
+infer_all              49   28     17     8  9/10  false           8.339
+infer_all_twice        48   29     11     2  9/10  false           8.974
+told                   57   37      -     -     -  true            10.671
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/fast/seed5/many: 10 changes, 85 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  40   16      -     -     -  false           7.528
+part_poses             56   25      -     -     -  false           7.56
+rules_told             61   34      -     -     -  true            5.845
+infer                  67   27     13     5  7/10  false           7.341
+infer_all              67   32     18    10  7/10  false           7.258
+infer_all_twice        67   31      9     3  6/10  false           7.834
+told                   71   31      -     -     -  true            12.58
+
+######## second engine, seeds 2-5, infer
+all 8 streams: infer loses 64 of 554 events to told: revealed by this very event 31, evidence there but not learned 15, a false edit 9, neither 9; wins 28
+
+######## second engine, seeds 2-5, infer_all_twice
+all 8 streams: infer_all_twice loses 62 of 560 events to told: revealed by this very event 33, evidence there but not learned 19, a false edit 3, neither 7; wins 28
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed2/few: 3 changes, 76 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             52   25      -     -     -  false           8.794
+repair_who             54   32     10     9   1/3  false           364.409
+told                   57   31      -     -     -  true            12.56
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed3/few: 3 changes, 73 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             60   24      -     -     -  false           9.164
+repair_who             62   27      3     2   1/3  false           287.72
+told                   62   26      -     -     -  true            8.513
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed4/few: 3 changes, 64 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             55   31      -     -     -  false           10.971
+repair_who             55   38      7     6   1/3  false           203.925
+told                   55   34      -     -     -  true            20.484
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed5/few: 3 changes, 78 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             61   25      -     -     -  false           8.766
+repair_who             58   32     15    11   3/3  false           271.003
+told                   71   38      -     -     -  true            7.651
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed2/many: 10 changes, 77 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             34   15      -     -     -  false           10.41
+repair_who             56   35     11     2  9/10  false           369.586
+told                   65   41      -     -     -  true            7.459
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed3/many: 10 changes, 75 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             54   24      -     -     -  false           9.552
+repair_who             58   30     14     8  6/10  false           267.887
+told                   66   35      -     -     -  true            9.355
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed4/many: 10 changes, 67 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             32   19      -     -     -  false           9.404
+repair_who             46   27     11     3  8/10  false           335.49
+told                   55   35      -     -     -  true            10.813
+
+== work/world-maintenance/20261205-next-experiments/isaac_seeds/search/seed5/many: 10 changes, 85 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+part_poses             56   25      -     -     -  false           8.492
+repair_who             62   32     13     6  6/10  false           298.096
+told                   71   31      -     -     -  true            12.66

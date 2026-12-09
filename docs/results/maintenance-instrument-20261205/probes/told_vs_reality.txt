@@ -1,0 +1,81 @@
+######## few
+
+event 26 push coffee_table#0: prediction off by up to 13.9 cm on coffee_table
+  before the action the two worlds were physically identical (types, masses, collider positions within 1 mm)
+
+event 43 carry armchair_cushion#0: prediction off by up to 40.4 cm on armchair
+  before the action the two worlds differed in:
+    armchair: collider 5 (armchair#5) is 3.3 mm apart
+    bowl: asleep true vs false; collider 1 (bowl#1) is 4.6 mm apart
+    wine_glass: asleep true vs false; collider 0 (wine_glass#0) is 2.8 mm apart
+
+event 50 carry armchair_cushion#0: prediction off by up to 8.8 cm on footstool
+  before the action the two worlds differed in:
+    wine_glass: asleep true vs false; collider 0 (wine_glass#0) is 1.1 mm apart
+
+event 74 shove coffee_table#0: prediction off by up to 4.0 cm on coffee_table
+  before the action the two worlds differed in:
+    footstool: collider 5 (footstool#5) is 3.1 mm apart
+    coffee_table: collider 10 (coffee_table#10) is 2.9 mm apart
+
+event 82 shove carafe#0: prediction off by up to 4.4 cm on coffee_table
+  before the action the two worlds were physically identical (types, masses, collider positions within 1 mm)
+
+event 94 push slipper_right#0: prediction off by up to 14.0 cm on slipper_right
+  before the action the two worlds differed in:
+    slipper_left: collider 2 (slipper_left#2) is 1.8 mm apart
+
+7 of 100 events predicted off by more than 2 cm
+######## many
+
+event 33 shove subwoofer#0: prediction off by up to 27.8 cm on plant, speaker_right, subwoofer
+  before the action the two worlds differed in:
+    alcove_shelves: asleep true vs false
+    coffee_table: collider 2 (coffee_table#2) is 2.1 mm apart
+
+event 34 push carafe#0: prediction off by up to 7.1 cm on plant, speaker_left
+  before the action the two worlds differed in:
+    fireplace: collider 2 (fireplace#2) is 1.5 mm apart
+    coffee_table: collider 2 (coffee_table#2) is 2.1 mm apart
+    subwoofer: asleep true vs false; collider 0 (subwoofer#0) is 30.3 mm apart
+    speaker_left: asleep true vs false; collider 6 (speaker_left#6) is 10.6 mm apart
+    speaker_right: asleep true vs false; collider 9 (speaker_right#9) is 77.0 mm apart
+    plant: collider 8 (plant#8) is 1627.6 mm apart
+    piano: asleep true vs false; collider 12 (piano#12) is 2.0 mm apart
+
+event 40 shove speaker_left#0: prediction off by up to 6.0 cm on speaker_left
+  before the action the two worlds differed in:
+    alcove_shelves: collider 4 (alcove_shelves#4) is 1.5 mm apart
+    coffee_table: collider 2 (coffee_table#2) is 2.1 mm apart
+    subwoofer: asleep true vs false; collider 0 (subwoofer#0) is 11.5 mm apart
+    speaker_left: collider 6 (speaker_left#6) is 1.1 mm apart
+    speaker_right: collider 2 (speaker_right#2) is 1.6 mm apart
+    piano_bench: collider 5 (piano_bench#5) is 1.9 mm apart
+
+event 47 push alcove_shelves#0: prediction off by up to 2.6 cm on speaker_left
+  before the action the two worlds differed in:
+    alcove_shelves: collider 4 (alcove_shelves#4) is 2.3 mm apart
+    coffee_table: collider 2 (coffee_table#2) is 2.1 mm apart
+    subwoofer: asleep true vs false; collider 0 (subwoofer#0) is 11.5 mm apart
+    speaker_right: collider 2 (speaker_right#2) is 1.6 mm apart
+    piano_bench: collider 5 (piano_bench#5) is 1.9 mm apart
+
+event 60 shove alcove_shelves#0: prediction off by up to 50.5 cm on speaker_right, speaker_left, slipper_left, subwoofer, coffee_table
+  before the action the two worlds differed in:
+    fireplace: collider 3 (fireplace#3) is 1.3 mm apart
+    coffee_table: collider 11 (coffee_table#11) is 1.2 mm apart
+    subwoofer: asleep true vs false; collider 0 (subwoofer#0) is 11.5 mm apart
+    piano_bench: collider 5 (piano_bench#5) is 1.9 mm apart
+
+event 62 push piano#0: prediction off by up to 69.6 cm on piano_bench
+  before the action the two worlds differed in:
+    radiator: collider 0 (radiator#0) is 180.0 mm apart
+    alcove_shelves: asleep true vs false; collider 33 (alcove_shelves#33) is 13.5 mm apart
+    fireplace: collider 3 (fireplace#3) is 1.3 mm apart
+    sofa: collider 5 (sofa#5) is 1.4 mm apart
+    coffee_table: collider 7 (coffee_table#7) is 1.0 mm apart
+    bowl: collider 0 (bowl#0) is 1.1 mm apart
+    speaker_right: collider 9 (speaker_right#9) is 1.5 mm apart
+    piano_bench: collider 5 (piano_bench#5) is 1.9 mm apart
+
+20 of 100 events predicted off by more than 2 cm

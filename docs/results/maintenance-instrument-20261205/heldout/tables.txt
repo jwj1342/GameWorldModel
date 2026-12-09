@@ -1,0 +1,330 @@
+
+################ reality recorded by kernel
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed11/still/kernel: 0 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                 100  100      -     -     -  true            8.223
+part_poses             99   87      -     -     -  true            8.925
+rules_told             78   21      -     -     -  true            4.371
+infer                  99   87      0     0   0/0  true            8.768
+infer_all_twice        99   87      0     0   0/0  true            8.874
+repair_who             99   87      0     0   0/0  true            67.21
+told_on_touch          99   87      -     -     -  true            8.677
+told                   99   87      -     -     -  true            8.631
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed12/still/kernel: 0 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                 100  100      -     -     -  true            7.175
+part_poses             99   92      -     -     -  true            7.637
+rules_told             75   29      -     -     -  true            3.796
+infer                  99   92      0     0   0/0  true            7.517
+infer_all_twice        99   92      0     0   0/0  true            7.583
+repair_who             99   92      0     0   0/0  true            44.763
+told_on_touch          99   92      -     -     -  true            7.375
+told                   99   92      -     -     -  true            7.521
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed11/few/kernel: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  90   89      -     -     -  false           7.912
+part_poses             92   84      -     -     -  false           8.616
+rules_told             75   31      -     -     -  true            5.524
+infer                  97   89      2     0   2/3  false           8.409
+infer_all_twice        95   85      4     2   2/3  false           8.443
+repair_who             97   89      2     0   2/3  false           128.935
+told_on_touch          97   89      -     -     -  false           8.216
+told                   99   92      -     -     -  true            11.253
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed12/few/kernel: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  85   76      -     -     -  false           7.081
+part_poses             84   77      -     -     -  false           8.71
+rules_told             85   46      -     -     -  true            6.086
+infer                  96   89      3     0   3/3  true            10.637
+infer_all_twice        94   86      3     0   3/3  true            10.754
+repair_who             96   88      2     0   2/3  false           58.5
+told_on_touch          96   89      -     -     -  true            10.462
+told                   99   91      -     -     -  true            12.363
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed13/few/kernel: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  61   26      -     -     -  false           7.786
+part_poses             81   67      -     -     -  false           9.041
+rules_told             57   26      -     -     -  true            5.316
+infer                  92   82      3     0   3/3  true            10.585
+infer_all_twice        92   82      3     0   3/3  true            10.621
+repair_who             91   82      5     2   3/3  true            238.721
+told_on_touch          93   82      -     -     -  true            11.089
+told                   97   90      -     -     -  true            11.498
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed14/few/kernel: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  70   54      -     -     -  false           7.092
+part_poses             80   73      -     -     -  false           7.688
+rules_told             69   25      -     -     -  true            4.07
+infer                  93   87      3     0   3/3  true            7.953
+infer_all_twice        93   87      3     0   3/3  true            8.017
+repair_who             91   80      6     3   3/3  true            162.422
+told_on_touch          93   87      -     -     -  true            7.855
+told                   97   89      -     -     -  true            8.29
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed15/few/kernel: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  70   56      -     -     -  false           7.398
+part_poses             80   70      -     -     -  false           7.418
+rules_told             74   41      -     -     -  true            3.496
+infer                  96   85      3     0   3/3  true            7.014
+infer_all_twice        94   84      7     4   3/3  true            7.05
+repair_who             96   85      4     1   3/3  true            93.918
+told_on_touch          96   85      -     -     -  true            6.961
+told                   98   90      -     -     -  true            6.918
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed11/many/kernel: 10 changes, 99 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  55   35      -     -     -  false           6.763
+part_poses             64   51      -     -     -  false           8.965
+rules_told             81   42      -     -     -  true            5.686
+infer                  85   73     12     4  8/10  false           10.955
+infer_all_twice        88   80      8     0  8/10  false           10.179
+repair_who             88   76      9     0  9/10  false           156.06
+told_on_touch          90   81      -     -     -  false           9.929
+told                   98   93      -     -     -  true            11.286
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed12/many/kernel: 10 changes, 99 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  67   45      -     -     -  false           9.35
+part_poses             66   61      -     -     -  false           8.93
+rules_told             85   57      -     -     -  true            5.222
+infer                  88   83      9     0  9/10  false           9.558
+infer_all_twice        85   78      8     0  8/10  false           9.575
+repair_who             87   82     11     2  9/10  false           160.135
+told_on_touch          89   83      -     -     -  false           9.37
+told                   99   94      -     -     -  true            10.916
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed13/many/kernel: 10 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  57   42      -     -     -  false           7.146
+part_poses             56   47      -     -     -  false           8.484
+rules_told             78   47      -     -     -  true            4.96
+infer                  87   83     10     2  8/10  false           7.906
+infer_all_twice        82   74     10     2  8/10  false           7.987
+repair_who             89   85     10     2  8/10  false           95.094
+told_on_touch          89   85      -     -     -  false           7.687
+told                  100   94      -     -     -  true            9.623
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed14/many/kernel: 10 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  64   52      -     -     -  false           6.783
+part_poses             75   68      -     -     -  false           7.855
+rules_told             76   33      -     -     -  true            4.67
+infer                  90   85      8     0  8/10  false           9.332
+infer_all_twice        86   80      9     0  9/10  false           9.478
+repair_who             85   80     15     6  9/10  false           174.788
+told_on_touch          90   86      -     -     -  false           9.415
+told                   98   93      -     -     -  true            9.356
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed15/many/kernel: 10 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  69   48      -     -     -  false           7.237
+part_poses             70   58      -     -     -  false           8.788
+rules_told             79   43      -     -     -  true            5.896
+infer                  87   75      7     0  7/10  false           10.083
+infer_all_twice        84   72      6     0  6/10  false           9.944
+repair_who             87   75      7     0  7/10  false           211.253
+told_on_touch          92   82      -     -     -  false           8.409
+told                  100   89      -     -     -  true            12.431
+
+10 streams, 998 events with something moving
+never                688  68.9%
+part_poses           748  74.9%
+rules_told           759  76.1%
+repair_who           907  90.9%
+infer_all_twice      893  89.5%
+infer                911  91.3%
+told_on_touch        925  92.7%
+told                 985  98.7%
+
+difference between neighbouring rows, events (95% interval over streams):
+part_poses - never                   60  [20, 102]
+rules_told - part_poses              11  [-81, 102]
+repair_who - rules_told             148  [94, 209]
+infer_all_twice - repair_who        -14  [-30, 0]
+infer - infer_all_twice              18  [4, 31]
+told_on_touch - infer                14  [3, 27]
+told - told_on_touch                 60  [41, 80]
+
+all 10 streams: infer loses 80 of 801 events to told: revealed by this very event 53, evidence there but not learned 17, a false edit 1, neither 9; wins 6
+
+################ reality recorded by isaac
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed11/still/isaac: 0 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  81   19      -     -     -  true            8.968
+part_poses             97   74      -     -     -  true            8.608
+rules_told             78   29      -     -     -  true            4.061
+infer                  97   74      0     0   0/0  true            8.565
+infer_all_twice        97   74      0     0   0/0  true            8.522
+repair_who             97   74      0     0   0/0  true            39.911
+told_on_touch          97   74      -     -     -  true            8.569
+told                   97   74      -     -     -  true            8.465
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed12/still/isaac: 0 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  75   25      -     -     -  true            7.969
+part_poses             93   71      -     -     -  true            7.625
+rules_told             69   33      -     -     -  true            3.604
+infer                  93   71      0     0   0/0  true            7.61
+infer_all_twice        93   71      0     0   0/0  true            7.475
+repair_who             91   70      2     2   0/0  true            93.766
+told_on_touch          93   71      -     -     -  true            7.435
+told                   93   71      -     -     -  true            7.413
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed11/few/isaac: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  79   25      -     -     -  false           8.685
+part_poses             89   70      -     -     -  false           8.11
+rules_told             77   34      -     -     -  true            5.551
+infer                  94   75      4     1   3/3  false           9.5
+infer_all_twice        92   73      4     1   3/3  false           9.406
+repair_who             94   75      3     1   2/3  false           125.213
+told_on_touch          94   75      -     -     -  true            9.44
+told                   96   77      -     -     -  true            11.452
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed12/few/isaac: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  74   26      -     -     -  false           7.623
+part_poses             78   58      -     -     -  false           8.904
+rules_told             78   44      -     -     -  true            6.108
+infer                  89   69      4     2   2/3  false           7.665
+infer_all_twice        89   68      2     0   2/3  false           7.618
+repair_who             91   70      6     4   2/3  false           103.609
+told_on_touch          90   69      -     -     -  false           7.59
+told                   93   70      -     -     -  true            12.587
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed13/few/isaac: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  49   19      -     -     -  false           9.084
+part_poses             75   54      -     -     -  false           9.737
+rules_told             48   15      -     -     -  true            5.756
+infer                  82   61      7     4   3/3  false           11.343
+infer_all_twice        82   62      5     2   3/3  true            11.364
+repair_who             80   63     13    10   3/3  false           422.418
+told_on_touch          83   63      -     -     -  true            11.385
+told                   84   57      -     -     -  true            11.804
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed14/few/isaac: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  68   40      -     -     -  false           7.704
+part_poses             81   60      -     -     -  false           7.64
+rules_told             75   30      -     -     -  true            4.134
+infer                  91   66      5     2   3/3  true            7.868
+infer_all_twice        92   66      3     0   3/3  true            7.899
+repair_who             83   64     10     7   3/3  true            227.754
+told_on_touch          92   66      -     -     -  true            7.942
+told                   95   67      -     -     -  true            8.148
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed15/few/isaac: 3 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  55   19      -     -     -  false           8.234
+part_poses             68   51      -     -     -  false           8.562
+rules_told             71   30      -     -     -  true            3.97
+infer                  82   62      4     1   2/3  false           8.196
+infer_all_twice        80   62      2     0   2/3  false           8.142
+repair_who             81   60      6     3   2/3  false           273.929
+told_on_touch          90   72      -     -     -  true            7.98
+told                   91   72      -     -     -  true            7.9
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed11/many/isaac: 10 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  51   21      -     -     -  false           7.658
+part_poses             55   45      -     -     -  false           9.767
+rules_told             78   40      -     -     -  true            6.304
+infer                  79   68     12     3  8/10  false           11.345
+infer_all_twice        77   61     10     2  8/10  false           11.483
+repair_who             75   62     15     6  8/10  false           363.721
+told_on_touch          83   69      -     -     -  false           11.458
+told                   93   75      -     -     -  true            12.621
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed12/many/isaac: 10 changes, 99 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  64   35      -     -     -  false           10.435
+part_poses             64   55      -     -     -  false           9.895
+rules_told             82   51      -     -     -  true            5.364
+infer                  84   75      7     0  7/10  false           11.318
+infer_all_twice        80   72      7     0  7/10  false           11.521
+repair_who             84   75      8     1  7/10  false           320.401
+told_on_touch          88   79      -     -     -  false           9.992
+told                   96   86      -     -     -  true            11.188
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed13/many/isaac: 10 changes, 99 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  54   30      -     -     -  false           8.211
+part_poses             56   38      -     -     -  false           8.918
+rules_told             74   47      -     -     -  true            5.017
+infer                  86   69      9     1  8/10  false           7.648
+infer_all_twice        82   66     10     2  7/10  false           7.965
+repair_who             88   70     11     3  8/10  false           139.521
+told_on_touch          86   66      -     -     -  false           8.162
+told                   96   72      -     -     -  true            10.22
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed14/many/isaac: 10 changes, 99 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  58   29      -     -     -  false           7.608
+part_poses             73   50      -     -     -  false           7.847
+rules_told             68   32      -     -     -  true            4.855
+infer                  86   65     11     2  9/10  false           9.715
+infer_all_twice        84   64      9     0  9/10  false           9.713
+repair_who             83   65     14     5  9/10  false           163.903
+told_on_touch          87   67      -     -     -  false           9.552
+told                   96   73      -     -     -  true            9.705
+
+== work/world-maintenance/20261205-next-experiments/heldout_final/seed15/many/isaac: 10 changes, 100 of 100 events with something moving
+row                   who   cm  edits false found  same-structure  seconds
+never                  60   22      -     -     -  false           8.088
+part_poses             66   42      -     -     -  false           9.424
+rules_told             71   40      -     -     -  true            5.934
+infer                  82   57      8     0  8/10  false           9.766
+infer_all_twice        79   56      5     0  5/10  false           10.576
+repair_who             79   56     12     4  7/10  false           396.266
+told_on_touch          86   59      -     -     -  false           9.823
+told                   93   66      -     -     -  true            12.765
+
+10 streams, 997 events with something moving
+never                612  61.4%
+part_poses           705  70.7%
+rules_told           722  72.4%
+repair_who           838  84.1%
+infer_all_twice      837  84.0%
+infer                855  85.8%
+told_on_touch        879  88.2%
+told                 933  93.6%
+
+difference between neighbouring rows, events (95% interval over streams):
+part_poses - never                   93  [51, 141]
+rules_told - part_poses              17  [-74, 106]
+repair_who - rules_told             116  [64, 175]
+infer_all_twice - repair_who         -1  [-23, 24]
+infer - infer_all_twice              18  [8, 28]
+told_on_touch - infer                24  [11, 40]
+told - told_on_touch                 54  [33, 76]
+
+all 10 streams: infer loses 93 of 804 events to told: revealed by this very event 51, evidence there but not learned 26, a false edit 9, neither 7; wins 15
+
+#### intervals named in the plan
+######## kernel
+infer - part_poses                  163  [122, 207]
+infer - repair_who                    4  [-8, 17]
+told - rules_told                   226  [186, 275]
+10 streams, 885 events with something moving
+part_poses           635  71.8%
+infer                798  90.2%
+told_on_touch        812  91.8%
+told                 872  98.5%
+######## isaac
+infer - part_poses                  150  [107, 197]
+infer - repair_who                   17  [0, 35]
+told - rules_told                   211  [176, 253]
+10 streams, 889 events with something moving
+part_poses           597  67.2%
+infer                747  84.0%
+told_on_touch        771  86.7%
+told                 825  92.8%

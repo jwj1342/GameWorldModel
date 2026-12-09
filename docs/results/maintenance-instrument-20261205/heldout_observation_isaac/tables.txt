@@ -1,0 +1,118 @@
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+seen_11_few.json: 1 camera(s), 42% of the parts seen on average
+seen_11_many.json: 1 camera(s), 46% of the parts seen on average
+seen_12_few.json: 1 camera(s), 45% of the parts seen on average
+seen_12_many.json: 1 camera(s), 44% of the parts seen on average
+seen_13_few.json: 1 camera(s), 45% of the parts seen on average
+seen_13_many.json: 1 camera(s), 44% of the parts seen on average
+seen_14_few.json: 1 camera(s), 44% of the parts seen on average
+seen_14_many.json: 1 camera(s), 45% of the parts seen on average
+seen_15_few.json: 1 camera(s), 44% of the parts seen on average
+seen_15_many.json: 1 camera(s), 44% of the parts seen on average
+
+################ noise2
+10 streams, 910 events with something moving
+part_poses           581  63.8%
+infer                689  75.7%
+told_on_touch        697  76.6%
+told                 757  83.2%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  108  [76, 141]
+told_on_touch - infer                 8  [-12, 27]
+told - told_on_touch                 60  [38, 81]
+
+################ noise2_steady
+10 streams, 900 events with something moving
+part_poses           581  64.6%
+infer                709  78.8%
+told_on_touch        715  79.4%
+told                 788  87.6%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  128  [90, 168]
+told_on_touch - infer                 6  [-10, 21]
+told - told_on_touch                 73  [48, 97]
+
+################ cam: objects seen 0.83
+10 streams, 892 events with something moving
+part_poses           579  64.9%
+infer                726  81.4%
+told_on_sight        742  83.2%
+told_on_touch        747  83.7%
+told                 791  88.7%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  147  [113, 181]
+told_on_sight - infer                16  [2, 33]
+told_on_touch - told_on_sight         5  [-11, 22]
+told - told_on_touch                 44  [28, 60]
+
+################ cam_noise1: objects seen 0.83
+10 streams, 895 events with something moving
+part_poses           576  64.4%
+infer                700  78.2%
+told_on_sight        719  80.3%
+told_on_touch        731  81.7%
+told                 789  88.2%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  124  [97, 154]
+told_on_sight - infer                19  [-3, 42]
+told_on_touch - told_on_sight        12  [-1, 28]
+told - told_on_touch                 58  [37, 77]
+
+################ cam_noise2: objects seen 0.83
+10 streams, 905 events with something moving
+part_poses           572  63.2%
+infer                683  75.5%
+told_on_sight        695  76.8%
+told_on_touch        704  77.8%
+told                 767  84.8%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                  111  [78, 149]
+told_on_sight - infer                12  [-11, 37]
+told_on_touch - told_on_sight         9  [-11, 31]
+told - told_on_touch                 63  [33, 92]
+
+seed 31 three: 100 steps; push_accel 20.0; parts at the end 295
+seed 31 six: 100 steps; push_accel 20.0; parts at the end 298
+seed 32 three: 100 steps; push_accel 20.0; parts at the end 295
+seed 32 six: 100 steps; push_accel 20.0; parts at the end 298
+seed 33 three: 100 steps; push_accel 20.0; parts at the end 295
+seed 33 six: 100 steps; push_accel 20.0; parts at the end 298
+seed 34 three: 100 steps; push_accel 20.0; parts at the end 295
+seed 34 six: 100 steps; push_accel 20.0; parts at the end 298
+seed 35 three: 100 steps; push_accel 20.0; parts at the end 295
+seed 35 six: 100 steps; push_accel 20.0; parts at the end 298
+
+################ arrivals three
+5 streams, 460 events with something moving
+part_poses           332  72.2%
+infer                332  72.2%
+appear               421  91.5%
+told_on_touch        419  91.1%
+told                 434  94.3%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                    0  [0, 0]
+appear - infer                       89  [71, 107]
+told_on_touch - appear               -2  [-9, 5]
+told - told_on_touch                 15  [15, 15]
+
+################ arrivals six
+5 streams, 467 events with something moving
+part_poses           283  60.6%
+infer                283  60.6%
+appear               436  93.4%
+told_on_touch        413  88.4%
+told                 443  94.9%
+
+difference between neighbouring rows, events (95% interval over streams):
+infer - part_poses                    0  [0, 0]
+appear - infer                      153  [123, 173]
+told_on_touch - appear              -23  [-30, -16]
+told - told_on_touch                 30  [27, 33]

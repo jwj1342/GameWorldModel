@@ -1,0 +1,16 @@
+door               mass 0.0615 box volume 0.0615 code mass_kg 15
+armchair           mass 0.3268 box volume 0.3268 code mass_kg 25
+armchair_cushion   mass 0.0124 box volume 0.0124 code mass_kg 0.6
+footstool          mass 0.0257 box volume 0.0257 code mass_kg 5
+coffee_table       mass 0.0058 box volume 0.0058 code mass_kg 6
+bowl               mass 0.0035 box volume 0.0035 code mass_kg 0.4
+carafe             mass 0.0015 box volume 0.0015 code mass_kg 0.9
+wine_glass         mass 0.0007 box volume 0.0007 code mass_kg 0.2
+slipper_left       mass 0.0012 box volume 0.0012 code mass_kg 0.2
+slipper_right      mass 0.0012 box volume 0.0012 code mass_kg 0.2
+subwoofer          mass 0.0515 box volume 0.0515 code mass_kg 12
+tv                 mass 0.0318 box volume 0.0318 code mass_kg 15
+speaker_left       mass 0.0385 box volume 0.0385 code mass_kg 8
+speaker_right      mass 0.0405 box volume 0.0405 code mass_kg 8
+plant              mass 0.1771 box volume 0.1771 code mass_kg 4
+piano_bench        mass 0.0254 box volume 0.0254 code mass_kg 9
