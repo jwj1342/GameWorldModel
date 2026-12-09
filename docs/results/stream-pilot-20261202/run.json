@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02",
+  "written": "这份 run.json 是 2026-12-09 按运行目录里留下的 commit.txt、node.txt、作业脚本和作业输出补写的",
+  "git_commit": "010dd6f409758adf0b93523c8e273364ae8bcea6",
+  "working_tree": "在这个提交上带着没提交的改动：kernel/live_edit.js、harness/world_sync.mjs、scripts/probes/sample_sync_stream.mjs、scripts/isaac/ 等。这些文件到 2026-12-09 才第一次提交，那时量具已经改过，所以当时跑的那版代码没有留下来",
+  "cluster": "Vulcan",
+  "scene": "docs/results/bench-room-20261125",
+  "streams": "三条各 100 个动作：结构不变、悄悄变 3 次、悄悄变 10 次。node scripts/probes/sample_sync_stream.mjs --cand docs/results/bench-room-20261125 --events 100 --changes 0|3|10 --seed 1",
+  "kernel": {
+    "job": "jobs/stream_pilot.sh（2733838；前一次 2733814 停在脚本里一条不存在的命令上）",
+    "node": "compute1",
+    "environment": "module load StdEnv/2023 nodejs/24.22.3",
+    "command": "node harness/world_sync.mjs --cand docs/results/bench-room-20261125 --scenario STREAM --out DIR"
+  },
+  "isaac": {
+    "job": "jobs/stream_pilot_isaac.sh（2733839）",
+    "node": "rack08-13，一张 L40S",
+    "environment": "scripts/setup_isaac_env.sh（Isaac Sim 6.2.0，经 Apptainer）",
+    "command": "node harness/export_world.mjs 导出世界；isaac_python scripts/isaac/record_reality.py 录现实；node harness/world_sync.mjs --cand docs/results/bench-room-20261125 --scenario STREAM --reality RECORDING --out DIR"
+  },
+  "follow_up": {
+    "isaac/still_first43 和 isaac/still 里不含修补的四行": "control_rows.sh（2734193）",
+    "isaac/still/repair_trace.txt": "trace_still.sh（2734171、2734189），带 SYNC_TRACE=1"
+  },
+  "seeds": "抽剧本的种子是 1，每条流各跑一次",
+  "caveat": "这些数早于 2026-12-05 的量具修正（休眠、没落稳、推力不设上限），没有重跑，见 docs/results/maintenance-instrument-20261205/README.md"
+}

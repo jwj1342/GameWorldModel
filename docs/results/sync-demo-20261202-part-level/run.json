@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02",
+  "written": "这份 run.json 是 2026-12-09 按运行目录里留下的 commit.txt、node.txt、作业脚本和作业输出补写的",
+  "git_commit": "010dd6f409758adf0b93523c8e273364ae8bcea6",
+  "working_tree": "在这个提交上带着没提交的改动：kernel/live_edit.js、harness/world_sync.mjs、scripts/isaac/ 等。这些文件到 2026-12-09 才第一次提交，那时量具已经改过，所以当时跑的那版代码没有留下来",
+  "cluster": "Vulcan",
+  "scene": "docs/results/bench-room-20261125",
+  "scenario": "configs/sync/room_demo.json（16 个动作，五处隐藏差别）",
+  "job": "jobs/sync_rows.sh（2733514）",
+  "node": "compute1",
+  "environment": "module load StdEnv/2023 nodejs/24.22.3",
+  "kernel": {
+    "command": "node harness/world_sync.mjs --cand docs/results/bench-room-20261125 --scenario configs/sync/room_demo.json --out DIR"
+  },
+  "isaac": {
+    "reality": "2026-11-29 在 Isaac Sim 里录好的那份录像，这次没有重录，见 docs/results/sync-demo-20261129/run.json",
+    "command": "node harness/world_sync.mjs --cand docs/results/bench-room-20261125 --scenario configs/sync/room_demo.json --reality RECORDING --out DIR"
+  },
+  "caveat": "这些数早于 2026-12-05 的量具修正（休眠、没落稳、推力不设上限），没有重跑，见 docs/results/maintenance-instrument-20261205/README.md"
+}
