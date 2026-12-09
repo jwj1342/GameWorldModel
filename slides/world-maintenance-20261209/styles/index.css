@@ -1,0 +1,25 @@
+/* 整套的字号和留白：页面上字少，图要大 */
+.slidev-layout { font-size: 1.22rem; padding: 2.2rem 3rem; }
+.slidev-layout h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; margin-bottom: 1rem; color: #1d2b36; }
+.slidev-layout p { line-height: 1.45; margin: 0.5rem 0; }
+.slidev-layout table { font-size: 0.98rem; }
+.slidev-layout th, .slidev-layout td { padding: 0.32rem 0.7rem; }
+.slidev-layout pre { font-size: 0.8rem; line-height: 1.45; }
+.shot { border-radius: 6px; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.2); }
+.crop { overflow: hidden; border-radius: 6px; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.2); }
+.crop img { max-width: none; }
+.who { font-weight: 600; color: #1d2b36; }
+.box { border: 2px solid #2b5c7a; border-radius: 10px; padding: 0.9rem 1.1rem; }
+.arrow { color: #2b5c7a; font-size: 0.95rem; text-align: center; }
+/* 默认主题把标题后面第一段当副标题调淡，这里不要 */
+.slidev-layout h1 + p { opacity: 1; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+.slidev-layout th { font-weight: 600; }
+.slidev-layout .below { margin-top: 1.6rem; }
+.slidev-layout .cap { font-size: 1.05rem; margin-top: 0.5rem; }
+/* 字少的页把字放大，不让页面下半张空着 */
+.slidev-layout.big { font-size: 1.5rem; }
+.slidev-layout.big h1 { margin-bottom: 1.8rem; }
+.slidev-layout.big p { margin: 1.1rem 0; line-height: 1.5; }
+.slidev-layout.big table { font-size: 1.3rem; }
+.slidev-layout.big th, .slidev-layout.big td { padding: 0.55rem 0.8rem; }
+.slidev-layout.big .below { margin-top: 2.2rem; }
