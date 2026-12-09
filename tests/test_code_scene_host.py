@@ -36,7 +36,7 @@ def test_three_rapier_code_host(tmp_path):
         text = text.replace("from '@dimforge/rapier3d-compat'", "from '../vendor/rapier/rapier.mjs'")
         module.write_text(text, encoding="utf-8")
     env = {**os.environ, "GWM_TEST_CODE_GAME": str(game)}
-    run = subprocess.run([node, "--test", str(REPO / "tests/test_code_scene_host.mjs")],
+    run = subprocess.run([node, "--test", str(REPO / "tests/pytest_driven/test_code_scene_host.mjs")],
                          env=env, capture_output=True, text=True, encoding="utf-8", timeout=60)
     print(run.stdout)
     assert run.returncode == 0, run.stdout + run.stderr
