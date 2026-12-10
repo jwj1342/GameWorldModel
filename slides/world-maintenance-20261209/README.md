@@ -1,8 +1,10 @@
 # 居民闭环的组会材料（Slidev）
 
-24 页。页面上是英文的图和一两句话，中文逐字稿在每页的演讲者备注里，另抽了一份 `transcript.md`。这一轮的数出自 `docs/results/resident-loop-20261209/README.md`，之前那一轮（第 6 页）的数出自 `docs/results/maintenance-instrument-20261205/README.md`。
+15 页。页面上是英文的图和一两句话，中文逐字稿在每页的演讲者备注里，另抽了一份 `transcript.md`。这一轮的数出自 `docs/results/resident-loop-20261209/README.md`，之前那一轮（第 6 页）的数出自 `docs/results/maintenance-instrument-20261205/README.md`。
 
-顺序是：前三页讲任务（副本是什么、世界维护是什么、难在哪和有什么用），两页讲别人做到了哪（其中一页单讲 SlopCodeBench），一页讲之前那一轮的结果，然后是这一轮的做法（四页）、结果（五页）、哪里变坏了（一页总的加四页例子）、钱花在哪、一页小结、三个讨论的问题、下周的计划。
+顺序是：前两页讲任务（副本是什么；世界维护的定义、难在哪、为什么值得），两页讲别人做到了哪（其中一页单讲 SlopCodeBench），一页讲之前那一轮的结果，两页讲这一轮的做法，然后是结果（副本被改成了什么样、两把尺子都说没事）、哪里变坏了（一页总的加三页例子）、三个讨论的问题、下周的计划。`transcript.md` 开头有一段「主线和讲法」。
+
+这一套先做成过 24 页（提交 45caaad），后来压成 15 页：被并掉的几页（居民写的一条完整预期、坏掉的那一条预期的动图、钱花在哪的表、「我们要修的和换了工具也还在的」三栏）内容都收进了相邻页的备注，要找原来的页面看那个提交。
 
 ## 在自己电脑上
 
@@ -36,11 +38,11 @@ npm run dev        # 边改边看，浏览器自动刷新
 
 ## 图是怎么来的
 
-- `public/a_*.gif`、`public/c_*.gif`：从运行记录里重放出来的，同一个动作在两版代码里各做一遍。文件名开头的字母是哪一条轨迹，后面是第几轮。
+- `public/a_*.gif`、`public/c_*.gif`（`c_round12_two_codes.gif` 在 15 页版里没有用到，留着备用）：从运行记录里重放出来的，同一个动作在两版代码里各做一遍。文件名开头的字母是哪一条轨迹，后面是第几轮。
 - `public/a_round13_footstool_end.png`：同一段动图的最后一帧。
 - `public/photo_*.jpg`、`public/room_1.jpg`：Mip-NeRF 360 数据集（Barron 等，CVPR 2022，https://jonbarron.info/mipnerf360/）room 场景的两张照片：DSCF4667（一张缩小的全图和三处裁剪）和 DSCF4699（`photo_piano.jpg`）。数据集主页没有写许可；这几张只在这套汇报里用。
 - `public/code_piano.png`：我们的场景代码按 DSCF4699 的机位渲染出来的样子，来自 `docs/results/bench-room-20261125/renders/`。
 
 ## 在集群上编
 
-`jobs/` 不进 git，脚本只在集群上：`DECK=world-maintenance-20261209 PAGES=24 sbatch jobs/slides_build.sh`。它跑 `slidev build`，再用 `slides/shoot.mjs` 把每页截到 `shots/`，用来逐页检查版面。
+`jobs/` 不进 git，脚本只在集群上：`DECK=world-maintenance-20261209 PAGES=15 sbatch jobs/slides_build.sh`。它跑 `slidev build`，再用 `slides/shoot.mjs` 把每页截到 `shots/`，用来逐页检查版面。
