@@ -116,3 +116,4 @@
 .slidev-layout table.topline tbody tr:first-child td { border-top: 1.8px solid var(--jq-dark); }
 .slidev-layout .code-sm pre, .slidev-layout .code-sm .slidev-code { font-size: 13.5px !important; }
 .slidev-layout td.gray { color: var(--jq-gray); }
+.slidev-layout .rbox .head .role { color: var(--jq-gray); font-weight: 400; font-size: 17.5px; margin-left: 6px; }
