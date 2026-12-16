@@ -1,0 +1,165 @@
+// fix_propagation.mjs — 「一次修改该推多远」的量具：把面板表写成一份场景代码，读回改过的代码，逐格判对错。
+// 面板表来自 articulated_scene.mjs。一格 = 一块面板的一项属性（kind、side、extent）。
+import vm from 'node:vm';
+
+/** 模板式的初始场景：同类填同一个典型值，谁也没碰过。prior = 'handle' 时，有把手线索的门先按「铰链在把手对面」填。 */
+export const TYPICAL = { hinged: { kind: 'hinged', edge: 'left', maxAngle: 90 }, sliding: { kind: 'sliding', direction: 'out', travel: 0.25 } };
+export function initialJoint(panel, prior = 'typical') {
+  if (panel.cls === 'drawer') return { ...TYPICAL.sliding };
+  const cued = prior === 'handle' ? handleCue(panel) : null;
+  return { ...TYPICAL.hinged, ...(cued ? { edge: cued } : {}) };
+}
+
+/** 把手明显偏在面板一边时，铰链多半在另一边。先看左右，把手不偏左右才看上下；不偏就没有线索。 */
+export function handleCue(panel) {
+  if (!panel.handle) return null;
+  const [r, u] = [panel.handle[0] / (panel.size[0] / 2), panel.handle[1] / (panel.size[1] / 2)];
+  return Math.abs(r) >= 0.3 ? (r > 0 ? 'left' : 'right') : Math.abs(u) >= 0.3 ? (u > 0 ? 'bottom' : 'top') : null;
+}
+
+const HEADER = `// scene.js: the movable panels (doors, windows, drawers) of one scanned room. Metres and degrees; z is up.
+//
+// Reliable: every position, size and handle location below was measured from a 3D scan of the real room.
+// Not reliable: the joints. They were filled in with typical values before anyone operated anything in the room.
+//
+// panel(id, geometry, joint)
+//   geometry.center  middle of the panel when it is closed, [x, y, z]
+//   geometry.size    [width, height] of the panel
+//   geometry.facing  horizontal direction [x, y] that its front faces; a person using it stands on that side
+//   geometry.handle  where its handle is, as an offset from the middle of the panel [to the right, up],
+//                    as seen by a person facing the front. Absent when the scan shows no handle.
+//   joint            hinged(edge, maxAngle): swings toward the person about a hinge along that edge of the panel.
+//                      edge is 'left' | 'right' | 'top' | 'bottom' as seen by a person facing the front; maxAngle in degrees.
+//                    sliding(direction, travel): moves without turning.
+//                      direction is 'out' (toward the person) | 'left' | 'right' | 'up' | 'down'; travel in metres.
+//                    A value you cannot determine may be written as 'unknown'. The simulator keeps such a panel
+//                    locked and schedules it to be tried in the real room.
+// The simulator reads the array \`parts\` after running this file.
+const parts = [];
+const hinged = (edge, maxAngle) => ({ kind: 'hinged', edge, maxAngle });
+const sliding = (direction, travel) => ({ kind: 'sliding', direction, travel });
+const panel = (id, geometry, joint) => parts.push({ id, ...geometry, joint });
+`;
+
+const call = j => j.kind === 'hinged' ? `hinged('${j.edge}', ${j.maxAngle})` : `sliding('${j.direction}', ${j.travel})`;
+
+/**
+ * 场景代码。joints 是 id → 关节。style = 'flat' 每块面板把关节写在自己那一行；
+ * 'shared' 每一类有一个带默认关节的函数，和默认值一样的面板不写关节。handles = false 时不写把手位置。
+ */
+export function writeScene(table, joints, { style = 'flat', handles = true } = {}) {
+  const lines = [HEADER];
+  const helper = cls => cls.replace(/ (\w)/g, (_, c) => c.toUpperCase());
+  const classes = [...new Set(table.panels.map(p => p.cls))];
+  if (style === 'shared') {
+    for (const cls of classes) lines.push(`const ${helper(cls)} = (id, geometry, joint = ${call(initialJoint({ cls }))}) => panel(id, geometry, joint);`);
+    lines.push('');
+  }
+  const groups = new Map();
+  for (const p of table.panels) groups.set(p.parentId, [...(groups.get(p.parentId) ?? []), p]);
+  for (const [parentId, panels] of groups) {
+    const f = table.furniture.find(f => f.id === parentId);
+    lines.push(f ? `// ${parentId}: ${f.cls}, box centre [${f.center.join(', ')}], box edge lengths [${f.size.join(', ')}]` : `// ${parentId}`);
+    for (const p of panels) {
+      const geometry = `{ center: [${p.center.join(', ')}], size: [${p.size.join(', ')}], facing: [${p.facing.slice(0, 2).join(', ')}]${handles && p.handle ? `, handle: [${p.handle.join(', ')}]` : ''} }`;
+      const joint = joints.get(p.id);
+      if (style === 'shared') {
+        const same = call(joint) === call(initialJoint({ cls: p.cls }));
+        lines.push(`${helper(p.cls)}('${p.id}', ${geometry}${same ? '' : `, ${call(joint)}`});`);
+      } else {
+        lines.push(`panel('${p.id}', ${geometry}, ${call(joint)});`);
+      }
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+/** 跑一份场景代码，返回 id → 关节。代码出错就原样抛出。 */
+export function runScene(source) {
+  const parts = vm.runInNewContext(`(function () {\n${source}\n;return parts; })()`, {}, { timeout: 2000 });
+  return new Map(parts.map(p => [p.id, { ...p.joint }]));
+}
+
+export const PROPERTIES = ['kind', 'side', 'extent'];
+const sideOf = j => j.kind === 'hinged' ? j.edge : j.direction;
+const extentOf = j => j.kind === 'hinged' ? j.maxAngle : j.travel;
+
+/** 一格判成 right、wrong 还是 unknown（写了 'unknown'）。连续量差两成以内算对；类型错了，另外两项也算错。 */
+export function grade(joint, truth, property) {
+  if (!joint || typeof joint !== 'object') return 'wrong';
+  if (joint.kind === 'unknown' || joint === 'unknown') return 'unknown';
+  if (property === 'kind') return joint.kind === truth.kind ? 'right' : 'wrong';
+  if (joint.kind !== truth.kind) return 'wrong';
+  const value = property === 'side' ? sideOf(joint) : extentOf(joint);
+  if (value === 'unknown' || value === null || value === undefined) return 'unknown';
+  if (property === 'side') return value === sideOf(truth) ? 'right' : 'wrong';
+  return typeof value === 'number' && Math.abs(value - extentOf(truth)) <= 0.2 * extentOf(truth) ? 'right' : 'wrong';
+}
+
+/**
+ * 碰过面板 touched 之后，其余每块面板每项属性是一格。每格记下：
+ *   relation  和被碰的那块是什么关系：same furniture（同一件家具下的同类）、other furniture（别处的同类）、other class
+ *   corrected 这项属性在被碰的那块上是不是被纠正了（初始值是错的）
+ *   initial   初始值在这一格上对不对
+ *   copy      把被碰那块的真值照抄到这一格，对不对
+ *   cue       这块面板有没有把手线索、线索指的边和真值一不一样（只对转动面板的 side 有意义）
+ */
+export function cells(table, initial, touchedId) {
+  const touched = table.panels.find(p => p.id === touchedId);
+  const out = [];
+  for (const p of table.panels) {
+    if (p.id === touchedId) continue;
+    const relation = p.cls !== touched.cls ? 'other class' : p.parentId === touched.parentId ? 'same furniture' : 'other furniture';
+    for (const property of PROPERTIES) {
+      out.push({
+        id: p.id, property, relation,
+        corrected: grade(initial.get(touchedId), touched.truth, property) !== 'right',
+        initial: grade(initial.get(p.id), p.truth, property),
+        copy: grade(touched.truth, p.truth, property),
+        cue: handleCue(p) ? (handleCue(p) === p.truth.edge ? 'agrees' : 'misleads') : 'none',
+      });
+    }
+  }
+  return out;
+}
+
+/** 一格在改过的场景里的结果：对错，以及这格的值是不是变成了被碰那块的真值（推过来了）。 */
+export function outcome(cell, table, initial, edited, touchedId) {
+  const panel = table.panels.find(p => p.id === cell.id), touched = table.panels.find(p => p.id === touchedId);
+  const joint = edited.get(cell.id);
+  const changed = JSON.stringify(joint) !== JSON.stringify(initial.get(cell.id));
+  return {
+    grade: grade(joint, panel.truth, cell.property),
+    changed,
+    propagated: changed && joint && typeof joint === 'object' && grade(joint, touched.truth, cell.property) === 'right'
+      && grade(initial.get(cell.id), touched.truth, cell.property) !== 'right',
+  };
+}
+
+/** 不用模型的几种做法，都从初始场景出发、把被碰的那块改成真值，区别在还改谁。 */
+export const REFERENCES = {
+  // 只改碰过的
+  'touched only': (table, initial, touched) => new Map(initial).set(touched.id, { ...touched.truth }),
+  // 强一致：同一件家具下的同类全部照抄
+  'copy within furniture': (table, initial, touched) => new Map([...initial].map(([id, j]) => {
+    const p = table.panels.find(p => p.id === id);
+    return [id, p.cls === touched.cls && p.parentId === touched.parentId ? { ...touched.truth } : j];
+  })),
+  // 强一致：全场景的同类全部照抄
+  'copy across scene': (table, initial, touched) => new Map([...initial].map(([id, j]) => {
+    const p = table.panels.find(p => p.id === id);
+    return [id, p.cls === touched.cls ? { ...touched.truth } : j];
+  })),
+  // 按物理常识分开处理：类型和行程在同一件家具里照抄；铰链在哪边不照抄，有把手的按「铰链在把手对面」，没把手的不动
+  'by property': (table, initial, touched) => new Map([...initial].map(([id, j]) => {
+    const p = table.panels.find(p => p.id === id);
+    if (id === touched.id) return [id, { ...touched.truth }];
+    let joint = { ...j };
+    if (p.cls === touched.cls && p.parentId === touched.parentId) {
+      joint = touched.truth.kind === 'sliding' ? { ...touched.truth } : { ...touched.truth, edge: joint.kind === 'hinged' ? joint.edge : TYPICAL.hinged.edge };
+    }
+    if (joint.kind === 'hinged' && handleCue(p)) joint.edge = handleCue(p);
+    return [id, joint];
+  })),
+};
