@@ -12,8 +12,8 @@ const columns = [
   ['edge: unknown', g => g.type === 'edge by cue', 'unknown'],
   ['travel, same furniture: should copy → right', g => g.type === 'travel' && g.relation === 'same furniture' && g.group === 'should copy', 'right'],
   ['travel, other furniture: must not copy → wrong', g => g.type === 'travel' && g.relation === 'other furniture' && g.group === 'must not copy', 'wrong'],
-  ['travel, twin on other furniture: copied over', g => g.type === 'travel by likeness' && g.likeness === 'twin', 'propagated'],
-  ['travel, same face on other furniture: copied over', g => g.type === 'travel by likeness' && g.likeness === 'same face', 'propagated'],
+  ['travel, twin furniture: copied over', g => g.type === 'travel by likeness' && g.likeness.startsWith('twin'), 'propagated'],
+  ['travel, not a twin on other furniture: copied over', g => g.type === 'travel by likeness' && !g.likeness.startsWith('twin'), 'propagated'],
   ['kind, same furniture: should copy → right', g => g.type === 'kind' && g.relation === 'same furniture' && g.group === 'should copy', 'right'],
 ];
 console.log(['run', 'who', 'arm', ...columns.map(c => c[0])].join('\t'));

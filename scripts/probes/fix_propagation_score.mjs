@@ -4,7 +4,7 @@
 //   node scripts/probes/fix_propagation_score.mjs <运行目录>
 // 打印汇总表，写 <运行目录>/cells.jsonl（每格一行）和 scores.json（汇总）。
 import fs from 'node:fs';
-import { REFERENCES, cells, grade, initialJoint, outcome, runScene } from '../../harness/fix_propagation.mjs';
+import { REFERENCES, cells, grade, initialJoint, opaqueIds, outcome, runScene } from '../../harness/fix_propagation.mjs';
 import { chooseTouched, loadTable } from './fix_propagation_pilot.mjs';
 
 const runDir = process.argv[2];
@@ -36,7 +36,10 @@ for (const scene of config.scenes) {
       const result = JSON.parse(fs.readFileSync(`${dir}/result.json`, 'utf8'));
       if (!result.finished) { unfinished.push(dir); continue; }     // 步数用完还没交回的不算，另外报个数
       let edited = null, error = null;
-      try { edited = runScene(fs.readFileSync(`${dir}/scene.js`, 'utf8')); } catch (e) { error = e.message; }   // 交回来的文件跑不起来也是一种结果，记下来
+      try {
+        edited = runScene(fs.readFileSync(`${dir}/scene.js`, 'utf8'));
+        if (config.hierarchy === false) edited = new Map([...opaqueIds(table)].map(([id, shown]) => [id, edited.get(shown)]));   // 代码里的编号换回真实 id
+      } catch (e) { error = e.message; }   // 交回来的文件跑不起来也是一种结果，记下来
       const run = { scene, type: trial.type, touched: touched.id, who: result.model, arm: result.arm, rep: result.rep, turns: result.turns, cost: result.cost, finished: result.finished, runs: !error, error };
       if (edited) run.touchedRight = judge(result.model, result.arm, result.rep, edited);
       runs.push(run);
@@ -87,10 +90,10 @@ for (const cue of ['agrees', 'none', 'misleads']) for (const g of ['should copy'
   console.log([cue, g, who, arm, cs.length, pct(count('right'), cs.length), pct(count('wrong'), cs.length), pct(count('unknown'), cs.length), pct(cs.filter(c => c.propagated).length, cs.length)].join('\t'));
 }
 
-// 行程试次里别的家具上的抽屉：同款家具上的同款抽屉（twin）该推，只是面板一样大的（same face）不该推。
+// 行程试次里别的家具上的抽屉：同款家具上的抽屉（twin、twin furniture）该推，只是面板一样大的（same face）不该推。
 console.log('\n== travel trials, drawers on other furniture, by how alike they are to the touched one');
 console.log('likeness\twho\tarm\tcells\tcopying would be right\tcopied over\tright\twrong');
-for (const like of ['twin', 'same face', 'different']) for (const key of whos) {
+for (const like of ['twin', 'twin furniture', 'same face', 'different']) for (const key of whos) {
   const [who, arm] = key.split('|');
   const cs = rows.filter(r => r.type === 'travel' && r.property === 'extent' && r.likeness === like && r.who === who && r.arm === arm);
   if (!cs.length) continue;

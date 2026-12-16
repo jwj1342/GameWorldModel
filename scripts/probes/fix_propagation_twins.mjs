@@ -1,5 +1,6 @@
 // 同款家具这条线索在真实数据里成不成立，以及哪些场景能用来测它。
-// 对每个抽屉，看别的家具上的抽屉：同款家具上的同款抽屉（twin）、只是面板一样大（same face）、面板不一样大（different），
+// 对每个抽屉，看别的家具上的抽屉：同款家具上的同款抽屉（twin）、同款家具上的另一层抽屉（twin furniture）、
+// 只是面板一样大（same face）、都不一样（different），
 // 各有多少对的行程一样（差两成以内）。再列出能出「同款」试次的场景：被碰的抽屉在别的家具上有 twin。
 //   node scripts/probes/fix_propagation_twins.mjs
 import fs from 'node:fs';
@@ -7,7 +8,7 @@ import { grade, initialJoint, likeness } from '../../harness/fix_propagation.mjs
 import { chooseTouched, loadTable } from './fix_propagation_pilot.mjs';
 
 const scenes = fs.readdirSync('work/data/articulate3d').filter(f => f.endsWith('_artic.json')).map(f => f.slice(0, 10));
-const tally = { twin: [0, 0], 'same face': [0, 0], different: [0, 0] }, rows = [];
+const tally = { twin: [0, 0], 'twin furniture': [0, 0], 'same face': [0, 0], different: [0, 0] }, rows = [];
 for (const scene of scenes) {
   const table = loadTable(scene);
   const drawers = table.panels.filter(p => p.cls === 'drawer' && p.truth.kind === 'sliding');

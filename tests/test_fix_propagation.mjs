@@ -146,11 +146,23 @@ test('整个关节写成 unknown 也算 unknown；一个部件两个关节的不
   assert.equal(sceneTable(artic, far).panels[0].handle, null);
 });
 
-test('别的家具上的面板：同款家具上一样大的是 twin，家具不同但面板一样大的是 same face', async () => {
+test('别的家具上的面板：同款家具上一样大的是 twin、不一样大的是 twin furniture，家具不同但面板一样大的是 same face', async () => {
   const { likeness } = await import('../harness/fix_propagation.mjs');
   const furniture = [{ id: 'a', cls: 'cabinet', size: [0.5, 0.4, 0.8] }, { id: 'b', cls: 'cabinet', size: [0.82, 0.5, 0.41] }, { id: 'c', cls: 'cabinet', size: [0.5, 0.4, 1.6] }];
   const drawer = (parentId, size) => ({ parentId, size });
   assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('b', [0.41, 0.2])), 'twin');
   assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('c', [0.4, 0.2])), 'same face');
-  assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('b', [0.6, 0.2])), 'different');
+  assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('b', [0.6, 0.2])), 'twin furniture');
+  assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('c', [0.6, 0.2])), 'different');
+});
+
+test('不给层级的写法：编号不带家具名、家具盒子单独列出、类别写在面板里，读回来能对上真实 id', async () => {
+  const { opaqueIds } = await import('../harness/fix_propagation.mjs');
+  const source = writeScene(table, initial, { hierarchy: false });
+  assert.doesNotMatch(source, /cabinet_1|desk_2/);
+  assert.match(source, /\/\/   cabinet: box centre \[0, 0\.3, 0\.5\]/);
+  assert.match(source, /panel\('panel_0\d', \{ what: 'drawer', center: \[3, 0, 0\.4\]/);
+  const shown = opaqueIds(table), edited = runScene(source);
+  assert.deepEqual([...shown.values()].sort(), ['panel_01', 'panel_02', 'panel_03']);
+  assert.deepEqual(new Map([...shown].map(([id, name]) => [id, edited.get(name)])), initial);
 });

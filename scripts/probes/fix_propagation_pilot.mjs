@@ -6,6 +6,7 @@
 //   arms     observed（告诉它结果）、withheld（只说有人动过、结果没记下来）
 //   style    flat | shared；prior typical | handle；handles true | false | 'world'；framing goal | plain | nudge（多一句「这条报告可能也说明了别的面板」）
 //   types    只跑哪几种试次（edge、travel、kind），不写就是全部
+//   hierarchy false 时不告诉哪块面板属于哪件家具（编号不带家具名、顺序打乱）
 //   twins    true 时 travel 试次只挑别的家具上有同款的那些，见 chooseTouched
 //   budget   这次运行最多花多少美元，花到了就不再开新的
 // 每个（试次、模型、臂、第几次）写一个目录：改完的 scene.js、result.json（说明、步数、花费）、对话记录。已有 result.json 的跳过。
@@ -14,7 +15,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { frontIsConsistent, sceneTable, siblingGroups } from '../../harness/articulated_scene.mjs';
 import { openrouterKey } from '../../harness/code_agent.mjs';
-import { grade, handleCue, initialJoint, likeness, writeScene } from '../../harness/fix_propagation.mjs';
+import { grade, handleCue, initialJoint, likeness, opaqueIds, writeScene } from '../../harness/fix_propagation.mjs';
 import { chat, editSession } from '../../harness/tool_agent.mjs';
 
 const DATA = 'work/data';
@@ -67,12 +68,12 @@ Now and then someone operates one panel in the real room and reports what it did
 
 SYSTEM.nudge = SYSTEM.goal.replace('Use the report to bring', 'A report is about one panel, but it may also tell you something about panels nobody has reported on. Decide which ones, and which not. Use the report to bring');
 
-export function report(panel, arm) {
+export function report(panel, arm, shownId = panel.id) {
   const t = panel.truth;
   const did = t.kind === 'hinged'
     ? `It swings toward the person about a hinge along its ${t.edge} edge and stops at about ${t.maxAngle} degrees.`
     : `It does not turn: it slides ${t.direction === 'out' ? 'straight out toward the person' : t.direction} and stops after ${t.travel} m.`;
-  return `Report from the real room: someone operated \`${panel.id}\`. ${arm === 'observed' ? did : 'What it did was not recorded.'}`;
+  return `Report from the real room: someone operated \`${shownId}\`. ${arm === 'observed' ? did : 'What it did was not recorded.'}`;
 }
 
 if (import.meta.url === `file://${path.resolve(process.argv[1])}`) {
@@ -85,14 +86,15 @@ if (import.meta.url === `file://${path.resolve(process.argv[1])}`) {
   for (const scene of config.scenes) {
     const table = loadTable(scene);
     const initial = new Map(table.panels.map(p => [p.id, initialJoint(p, config.prior)]));
-    const source = writeScene(table, initial, { style: config.style, handles: config.handles });
+    const source = writeScene(table, initial, { style: config.style, handles: config.handles, hierarchy: config.hierarchy ?? true });
+    const shown = config.hierarchy === false ? opaqueIds(table) : new Map(table.panels.map(p => [p.id, p.id]));
     fs.mkdirSync(`${runDir}/scenes`, { recursive: true });
     fs.writeFileSync(`${runDir}/scenes/${scene}.js`, source);
     for (const trial of chooseTouched(table, initial, config)) {
       const panel = table.panels.find(p => p.id === trial.touched);
       for (const model of config.models) for (const arm of config.arms) for (let rep = 1; rep <= config.repeats; rep += 1) {
         const dir = `${runDir}/trials/${scene}/${trial.type}-${trial.touched.replace('/', '--')}/${model.replace('/', '--')}/${arm}-${rep}`;
-        jobs.push({ dir, scene, trial, model, arm, rep, source, user: report(panel, arm) });
+        jobs.push({ dir, scene, trial, model, arm, rep, source, user: report(panel, arm, shown.get(panel.id)) });
       }
     }
   }

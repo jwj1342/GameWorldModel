@@ -58,10 +58,22 @@ const call = j => j.kind === 'hinged' ? `hinged('${j.edge}', ${j.maxAngle})` : `
 /**
  * 场景代码。joints 是 id → 关节。style = 'flat' 每块面板把关节写在自己那一行；
  * 'shared' 每一类有一个带默认关节的函数，和默认值一样的面板不写关节。
+ * hierarchy = false 时不告诉哪块面板属于哪件家具：编号换成 opaqueIds 的、顺序打乱、家具的盒子单独列在前面，每块面板多写一个 what（类别）。
  * handles：true 把手写成面板上的偏移（往右、往上）；'world' 写成房间里的坐标，要自己换算；false 不写。
  */
-export function writeScene(table, joints, { style = 'flat', handles = true } = {}) {
+export function writeScene(table, joints, { style = 'flat', handles = true, hierarchy = true } = {}) {
   const lines = [header(handles)];
+  const geometryOf = p => `center: [${p.center.join(', ')}], size: [${p.size.join(', ')}], facing: [${p.facing.slice(0, 2).join(', ')}]${handles && p.handle ? (handles === 'world' ? `, handleAt: [${handleInRoom(p).join(', ')}]` : `, handle: [${p.handle.join(', ')}]`) : ''}`;
+  if (!hierarchy) {
+    lines.push('// Furniture boxes found in the scan (which panel belongs to which is not recorded):');
+    for (const f of table.furniture) lines.push(`//   ${f.cls}: box centre [${f.center.join(', ')}], box edge lengths [${f.size.join(', ')}]`);
+    lines.push('');
+    const shown = opaqueIds(table);
+    for (const p of [...table.panels].sort((a, b) => shown.get(a.id).localeCompare(shown.get(b.id)))) {
+      lines.push(`panel('${shown.get(p.id)}', { what: '${p.cls}', ${geometryOf(p)} }, ${call(joints.get(p.id))});`);
+    }
+    return lines.join('\n') + '\n';
+  }
   const helper = cls => cls.replace(/ (\w)/g, (_, c) => c.toUpperCase());
   const classes = [...new Set(table.panels.map(p => p.cls))];
   if (style === 'shared') {
@@ -74,7 +86,7 @@ export function writeScene(table, joints, { style = 'flat', handles = true } = {
     const f = table.furniture.find(f => f.id === parentId);
     lines.push(f ? `// ${parentId}: ${f.cls}, box centre [${f.center.join(', ')}], box edge lengths [${f.size.join(', ')}]` : `// ${parentId}`);
     for (const p of panels) {
-      const geometry = `{ center: [${p.center.join(', ')}], size: [${p.size.join(', ')}], facing: [${p.facing.slice(0, 2).join(', ')}]${handles && p.handle ? (handles === 'world' ? `, handleAt: [${handleInRoom(p).join(', ')}]` : `, handle: [${p.handle.join(', ')}]`) : ''} }`;
+      const geometry = `{ ${geometryOf(p)} }`;
       const joint = joints.get(p.id);
       if (style === 'shared') {
         const same = call(joint) === call(initialJoint({ cls: p.cls }));
@@ -86,6 +98,14 @@ export function writeScene(table, joints, { style = 'flat', handles = true } = {
     lines.push('');
   }
   return lines.join('\n');
+}
+
+/** 不给层级时每块面板在代码里叫什么：panel_01、panel_02……顺序是固定的伪随机，同一张表每次一样。返回 真实 id → 代码里的 id。 */
+export function opaqueIds(table) {
+  let seed = 12345;
+  const next = () => (seed = (seed * 1103515245 + 12345) % 2147483648);
+  const order = table.panels.map(p => [next(), p.id]).sort((a, b) => a[0] - b[0]);
+  return new Map(order.map(([, id], i) => [id, `panel_${String(i + 1).padStart(2, '0')}`]));
 }
 
 /** 跑一份场景代码，返回 id → 关节。代码出错就原样抛出。 */
@@ -141,16 +161,18 @@ export function cells(table, initial, touchedId) {
 
 /**
  * 别的家具上的同类面板和被碰的那块有多像：
- *   twin       两件家具同类、盒子三条边都差一成以内，而且两块面板一样大（同款家具上的同款面板）
- *   same face  面板一样大，但家具不是同款（长得像，其实不是一回事）
- *   different  面板大小就不一样
+ *   twin            两件家具同款（同类、盒子三条边都差一成以内），而且两块面板一样大
+ *   twin furniture  家具同款，但这块面板和被碰的那块不一样大（同款家具上的另一层抽屉）
+ *   same face       面板一样大，但家具不是同款（长得像，其实不是一回事）
+ *   different       家具不是同款，面板也不一样大
  */
 export function likeness(table, touched, panel) {
   const within = (a, b) => Math.abs(a - b) <= 0.1 * Math.max(a, b);
-  if (![0, 1].every(i => within(touched.size[i], panel.size[i]))) return 'different';
+  const sameFace = [0, 1].every(i => within(touched.size[i], panel.size[i]));
   const [f, g] = [touched, panel].map(p => table.furniture.find(x => x.id === p.parentId));
   const sizes = x => [...x.size].sort((a, b) => a - b);
-  return f && g && f.cls === g.cls && [0, 1, 2].every(i => within(sizes(f)[i], sizes(g)[i])) ? 'twin' : 'same face';
+  const sameFurniture = Boolean(f && g && f.cls === g.cls && [0, 1, 2].every(i => within(sizes(f)[i], sizes(g)[i])));
+  return sameFurniture ? (sameFace ? 'twin' : 'twin furniture') : (sameFace ? 'same face' : 'different');
 }
 
 /** 一格在改过的场景里的结果：对错，以及这格的值是不是变成了被碰那块的真值（推过来了）。 */
