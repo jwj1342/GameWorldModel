@@ -110,11 +110,22 @@ export function sceneTable(artic, boxes) {
     panels.push({
       id: `${parentId}/${cls.replace(/ /g, '_')}_${counters.get(counterKey)}`, pid: joint.pid, cls, parentId,
       center: center.map(round2), size: [sideAxis.length, upAxis.length].map(round2), facing: facing.map(round2),
-      handle: grip ? [dot(sub(grip, center), right), grip[2] - center[2]].map(round2) : null,
+      handle: handleOffset(grip, center, right, [sideAxis.length, upAxis.length]),
       truth, front, hingeOffsetRatio,
     });
   }
-  return { panels, furniture: [...furniture.values()], skipped };
+  // 同一个部件标了不止一个关节的，会变成几块位置一样、真值不同的面板，都不要。放在最后去掉，别的面板编号不变。
+  const jointsOf = pid => panels.filter(p => p.pid === pid).length;
+  const single = panels.filter(p => jointsOf(p.pid) === 1);
+  if (single.length < panels.length) skipped['part has more than one joint'] = panels.length - single.length;
+  return { panels: single, furniture: [...furniture.values()], skipped };
+}
+
+/** 把手在面板上的偏移（往右、往上）。标注里有些把手的盒子中心落在面板外面很远，那种不算，返回 null。 */
+function handleOffset(grip, center, right, size) {
+  if (!grip) return null;
+  const offset = [dot(sub(grip, center), right), grip[2] - center[2]];
+  return offset.every((v, i) => Math.abs(v) <= 0.6 * size[i]) ? offset.map(round2) : null;
 }
 
 /** 正面的几个判断互相不矛盾，而且（转动的）确实是朝正面开的。 */

@@ -100,3 +100,14 @@ if (only.length) {
     }
   }
 }
+
+// 不同家具上的抽屉：面板大小差不多的（宽和高都差一成以内），行程是不是也一样。看「同款」能不能跨家具当线索。
+{
+  const pairs = [...tables.values()].flatMap(t => {
+    const ds = t.panels.filter(p => p.cls === 'drawer' && p.truth.kind === 'sliding');
+    return ds.flatMap(p => ds.filter(q => q !== p && q.parentId !== p.parentId).map(q => [p, q]));
+  });
+  const sameSize = ([p, q]) => [0, 1].every(i => Math.abs(p.size[i] - q.size[i]) <= 0.1 * Math.max(p.size[i], q.size[i]));
+  const alike = pairs.filter(sameSize), unlike = pairs.filter(pq => !sameSize(pq));
+  console.log(`\ndrawers on different furniture: travel agrees for ${pct(alike.filter(([p, q]) => checks.extent(p, q)).length, alike.length)} of pairs whose fronts are the same size, ${pct(unlike.filter(([p, q]) => checks.extent(p, q)).length, unlike.length)} of pairs whose fronts differ`);
+}

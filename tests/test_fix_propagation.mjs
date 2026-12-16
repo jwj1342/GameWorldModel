@@ -88,7 +88,7 @@ test('碰了右门之后：左门那一格是「初始对、照抄错」，同�
   const touched = byId['cabinet_1/door_2'];
   const all = cells(table, initial, touched.id);
   const leftSide = all.find(c => c.id === 'cabinet_1/door_1' && c.property === 'side');
-  assert.deepEqual(leftSide, { id: 'cabinet_1/door_1', property: 'side', relation: 'same furniture', corrected: true, initial: 'right', copy: 'wrong', cue: 'agrees' });
+  assert.deepEqual(leftSide, { id: 'cabinet_1/door_1', property: 'side', relation: 'same furniture', corrected: true, initial: 'right', copy: 'wrong', cue: 'agrees', likeness: null });
   assert.equal(all.find(c => c.id === 'desk_2/drawer_1' && c.property === 'kind').relation, 'other class');
   const result = name => outcome(leftSide, table, initial, REFERENCES[name](table, initial, touched), touched.id);
   assert.deepEqual(result('copy within furniture'), { grade: 'wrong', changed: true, propagated: true });
@@ -127,4 +127,30 @@ test('把手写成房间坐标：面板中心沿右手方向走偏移；关节�
   assert.doesNotMatch(source, /geometry\.handle /);
   assert.deepEqual(runScene(source), initial);
   assert.doesNotMatch(writeScene(table, initial, { handles: false }), /geometry\.handle/);
+});
+
+test('整个关节写成 unknown 也算 unknown；一个部件两个关节的不进表；落在面板外面的把手不算', () => {
+  const source = writeScene(table, initial).replace("hinged('left', 90));\npanel('cabinet_1/door_2'", "'unknown');\npanel('cabinet_1/door_2'");
+  const edited = runScene(source);
+  assert.equal(edited.get('cabinet_1/door_1'), 'unknown');
+  assert.equal(grade(edited.get('cabinet_1/door_1'), byId['cabinet_1/door_1'].truth, 'side'), 'unknown');
+
+  const twice = structuredClone(artic);
+  twice.articulations.push({ ...twice.articulations[1], origin: [0, 0, 0.5], rangeMin: -Math.PI / 2, rangeMax: 0 });
+  const t = sceneTable(twice, boxes);
+  assert.deepEqual(t.panels.map(p => p.id), ['cabinet_1/door_1', 'desk_2/drawer_1']);
+  assert.equal(t.skipped['part has more than one joint'], 2);
+
+  const far = structuredClone(boxes);
+  far.parts[3].obb.centroid = [-1.5, -0.03, 0.5];
+  assert.equal(sceneTable(artic, far).panels[0].handle, null);
+});
+
+test('别的家具上的面板：同款家具上一样大的是 twin，家具不同但面板一样大的是 same face', async () => {
+  const { likeness } = await import('../harness/fix_propagation.mjs');
+  const furniture = [{ id: 'a', cls: 'cabinet', size: [0.5, 0.4, 0.8] }, { id: 'b', cls: 'cabinet', size: [0.82, 0.5, 0.41] }, { id: 'c', cls: 'cabinet', size: [0.5, 0.4, 1.6] }];
+  const drawer = (parentId, size) => ({ parentId, size });
+  assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('b', [0.41, 0.2])), 'twin');
+  assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('c', [0.4, 0.2])), 'same face');
+  assert.equal(likeness({ furniture }, drawer('a', [0.4, 0.2]), drawer('b', [0.6, 0.2])), 'different');
 });

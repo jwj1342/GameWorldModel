@@ -91,7 +91,7 @@ export function writeScene(table, joints, { style = 'flat', handles = true } = {
 /** 跑一份场景代码，返回 id → 关节。代码出错就原样抛出。 */
 export function runScene(source) {
   const parts = vm.runInNewContext(`(function () {\n${source}\n;return parts; })()`, {}, { timeout: 2000 });
-  return new Map(parts.map(p => [p.id, { ...p.joint }]));
+  return new Map(parts.map(p => [p.id, p.joint && typeof p.joint === 'object' ? { ...p.joint } : p.joint]));
 }
 
 export const PROPERTIES = ['kind', 'side', 'extent'];
@@ -100,8 +100,8 @@ const extentOf = j => j.kind === 'hinged' ? j.maxAngle : j.travel;
 
 /** 一格判成 right、wrong 还是 unknown（写了 'unknown'）。连续量差两成以内算对；类型错了，另外两项也算错。 */
 export function grade(joint, truth, property) {
+  if (joint === 'unknown' || joint?.kind === 'unknown') return 'unknown';
   if (!joint || typeof joint !== 'object') return 'wrong';
-  if (joint.kind === 'unknown' || joint === 'unknown') return 'unknown';
   if (property === 'kind') return joint.kind === truth.kind ? 'right' : 'wrong';
   if (joint.kind !== truth.kind) return 'wrong';
   const value = property === 'side' ? sideOf(joint) : extentOf(joint);
@@ -117,6 +117,7 @@ export function grade(joint, truth, property) {
  *   initial   初始值在这一格上对不对
  *   copy      把被碰那块的真值照抄到这一格，对不对
  *   cue       这块面板有没有把手线索、线索指的边和真值一不一样（只对转动面板的 side 有意义）
+ *   likeness  别的家具上的同类面板和被碰那块像到什么程度，见 likeness()
  */
 export function cells(table, initial, touchedId) {
   const touched = table.panels.find(p => p.id === touchedId);
@@ -130,11 +131,26 @@ export function cells(table, initial, touchedId) {
         corrected: grade(initial.get(touchedId), touched.truth, property) !== 'right',
         initial: grade(initial.get(p.id), p.truth, property),
         copy: grade(touched.truth, p.truth, property),
-        cue: handleCue(p) ? (handleCue(p) === p.truth.edge ? 'agrees' : 'misleads') : 'none',
+        cue: p.truth.kind === 'hinged' && handleCue(p) ? (handleCue(p) === p.truth.edge ? 'agrees' : 'misleads') : 'none',
+        likeness: relation === 'other furniture' ? likeness(table, touched, p) : null,
       });
     }
   }
   return out;
+}
+
+/**
+ * 别的家具上的同类面板和被碰的那块有多像：
+ *   twin       两件家具同类、盒子三条边都差一成以内，而且两块面板一样大（同款家具上的同款面板）
+ *   same face  面板一样大，但家具不是同款（长得像，其实不是一回事）
+ *   different  面板大小就不一样
+ */
+export function likeness(table, touched, panel) {
+  const within = (a, b) => Math.abs(a - b) <= 0.1 * Math.max(a, b);
+  if (![0, 1].every(i => within(touched.size[i], panel.size[i]))) return 'different';
+  const [f, g] = [touched, panel].map(p => table.furniture.find(x => x.id === p.parentId));
+  const sizes = x => [...x.size].sort((a, b) => a - b);
+  return f && g && f.cls === g.cls && [0, 1, 2].every(i => within(sizes(f)[i], sizes(g)[i])) ? 'twin' : 'same face';
 }
 
 /** 一格在改过的场景里的结果：对错，以及这格的值是不是变成了被碰那块的真值（推过来了）。 */

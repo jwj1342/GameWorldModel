@@ -51,7 +51,7 @@ function apply(tool, args, source) {
  * 让模型改一次文件。step(messages) 返回 { message, usage }，默认是真模型，测试里换成剧本。
  * 返回改完的文件、交回时的说明、用了几步、花了多少钱、整段对话；没在 maxTurns 步内交回的 finished = false。
  */
-export async function editSession({ system, user, source, step, maxTurns = 12, cacheFile = false }) {
+export async function editSession({ system, user, source, step, maxTurns = 30, cacheFile = false }) {
   const text = `${user}\n\nCurrent scene.js:\n\`\`\`js\n${source}\n\`\`\``;
   const messages = [
     { role: 'system', content: system },

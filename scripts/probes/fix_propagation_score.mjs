@@ -14,7 +14,7 @@ const PRIMARY = { edge: 'side', travel: 'extent', kind: 'kind' };
 // 一格属于哪一组：该推（初始错、照抄对）、不该推（初始对、照抄错）、照抄也没用（初始错、照抄也错）、无所谓（初始对、照抄也对）
 const group = c => c.initial === 'right' ? (c.copy === 'right' ? 'either' : 'must not copy') : (c.copy === 'right' ? 'should copy' : 'copy does not help');
 
-const rows = [], runs = [];
+const rows = [], runs = [], unfinished = [];
 for (const scene of config.scenes) {
   const table = loadTable(scene);
   const initial = new Map(table.panels.map(p => [p.id, initialJoint(p, config.prior)]));
@@ -34,6 +34,7 @@ for (const scene of config.scenes) {
       const dir = `${trialDir}/${model}/${armRep}`;
       if (!fs.existsSync(`${dir}/result.json`)) continue;
       const result = JSON.parse(fs.readFileSync(`${dir}/result.json`, 'utf8'));
+      if (!result.finished) { unfinished.push(dir); continue; }     // 步数用完还没交回的不算，另外报个数
       let edited = null, error = null;
       try { edited = runScene(fs.readFileSync(`${dir}/scene.js`, 'utf8')); } catch (e) { error = e.message; }   // 交回来的文件跑不起来也是一种结果，记下来
       const run = { scene, type: trial.type, touched: touched.id, who: result.model, arm: result.arm, rep: result.rep, turns: result.turns, cost: result.cost, finished: result.finished, runs: !error, error };
@@ -46,6 +47,7 @@ fs.writeFileSync(`${runDir}/cells.jsonl`, rows.map(r => JSON.stringify(r)).join(
 
 const pct = (n, d) => d ? `${Math.round(100 * n / d)}%` : '-';
 const whos = [...new Set(runs.map(r => `${r.who}|${r.arm}`))];
+console.log(`${unfinished.length} runs ran out of turns before handing the file back; not scored`);
 console.log('== runs');
 console.log('who\tarm\truns\tfile runs\ttouched panel right\tmean turns\tcost');
 const summary = { runs: [], groups: [] };
@@ -83,6 +85,19 @@ for (const cue of ['agrees', 'none', 'misleads']) for (const g of ['should copy'
   const count = v => cs.filter(c => c.grade === v).length;
   summary.groups.push({ type: 'edge by cue', cue, group: g, who, arm, cells: cs.length, right: count('right'), wrong: count('wrong'), unknown: count('unknown'), propagated: cs.filter(c => c.propagated).length });
   console.log([cue, g, who, arm, cs.length, pct(count('right'), cs.length), pct(count('wrong'), cs.length), pct(count('unknown'), cs.length), pct(cs.filter(c => c.propagated).length, cs.length)].join('\t'));
+}
+
+// 行程试次里别的家具上的抽屉：同款家具上的同款抽屉（twin）该推，只是面板一样大的（same face）不该推。
+console.log('\n== travel trials, drawers on other furniture, by how alike they are to the touched one');
+console.log('likeness\twho\tarm\tcells\tcopying would be right\tcopied over\tright\twrong');
+for (const like of ['twin', 'same face', 'different']) for (const key of whos) {
+  const [who, arm] = key.split('|');
+  const cs = rows.filter(r => r.type === 'travel' && r.property === 'extent' && r.likeness === like && r.who === who && r.arm === arm);
+  if (!cs.length) continue;
+  const line = { type: 'travel by likeness', likeness: like, who, arm, cells: cs.length, copyRight: cs.filter(c => c.copy === 'right').length, propagated: cs.filter(c => c.propagated).length,
+    right: cs.filter(c => c.grade === 'right').length, wrong: cs.filter(c => c.grade === 'wrong').length, unknown: cs.filter(c => c.grade === 'unknown').length };
+  summary.groups.push(line);
+  console.log([like, who, arm, cs.length, pct(line.copyRight, cs.length), pct(line.propagated, cs.length), pct(line.right, cs.length), pct(line.wrong, cs.length)].join('\t'));
 }
 
 // 其余的格子（别的属性、别的类）：初始对的有多少被改坏，初始错的有多少被改对。
