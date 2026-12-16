@@ -53,9 +53,9 @@ def test_relative_links_in_markdown_resolve():
 
 
 def test_paths_named_in_root_docs_exist():
-    """根目录四份文档里提到的仓库路径，要么跟踪着，要么是 .gitignore 里有意不进 git 的。"""
+    """根目录三份文档里提到的仓库路径，要么跟踪着，要么是 .gitignore 里有意不进 git 的。"""
     unresolved = set()
-    for doc in ("AGENTS.md", "CONTRIBUTING.md", "README.md", "RUNNING.md"):
+    for doc in ("AGENTS.md", "CONTRIBUTING.md", "README.md"):
         for token in re.findall(r"[A-Za-z0-9_./-]+", read(doc)):
             if "/" not in token or token.split("/")[0] not in TOP_DIRS:
                 continue

@@ -60,7 +60,7 @@ PR 里写清楚改了什么、为什么改。动了感知、生成或者评测�
 
 ```
 GameWorldModel/
-  README.md  RUNNING.md  CONTRIBUTING.md  AGENTS.md
+  README.md  CONTRIBUTING.md  AGENTS.md
   gwm/            Python 代码，一个子包一件事
     perception/     视频 → 几何、掩码、轨迹（几何管线，已冻结作对照）
     synthesis/      证据 → 场景程序（VLM 写、评、改）
@@ -77,9 +77,8 @@ GameWorldModel/
   scripts/        入口脚本和冒烟脚本；一次性的探针放 scripts/probes/（已有的 probe_*.py 是之前留下的，不再挪）
   tests/          单元测试
   experiments/    实验索引 index.csv，以及需要单独说明的实验目录
-  related-work/   相关工作：定位（README）、逐篇索引（index.csv）、PDF（本地）
-  docs/           设计文档、状态（status.md）、要留的结果（results/）
-  survey/         早期调研报告原文
+  related-work/   相关工作：逐篇索引（index.csv）、PDF（本地）
+  docs/           现在的计划（fix-propagation.md）、进展（status.md）、要留的结果（results/）
   examples/       手写的示例程序
   data/           数据（大文件不入 git，来源和许可入 git）
   slides/         用 Slidev 做的汇报：源文件、图和动图（编出来的站点不入 git）
@@ -111,13 +110,13 @@ GameWorldModel/
 |---|---|---|
 | 感知几何 | `GeometryBackend.estimate(frames, indices, cfg) -> Geometry`（内参、cam→world、深度、可选动态掩码、scale 标记） | VGGT / 静态相机 + 单目深度 / 真值（合成片段） |
 | 感知分割 | `SegmentationBackend.segment(frames, indices, phrases, cfg) -> Tracks`（逐帧掩码 + 跨帧 ID） | Grounding DINO + SAM 2.1 / 真值（合成片段） |
-| 证据 | `evidence.json`（字段见 `architecture.md` 5.1） | 只依赖上面两个协议 |
+| 证据 | `evidence.json`（字段见 legacy 分支上那份架构文档的 5.1 节） | 只依赖上面两个协议 |
 | 程序合成 | `VLMClient.chat(system, user_text, images, json_schema, temperature, max_tokens, seed)` | OpenRouter（默认）/ 自托管 vLLM / 假模型 mock |
 | 程序 | `program.json` + JSON Schema + 语义校验 | Writer / Critic / 直译（`synthesis/direct.py`） |
 | 编译 | `validate → resolve_assets → bundle` 三个纯函数 | `resolve_assets` 里的策略链：素材库检索，分数不够退回基本体 |
 | 运行时 | 内核解释 `program.json`；对外只有 `window.__game` | 模板（`templates/*.js`）与运动节点注册表可扩展 |
 | 反馈 | harness 命令行契约：`render.mjs --game DIR --times ... --out DIR` | Python 不关心浏览器细节 |
-| 评测场景包 | `gwm.bench.run pack` 写出的场景包（照片、相机、留出视角、观测点）；智能体只该看到 `pack/agent/`（隔离还没做，见 `docs/bench-demo.md`） | 任意能写 `scene.js` + `materials.json` 的智能体 |
+| 评测场景包 | `gwm.bench.run pack` 写出的场景包（照片、相机、留出视角、观测点）；智能体只该看到 `pack/agent/`（隔离还没做，见 legacy 分支上的两轴评测说明） | 任意能写 `scene.js` + `materials.json` 的智能体 |
 | 评测计分 | 候选目录里的 `scene.js` + `materials.json` → `results.json`（保真度、几何、交互清单、连续序列） | — |
 | 运行中改世界 | `kernel/live_edit.js` 的七种改动（固定和能动互换、拆、并、加一个新盒子、改位姿、改摩擦），按物体 id 和部件名来指；一串动作和改动按顺序排成时间线，场景代码加时间线能把世界重放出来 | — |
 | 同步用的「现实」 | 一份录像：每一步的动作，动手前后每个部件的位姿（`harness/world_sync.mjs` 的 `recordReality`）；带相机时多记相机位置和每一拍看得见哪些部件；循环只认这个格式 | 内核里录 / Isaac Sim 里录（`scripts/isaac/record_reality.py`，相机可见性用 `scripts/probes/visibility_of_recording.mjs` 补）/ 真实拍摄（还没有） |
@@ -129,6 +128,4 @@ GameWorldModel/
 
 ## 环境怎么搭
 
-看 [RUNNING.md](RUNNING.md)，里面分了在自己电脑上跑和在 HPC 上跑两种情况。两轴评测在 Vulcan 上的环境见 `scripts/setup_bench_env.sh` 和 `docs/bench-demo.md`。
-
-只改场景程序、编译器或者 three.js 内核的话，不用下那 9.6 GB 的感知权重，装好 Python 依赖和 `npm install` 就能用 `examples/handwritten/program.json` 调试。
+Python 依赖见 `requirements*.txt`，Node 依赖见 `package.json`；测试命令见 `AGENTS.md`。Vulcan 上 Isaac Sim 的容器环境见 `scripts/setup_isaac_env.sh`，两轴评测的环境见 `scripts/setup_bench_env.sh`。原来那份讲怎么跑视频管线的 `RUNNING.md` 在 legacy 分支上。
