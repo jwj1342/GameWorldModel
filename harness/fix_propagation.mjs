@@ -138,6 +138,7 @@ export function grade(joint, truth, property) {
  *   copy      把被碰那块的真值照抄到这一格，对不对
  *   cue       这块面板有没有把手线索、线索指的边和真值一不一样（只对转动面板的 side 有意义）
  *   likeness  别的家具上的同类面板和被碰那块像到什么程度，见 likeness()
+ *   block     同一件家具里的兄弟和被碰那块是不是挨着的一组，见 faceGap()
  */
 export function cells(table, initial, touchedId) {
   const touched = table.panels.find(p => p.id === touchedId);
@@ -153,6 +154,7 @@ export function cells(table, initial, touchedId) {
         copy: grade(touched.truth, p.truth, property),
         cue: p.truth.kind === 'hinged' && handleCue(p) ? (handleCue(p) === p.truth.edge ? 'agrees' : 'misleads') : 'none',
         likeness: relation === 'other furniture' ? likeness(table, touched, p) : null,
+        block: relation === 'same furniture' ? (faceGap(touched, p) > BLOCK_GAP ? 'separate block' : 'same block') : null,
       });
     }
   }
@@ -166,6 +168,15 @@ export function cells(table, initial, touchedId) {
  *   same face       面板一样大，但家具不是同款（长得像，其实不是一回事）
  *   different       家具不是同款，面板也不一样大
  */
+/**
+ * 两块面板的面在水平方向上隔开多远：中心的水平距离减去两个半宽。上下叠着的是负的，并排紧挨着的两列是 0 左右。
+ * 标注里同一件「家具」有时是隔着一米的两组抽屉；隔开超过 BLOCK_GAP 的算另一组（separate block），这是从代码里看得见的。
+ */
+export const BLOCK_GAP = 0.2;
+export function faceGap(a, b) {
+  return Math.hypot(a.center[0] - b.center[0], a.center[1] - b.center[1]) - (a.size[0] + b.size[0]) / 2;
+}
+
 export function likeness(table, touched, panel) {
   const within = (a, b) => Math.abs(a - b) <= 0.1 * Math.max(a, b);
   const sameFace = [0, 1].every(i => within(touched.size[i], panel.size[i]));
@@ -215,6 +226,15 @@ export const REFERENCES = {
   })),
 };
 // 在「按属性分开处理」之上，滑动面板的类型和行程也照抄到同款家具上。只用代码里看得见的东西（家具的类别和盒子尺寸）。
+// 「按属性分开处理」，但滑动面板的类型和行程只照抄给同一组的兄弟，隔开的另一组不动。只用代码里看得见的布局。
+REFERENCES['by property, within block'] = (table, initial, touched) => {
+  const joints = REFERENCES['by property'](table, initial, touched);
+  if (touched.truth.kind !== 'sliding') return joints;
+  for (const p of table.panels) {
+    if (p.id !== touched.id && p.cls === touched.cls && p.parentId === touched.parentId && faceGap(touched, p) > BLOCK_GAP) joints.set(p.id, { ...initial.get(p.id) });
+  }
+  return joints;
+};
 REFERENCES['by property, twins too'] = (table, initial, touched) => {
   const joints = REFERENCES['by property'](table, initial, touched);
   if (touched.truth.kind !== 'sliding') return joints;

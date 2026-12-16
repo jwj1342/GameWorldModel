@@ -88,7 +88,7 @@ test('碰了右门之后：左门那一格是「初始对、照抄错」，同�
   const touched = byId['cabinet_1/door_2'];
   const all = cells(table, initial, touched.id);
   const leftSide = all.find(c => c.id === 'cabinet_1/door_1' && c.property === 'side');
-  assert.deepEqual(leftSide, { id: 'cabinet_1/door_1', property: 'side', relation: 'same furniture', corrected: true, initial: 'right', copy: 'wrong', cue: 'agrees', likeness: null });
+  assert.deepEqual(leftSide, { id: 'cabinet_1/door_1', property: 'side', relation: 'same furniture', corrected: true, initial: 'right', copy: 'wrong', cue: 'agrees', likeness: null, block: 'same block' });
   assert.equal(all.find(c => c.id === 'desk_2/drawer_1' && c.property === 'kind').relation, 'other class');
   const result = name => outcome(leftSide, table, initial, REFERENCES[name](table, initial, touched), touched.id);
   assert.deepEqual(result('copy within furniture'), { grade: 'wrong', changed: true, propagated: true });
@@ -165,4 +165,15 @@ test('不给层级的写法：编号不带家具名、家具盒子单独列出�
   const shown = opaqueIds(table), edited = runScene(source);
   assert.deepEqual([...shown.values()].sort(), ['panel_01', 'panel_02', 'panel_03']);
   assert.deepEqual(new Map([...shown].map(([id, name]) => [id, edited.get(name)])), initial);
+});
+
+test('同一件家具里隔开的另一组：面隔开超过 0.2 米算另一组，按组照抄的对照不动它', async () => {
+  const { faceGap } = await import('../harness/fix_propagation.mjs');
+  const drawer = (id, x, z, travel) => ({ id, cls: 'drawer', parentId: 'cabinet_9', center: [x, 0, z], size: [0.4, 0.2], truth: { kind: 'sliding', direction: 'out', travel } });
+  const t = { furniture: [], panels: [drawer('a', 0, 0.2, 0.4), drawer('b', 0, 0.5, 0.4), drawer('c', 0.4, 0.2, 0.4), drawer('d', 1.2, 0.2, 0.05)] };
+  assert.ok(faceGap(t.panels[0], t.panels[1]) < 0 && Math.abs(faceGap(t.panels[0], t.panels[2])) < 1e-9);
+  const start = new Map(t.panels.map(p => [p.id, initialJoint(p)]));
+  assert.deepEqual(cells(t, start, 'a').filter(c => c.property === 'extent').map(c => c.block), ['same block', 'same block', 'separate block']);
+  const edited = REFERENCES['by property, within block'](t, start, t.panels[0]);
+  assert.deepEqual(['a', 'b', 'c', 'd'].map(id => edited.get(id).travel), [0.4, 0.4, 0.4, 0.25]);
 });
