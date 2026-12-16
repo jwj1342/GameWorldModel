@@ -124,7 +124,7 @@ python3 -m gwm.run_clip --video data/clips/trimmed/我的视频.mp4 --clip 我�
 | 项目现在在做什么、哪些部分已经冻结 | [docs/status.md](docs/status.md) |
 | 三段视频的实际产物，报告和截图 | [docs/results/](docs/results/) |
 | 相关工作 | [related-work/](related-work/README.md)（定位、逐篇索引 index.csv；PDF 只在本地） |
-| 研究提案（开工前写的，与 issue 冲突处以 issue 为准） | [RP.md](RP.md) |
+| 现在的研究问题和实验计划 | [docs/fix-propagation.md](docs/fix-propagation.md) |
 | 前期调研的原始报告 | [survey/](survey/) |
 
 ## 项目目录

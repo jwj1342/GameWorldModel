@@ -60,7 +60,7 @@ PR 里写清楚改了什么、为什么改。动了感知、生成或者评测�
 
 ```
 GameWorldModel/
-  README.md  RP.md  RUNNING.md  CONTRIBUTING.md  AGENTS.md
+  README.md  RUNNING.md  CONTRIBUTING.md  AGENTS.md
   gwm/            Python 代码，一个子包一件事
     perception/     视频 → 几何、掩码、轨迹（几何管线，已冻结作对照）
     synthesis/      证据 → 场景程序（VLM 写、评、改）

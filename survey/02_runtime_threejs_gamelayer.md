@@ -1,7 +1,7 @@
 # 调研 02：运行时、three.js 游戏栈、无头渲染与游玩层（2026-09-18）
 
 > 由调研 agent 生成，版本号来自 npm registry / GitHub API 当日查询。未能核实的项标注 **未核实**。
-> 补充：报告中"Vulcan 上 Vulkan ICD 未核实"一项已由同日 Slurm 探测补上：L40S 节点上 `--use-angle=vulkan` 得到 `ANGLE (NVIDIA, Vulkan 1.4, NVIDIA L40S)`，硬件加速可用；见 RP 第 9 节。
+> 补充：报告中"Vulcan 上 Vulkan ICD 未核实"一项已由同日 Slurm 探测补上：L40S 节点上 `--use-angle=vulkan` 得到 `ANGLE (NVIDIA, Vulkan 1.4, NVIDIA L40S)`，硬件加速可用；见研究提案 RP.md 第 9 节（已删除，`git show aeeeea5:RP.md`）。
 
 ## Q1. 编译目标运行时选型
 

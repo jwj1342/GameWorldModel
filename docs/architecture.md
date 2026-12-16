@@ -2,7 +2,7 @@
 
 > 这一页讲的是第一阶段的视频重建管线，已经冻结、只留作对照。第 3 到 6 节里有几处还是 2026 年 9 月的计划（比如感知模型写的是 ViPE 和 SAM 3.1，实际用的是 VGGT 和 Grounding DINO 加 SAM 2.1），和代码对不上时以代码为准。项目现在在做什么见 [status.md](status.md)。
 
-> 视频进、游戏出的整条流水线，各模块的输入输出、产物目录与接口契约。方法层面的论述见 `../RP.md` 第 3 节。
+> 视频进、游戏出的整条流水线，各模块的输入输出、产物目录与接口契约。方法层面的论述原来在开工前那份研究提案 RP.md 的第 3 节；那份提案已删除，要看用 `git show aeeeea5:RP.md`。
 
 ## 1. 一句话
 
@@ -351,6 +351,8 @@ scene "clip_0042" {
 不做角色扮演式多智能体（依据见 `design-notes.md` 视觉反馈一节）。MVP 用手写 evaluator-optimizer 循环 + pydantic / jsonschema 校验；`VLMClient` 协议保证之后可接 Claude 做对比或换 Pydantic AI。消融开关：`no_evidence`（Writer 只看帧）、`no_feedback`（一轮）、`single_stage`（一次出全程序）。
 
 ## 10. 与研究提案的对应
+
+研究提案 RP.md 已删除，原文用 `git show aeeeea5:RP.md` 取。
 
 | RP 第 3 节 | 本架构中的模块 |
 |---|---|

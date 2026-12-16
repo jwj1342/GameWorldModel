@@ -5,7 +5,7 @@
 - `probe1_cpu_992141.log`、`probe2_cpu_992151.log`、`probe2_gpu_992150.log`：作业日志。
 - `render_gpu_angle_vulkan.png`：GPU 节点 ANGLE Vulkan 路径的截图。
 
-结论见 RP.md 第 9.7 节。预装包（node_modules + 浏览器，tar 约 454 MB）未入库，需在登录节点重新生成：
+结论原来写在研究提案 RP.md 第 9.7 节；那份提案已删除，要看用 `git show aeeeea5:RP.md`。预装包（node_modules + 浏览器，tar 约 454 MB）未入库，需在登录节点重新生成：
 ```bash
 module load StdEnv/2023 nodejs/20.16.0
 export npm_config_cache=/scratch/$USER/.npm-cache PLAYWRIGHT_BROWSERS_PATH=$PWD/pw-browsers

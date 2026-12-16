@@ -94,7 +94,7 @@ Python的非颜色参数表与JS运行时调色板通过回归测试核对，类
 | 轴稳定且角速度近常数、无平移 | `spin` |
 | 其余 | `trajectory`（保留关键帧） |
 
-拟合结果带残差与置信度，作为 VLM 的先验而非最终答案；VLM 可以否决（RP 第 8 节的风险应对）。2026 年的两项工作（Articulation in Prime、Track Articulate Act）用稠密 3D 轨迹刚性聚类做同类事，代码尚未放出，思路可借鉴。
+拟合结果带残差与置信度，作为 VLM 的先验而非最终答案；VLM 可以否决（研究提案 RP.md 第 8 节的风险应对，原文用 `git show aeeeea5:RP.md` 取）。2026 年的两项工作（Articulation in Prime、Track Articulate Act）用稠密 3D 轨迹刚性聚类做同类事，代码尚未放出，思路可借鉴。
 
 **接触关系**：OBB 底面到静态深度或其他物体 OBB 顶面的距离低于阈值且持续若干帧，记为 `contacts[]`，附时间区间。
 
