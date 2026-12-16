@@ -1,0 +1,26 @@
+16 articulations point to a part missing from the part list; skipped
+6333 articulated parts in 237 scenes
+== siblings: same scene, same parent object, same class: 1186 groups, 3483 of 6333 parts (55.0%) have a sibling
+class	parts	pairs	type	axis_parallel	same_opening	mirrored	span_within_10pct
+all	3483	10132	99.5	90.4	64.6	25.9	82.8
+drawer	1160	4718	99.4	93.9	90.9	3.1	74.4
+door	903	2726	99.9	98.5	44.0	54.5	95.1
+cabinet door	270	604	98.7	97.4	33.8	63.6	95.0
+box lid	217	464	100.0	37.1	20.3	16.8	92.7
+light switch	204	262	100.0	87.0	48.1	38.9	66.4
+window	186	226	100.0	91.2	15.0	76.1	83.2
+switch	124	172	100.0	84.9	51.2	33.7	47.7
+control	100	288	99.3	75.7	63.2	12.5	98.6
+== loose siblings: same scene, same class: 1084 groups, 5562 of 6333 parts (87.8%) have a sibling
+class	parts	pairs	type	axis_parallel	same_opening	mirrored	span_within_10pct
+all	5562	53704	97.2	74.2	43.0	31.2	62.3
+door	1397	19454	93.9	84.0	40.4	43.7	86.0
+drawer	1205	19664	99.1	73.4	52.3	21.1	32.9
+handle	556	2056	100.0	37.2	18.5	18.7	41.4
+switch	354	1956	99.9	76.6	39.8	36.8	56.3
+light switch	350	1522	100.0	59.3	33.6	25.6	64.9
+cabinet door	288	2594	99.4	96.3	44.9	51.4	94.1
+window	261	800	100.0	85.8	40.0	45.8	74.5
+box lid	252	1992	100.0	35.4	18.6	16.9	93.0
+most common rotation spans (degrees: parts), to spot annotation defaults:
+360: 897, 90: 766, 91: 323, 89: 181, 92: 176, 20: 174, 93: 154, 94: 127
