@@ -1,0 +1,19 @@
+drawers on different furniture, twin: travel agrees in 82.0% (305/372) of ordered pairs
+drawers on different furniture, twin furniture: travel agrees in 81.8% (1035/1266) of ordered pairs
+drawers on different furniture, same face: travel agrees in 20.0% (312/1562) of ordered pairs
+drawers on different furniture, different: travel agrees in 25.6% (2731/10676) of ordered pairs
+
+12 scenes have a trial whose touched drawer has a twin on other furniture
+scene	trials	panels	twin cells	of which copying is right	same-face cells	of which copying is right	touched
+88627b561e	2	69	6	6	31	0	cabinet_10/drawer_1 cabinet_11/drawer_1
+c545851c4f	2	53	6	2	20	9	cabinet_8/drawer_1 cabinet_12/drawer_1
+355e5e32db	2	51	2	0	6	0	cabinet_19/drawer_1 cabinet_23/drawer_1
+7cd2ac43b4	1	38	2	2	5	0	cabinet_4/drawer_1
+2970e95b65	1	73	6	6	0	0	cabinet_3/drawer_1
+a1d9da703c	1	31	2	2	3	0	cabinet_11/drawer_1
+fe1733741f	1	56	2	2	2	2	cabinet_13/drawer_1
+0e75f3c4d9	1	58	2	0	1	0	cabinet_24/drawer_1
+824d9cfa6e	1	18	2	2	0	0	cabinet_7/drawer_1
+8b2c0938d6	2	15	2	2	0	0	cabinet_4/drawer_1 cabinet_7/drawer_1
+eb4bc76767	1	11	2	1	0	0	cabinet_13/drawer_1
+acd69a1746	1	15	1	1	0	0	cabinet_6/drawer_1

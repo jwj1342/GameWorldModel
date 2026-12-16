@@ -1,0 +1,41 @@
+{
+  "commit": "eb6f06ab054093b304517fdca1ce054bf5c4fd41",
+  "started": "2026-12-16T15:14:23.491Z",
+  "node": "compute1",
+  "job": "3065274",
+  "config": {
+    "scenes": [
+      "d918af9c5f",
+      "f248c2bcdc",
+      "281ba69af1",
+      "8a35ef3cfe",
+      "95d525fbfd",
+      "578511c8a9",
+      "d755b3d9d8",
+      "39e6ee46df",
+      "faec2f0468",
+      "3f1e1610de",
+      "5f99900f09",
+      "a05ee63164"
+    ],
+    "models": [
+      "anthropic/claude-sonnet-5.5",
+      "openai/gpt-6.2-sol"
+    ],
+    "arms": [
+      "observed"
+    ],
+    "repeats": 1,
+    "style": "flat",
+    "prior": "typical",
+    "handles": false,
+    "framing": "goal",
+    "effort": "medium",
+    "concurrency": 8,
+    "budget": 2,
+    "perScene": 2,
+    "types": [
+      "edge"
+    ]
+  }
+}

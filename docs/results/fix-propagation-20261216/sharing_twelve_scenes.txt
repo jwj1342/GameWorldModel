@@ -1,0 +1,169 @@
+12 scenes, 448 panels in the table
+left out: {"panel is not upright":4,"hinge is not near a panel edge":9,"part has more than one joint":2,"rotation range goes both ways":3}
+  door: 248 {"hinged left":114,"hinged right":116,"sliding out":8,"hinged top":2,"hinged bottom":8} with a handle: 143
+  cabinet door: 6 {"hinged left":3,"hinged right":3} with a handle: 3
+  window: 23 {"hinged left":10,"hinged right":12,"hinged top":1} with a handle: 18
+  drawer: 171 {"sliding out":151,"sliding down":2,"hinged bottom":1,"sliding in":16,"hinged right":1} with a handle: 89
+self-check, hinged doors and cabinet doors: swing vs furniture 93.9% (155/165); swing vs handle 87.5% (126/144); furniture vs handle 83.9% (73/87)
+self-check, windows: swing vs furniture - (0/0); swing vs handle 94.1% (16/17); furniture vs handle - (0/0)
+self-check, drawers: swing vs furniture 89.9% (143/159); swing vs handle 96.6% (86/89); furniture vs handle 81.9% (68/83)
+panels whose front is unambiguous: 89.7% (402/448); everything below uses only these
+handle cue, door: 56.3% (120/213) of hinged panels have an off-centre handle; hinge is on the opposite edge in 98.3% (118/120)
+handle cue, cabinet door: 50.0% (3/6) of hinged panels have an off-centre handle; hinge is on the opposite edge in 100.0% (3/3)
+handle cue, window: 77.3% (17/22) of hinged panels have an off-centre handle; hinge is on the opposite edge in 94.1% (16/17)
+max angle (deg), door: 10/25/50/75/90th percentile 88 / 90 / 90 / 91 / 93
+max angle (deg), cabinet door: 10/25/50/75/90th percentile 90 / 90 / 90 / 93 / 99
+max angle (deg), window: 10/25/50/75/90th percentile 89 / 90 / 90 / 90 / 91
+travel (m), drawer: 10/25/50/75/90th percentile 0.08 / 0.19 / 0.25 / 0.34 / 0.48
+
+== siblings: same furniture, same class
+class	panels	pairs	kind	side	extent
+door	177	594	100.0	44.1	100.0
+cabinet door	6	30	100.0	40.0	100.0
+window	18	32	100.0	31.3	100.0
+drawer	145	512	100.0	97.7	93.6
+
+== same class anywhere in the scene
+class	panels	pairs	kind	side	extent
+door	221	5562	88.2	39.7	85.5
+cabinet door	6	30	100.0	40.0	100.0
+window	22	92	100.0	37.0	100.0
+drawer	153	2848	99.9	98.3	36.8
+
+scene	panels	groups>=3	in groups	groups with mixed hinge edge	sliding doors	with handle	classes
+d918af9c5f	88	12	55	4	8	52	door+drawer+window
+f248c2bcdc	33	6	25	3	0	8	door+drawer
+281ba69af1	39	6	23	3	0	21	door+drawer+window
+8a35ef3cfe	28	6	20	3	0	20	drawer+door
+95d525fbfd	23	3	12	3	0	12	door
+578511c8a9	47	8	43	2	0	28	door+drawer
+d755b3d9d8	21	5	18	2	0	15	window+cabinet door+drawer
+39e6ee46df	48	4	17	2	0	17	door+drawer
+faec2f0468	19	3	17	2	0	15	door+drawer
+3f1e1610de	17	4	16	2	0	7	drawer+door
+5f99900f09	21	3	16	2	0	17	door+drawer
+a05ee63164	18	4	16	2	0	16	door+drawer
+
+-- d918af9c5f
+  door_frame_1 door x2: left/90/h→left  right/90
+  cabinet_2 door x3: out/0.25/h·  out/0.25/h·  out/0.25/h·
+  cabinet_4 door x2: left/90/h→left  right/90/h→right
+  cabinet_5 door x2: right/90/h→right  left/90/h→left
+  cabinet_5 drawer x3: out/0.18/h·  out/0.18/h·  out/0.18/h·
+  cabinet_7 door x2: left/90/h→left  right/90/h→right
+  cabinet_7 drawer x7: out/0.2/h·  out/0.21/h·  out/0.21/h·  out/0.21/h·  out/0.21/h·  out/0.22/h·  out/0.22/h·
+  cabinet_8 door x5: out/0.3  out/0.3  out/0.3  out/0.3  out/0.31
+  door_frame_9 door x2: left/91  right/90
+  window_frame_16 window x4: left/90/h→left  right/90  left/90  right/90/h→right
+  cabinet_21 door x2: left/90  right/89
+  cabinet_23 door x2: left/90/h→left  right/94/h→right
+  cabinet_143 drawer x6: out/0.25  out/0.25  out/0.25  out/0.25  out/0.25  out/0.25
+  bed_144 drawer x4: out/0.57/h·  out/0.57/h·  out/0.56/h·  out/0.57/h·
+  window_frame_146 window x2: left/90  right/90/h→right
+  cabinet_150 door x5: left/90  right/90  left/90  right/90  left/90
+  cabinet_151 door x2: top/90/h→left  left/89
+  fridge_152 door x2: right/90  right/90
+  cabinet_153 door x3: left/91  left/90  right/90
+  cabinet_153 drawer x5: out/0.34/h→top  out/0.31/h→top  out/0.32/h→top  out/0.3/h·  out/0.31/h→bottom
+  cabinet_166 door x5: left/90/h→left  right/89/h→right  right/90/h→right  left/90/h→left  right/90
+  cabinet_166 drawer x5: out/0.15/h·  out/0.16/h·  out/0.15/h·  out/0.18/h·  out/0.15/h·
+  cabinet_174 drawer x2: out/0.2/h·  out/0.19/h·
+
+-- f248c2bcdc
+  cabinet_1 door x2: right/130/h→right  right/132/h→right
+  cabinet_2 door x2: right/131/h→right  right/128/h→right
+  cabinet_3 door x3: right/93  left/91  right/92
+  cabinet_3 drawer x5: out/0.27  out/0.27  down/0.47  out/0.27  out/0.27
+  cabinet_4 door x6: right/92  left/92  left/92  right/97  right/92  left/96
+  cabinet_8 drawer x3: out/0.28  out/0.28  down/0.27
+  cabinet_14 door x3: left/95  left/92  right/93
+  cabinet_14 drawer x5: out/0.47  out/0.46  out/0.47  out/0.46  out/0.47
+  door_frame_17 door x2: right/96/h→right  left/106/h→left
+
+-- 281ba69af1
+  cabinet_3 door x3: left/90/h→left  right/90/h→right  right/90/h→right
+  cabinet_1 drawer x3: out/0.33  out/0.32  out/0.33
+  cabinet_6 drawer x4: out/0.27/h·  out/0.26/h→bottom  out/0.27/h→bottom  out/0.27/h→bottom
+  window_frame_38 window x2: left/90/h→left  top/90/h→bottom
+  window_frame_39 window x3: right/90/h→right  right/90/h→right  left/90
+  cabinet_30 door x7: left/90  right/90  left/90  right/90  right/90  left/90  right/90
+  cabinet_31 drawer x3: out/0.08  out/0.08  out/0.08
+  cabinet_31 door x2: left/90  right/90
+  cabinet_41 drawer x2: out/0.25  out/0.25
+
+-- 8a35ef3cfe
+  cabinet_4 drawer x3: out/0.02/h→bottom  out/0.01/h→bottom  out/0.02/h→bottom
+  cabinet_5 drawer x3: out/0.23/h·  out/0.23/h·  out/0.23/h→left
+  cabinet_6 door x4: left/90/h→left  right/90/h→right  right/90/h→right  left/90/h→left
+  fridge_9 door x2: left/90  left/90
+  cabinet_11 door x2: right/90  left/90
+  cabinet_10 door x4: left/90  right/90  left/90  right/90
+  cabinet_16 door x3: left/90/h→left  bottom/90/h→bottom  right/90/h→right
+  cabinet_15 drawer x3: out/0.3/h·  out/0.3/h→bottom  out/0.3/h→bottom
+
+-- 95d525fbfd
+  cabinet_3 door x3: left/91  right/91  right/90
+  door_frame_4 door x2: left/90/h→left  right/90/h→right
+  cabinet_8 door x3: left/90/h→left  right/90/h→right  left/90/h→left
+  cabinet_11 door x6: left/90/h→left  right/90  left/90/h→left  right/90  left/90  right/90
+  fridge_14 door x2: right/90/h→right  right/90/h→right
+  cabinet_28 drawer x2: out/0.05  out/0.05
+
+-- 578511c8a9
+  cabinet_14 door x10: left/89/h→left  right/90/h→right  left/90/h→left  right/88/h→right  left/90/h→left  right/94/h→right  left/91/h→left  right/91/h→right  left/90/h→left  right/94/h→right
+  cabinet_15 door x3: left/90  left/87  right/91
+  cabinet_16 drawer x5: out/0.14/h·  out/0.14/h→bottom  out/0.14/h→bottom  out/0.14/h→bottom  out/0.14/h→bottom
+  cabinet_17 drawer x3: out/0.19/h→top  out/0.18/h→bottom  out/0.18/h→bottom
+  cabinet_18 drawer x4: out/0.08  out/0.34  out/0.34  out/0.1
+  desk_19 drawer x10: out/0.53  out/0.49  out/0.5  out/0.49  out/0.5  out/0.5  out/0.54  out/0.53  out/0.54  out/0.53
+  desk_20 drawer x5: out/0.48/h·  out/0.48/h·  out/0.48/h·  out/0.48/h·  out/0.48/h→bottom
+  cabinet_21 drawer x3: out/0.43/h·  out/0.43/h→bottom  out/0.43/h→bottom
+
+-- d755b3d9d8
+  window_frame_3 window x3: right/87/h→right  right/91/h→right  left/89/h→left
+  cabinet_4 cabinet door x6: left/90  right/93/h→right  left/90  right/99/h→right  left/90  right/99/h→right
+  cabinet_5 drawer x3: out/0.24  out/0.23  out/0.23
+  cabinet_6 drawer x3: out/0.07/h→bottom  out/0.07/h→bottom  out/0.07/h·
+  cabinet_8 drawer x3: out/0.32/h→bottom  out/0.32/h→bottom  out/0.33/h→bottom
+  cabinet_10 drawer x2: out/0.13/h→bottom  out/0.14/h→bottom
+
+-- 39e6ee46df
+  cabinet_11 door x2: left/88  right/90
+  cabinet_15 door x2: left/88  right/88
+  cabinet_16 door x4: left/84  left/92  right/89  top/88/h→top
+  cabinet_17 door x2: left/92  right/88
+  cabinet_19 door x2: left/88/h→left  right/93/h→right
+  cabinet_20 drawer x3: out/0.24/h·  out/0.28  out/0.24
+  cabinet_20 door x3: left/79  left/91  right/91/h→right
+  cabinet_24 door x2: left/91/h→left  right/91/h→right
+  cabinet_33 drawer x2: out/0.24  out/0.24
+  window_frame_34 window x2: left/96/h→left  right/91/h→right
+  cabinet_36 drawer x2: out/0.19  out/0.19
+  window_frame_37 window x2: left/87/h→left  left/102
+  cabinet_38 drawer x2: out/0.21  out/0.21
+  cabinet_38 door x7: left/92  left/92  left/90  left/94  left/91  left/90  left/91
+
+-- faec2f0468
+  cabinet_1 door x7: left/94/h→left  right/91/h→right  left/89  left/93  bottom/84/h→bottom  left/90/h→left  right/93/h→right
+  cabinet_2 door x6: right/91/h→right  left/92/h→left  right/93/h→right  left/89/h→left  right/93/h→right  left/95/h→left
+  cabinet_2 drawer x4: out/0.03  out/0.04/h·  out/0.09/h·  out/0.06
+
+-- 3f1e1610de
+  cabinet_2 drawer x6: out/0.21  out/0.21  out/0.21  out/0.21  out/0.21  out/0.21
+  cabinet_3 drawer x4: out/0.34/h→bottom  out/0.34/h→bottom  out/0.34/h→bottom  out/0.34/h·
+  cabinet_4 door x3: left/93/h→left  left/86  right/88/h→right
+  cabinet_5 door x3: right/86  right/94  left/91
+
+-- 5f99900f09
+  cabinet_4 door x4: right/90  left/93  left/90/h→left  right/92/h→right
+  cabinet_4 drawer x6: out/0.33  out/0.33/h→bottom  out/0.33/h·  out/0.33/h→bottom  out/0.32/h→bottom  out/0.32/h→bottom
+  cabinet_5 door x6: left/89/h→left  right/92/h→right  left/90/h→left  right/93/h→right  left/90/h→left  right/88/h→right
+  fridge_13 door x2: right/90/h→right  right/93/h→right
+
+-- a05ee63164
+  cabinet_2 door x4: left/88/h→left  right/94/h→right  left/92/h→left  right/91/h→right
+  cabinet_3 door x5: left/86/h→left  left/88/h→left  right/85/h→right  left/92  right/89
+  cabinet_4 drawer x3: out/0.21/h→bottom  out/0.21/h·  out/0.22/h·
+  cabinet_5 drawer x4: out/0.42/h→bottom  out/0.42/h·  out/0.41/h→bottom  out/0.41/h·
+
+drawers on different furniture: travel agrees for 19.9% (41/206) of pairs whose fronts are the same size, 24.9% (529/2126) of pairs whose fronts differ

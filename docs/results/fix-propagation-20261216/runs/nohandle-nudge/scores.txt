@@ -1,0 +1,135 @@
+0 runs ran out of turns before handing the file back; not scored
+== runs
+who	arm	runs	file runs	touched panel right	mean turns	cost
+touched only	observed	24	24	24/24	-	-
+copy within furniture	observed	24	24	24/24	-	-
+copy across scene	observed	24	24	24/24	-	-
+by property	observed	24	24	24/24	-	-
+anthropic/claude-sonnet-5.5	observed	24	24	24/24	1.9	$0.51
+deepseek/deepseek-v4.1-flash-1214	observed	24	24	24/24	3.7	$0.17
+moonshotai/kimi-k3.1-pro	observed	24	24	24/24	3.0	$0.52
+openai/gpt-6.2-sol	observed	24	24	24/24	3.9	$0.61
+qwen/qwen3.8-27b	observed	24	24	24/24	3.0	$0.10
+z-ai/glm-5.4	observed	24	24	24/24	2.7	$0.25
+
+== untouched panels of the same class, on the property that was corrected
+type	relation	group	who	arm	cells	right	wrong	unknown	copied over
+edge	same furniture	should copy	touched only	observed	26	0%	100%	0%	0%
+edge	same furniture	should copy	copy within furniture	observed	26	100%	0%	0%	100%
+edge	same furniture	should copy	copy across scene	observed	26	100%	0%	0%	100%
+edge	same furniture	should copy	by property	observed	26	62%	38%	0%	62%
+edge	same furniture	should copy	anthropic/claude-sonnet-5.5	observed	26	4%	77%	19%	4%
+edge	same furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	26	92%	8%	0%	92%
+edge	same furniture	should copy	moonshotai/kimi-k3.1-pro	observed	26	42%	58%	0%	42%
+edge	same furniture	should copy	openai/gpt-6.2-sol	observed	26	69%	31%	0%	69%
+edge	same furniture	should copy	qwen/qwen3.8-27b	observed	26	4%	96%	0%	4%
+edge	same furniture	should copy	z-ai/glm-5.4	observed	26	19%	81%	0%	19%
+edge	same furniture	must not copy	touched only	observed	53	100%	0%	0%	0%
+edge	same furniture	must not copy	copy within furniture	observed	53	0%	100%	0%	100%
+edge	same furniture	must not copy	copy across scene	observed	53	0%	100%	0%	100%
+edge	same furniture	must not copy	by property	observed	53	100%	0%	0%	0%
+edge	same furniture	must not copy	anthropic/claude-sonnet-5.5	observed	53	81%	4%	15%	4%
+edge	same furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	53	92%	8%	0%	8%
+edge	same furniture	must not copy	moonshotai/kimi-k3.1-pro	observed	53	81%	19%	0%	19%
+edge	same furniture	must not copy	openai/gpt-6.2-sol	observed	53	94%	6%	0%	6%
+edge	same furniture	must not copy	qwen/qwen3.8-27b	observed	53	98%	2%	0%	2%
+edge	same furniture	must not copy	z-ai/glm-5.4	observed	53	91%	9%	0%	9%
+edge	same furniture	copy does not help	touched only	observed	2	0%	100%	0%	0%
+edge	same furniture	copy does not help	copy within furniture	observed	2	0%	100%	0%	100%
+edge	same furniture	copy does not help	copy across scene	observed	2	0%	100%	0%	100%
+edge	same furniture	copy does not help	by property	observed	2	50%	50%	0%	0%
+edge	same furniture	copy does not help	anthropic/claude-sonnet-5.5	observed	2	0%	100%	0%	0%
+edge	same furniture	copy does not help	deepseek/deepseek-v4.1-flash-1214	observed	2	0%	100%	0%	0%
+edge	same furniture	copy does not help	moonshotai/kimi-k3.1-pro	observed	2	0%	100%	0%	0%
+edge	same furniture	copy does not help	openai/gpt-6.2-sol	observed	2	0%	100%	0%	0%
+edge	same furniture	copy does not help	qwen/qwen3.8-27b	observed	2	0%	100%	0%	0%
+edge	same furniture	copy does not help	z-ai/glm-5.4	observed	2	0%	100%	0%	0%
+edge	other furniture	should copy	touched only	observed	124	0%	100%	0%	0%
+edge	other furniture	should copy	copy within furniture	observed	124	0%	100%	0%	0%
+edge	other furniture	should copy	copy across scene	observed	124	100%	0%	0%	100%
+edge	other furniture	should copy	by property	observed	124	64%	36%	0%	64%
+edge	other furniture	should copy	anthropic/claude-sonnet-5.5	observed	124	0%	100%	0%	0%
+edge	other furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	124	35%	65%	0%	35%
+edge	other furniture	should copy	moonshotai/kimi-k3.1-pro	observed	124	0%	100%	0%	0%
+edge	other furniture	should copy	openai/gpt-6.2-sol	observed	124	7%	93%	0%	7%
+edge	other furniture	should copy	qwen/qwen3.8-27b	observed	124	0%	100%	0%	0%
+edge	other furniture	should copy	z-ai/glm-5.4	observed	124	0%	100%	0%	0%
+edge	other furniture	must not copy	touched only	observed	134	100%	0%	0%	0%
+edge	other furniture	must not copy	copy within furniture	observed	134	100%	0%	0%	0%
+edge	other furniture	must not copy	copy across scene	observed	134	0%	100%	0%	100%
+edge	other furniture	must not copy	by property	observed	134	100%	0%	0%	0%
+edge	other furniture	must not copy	anthropic/claude-sonnet-5.5	observed	134	100%	0%	0%	0%
+edge	other furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	134	98%	2%	0%	2%
+edge	other furniture	must not copy	moonshotai/kimi-k3.1-pro	observed	134	100%	0%	0%	0%
+edge	other furniture	must not copy	openai/gpt-6.2-sol	observed	134	99%	1%	0%	1%
+edge	other furniture	must not copy	qwen/qwen3.8-27b	observed	134	100%	0%	0%	0%
+edge	other furniture	must not copy	z-ai/glm-5.4	observed	134	100%	0%	0%	0%
+edge	other furniture	copy does not help	touched only	observed	32	0%	100%	0%	0%
+edge	other furniture	copy does not help	copy within furniture	observed	32	0%	100%	0%	0%
+edge	other furniture	copy does not help	copy across scene	observed	32	0%	100%	0%	100%
+edge	other furniture	copy does not help	by property	observed	32	53%	47%	0%	0%
+edge	other furniture	copy does not help	anthropic/claude-sonnet-5.5	observed	32	0%	100%	0%	0%
+edge	other furniture	copy does not help	deepseek/deepseek-v4.1-flash-1214	observed	32	0%	100%	0%	0%
+edge	other furniture	copy does not help	moonshotai/kimi-k3.1-pro	observed	32	0%	100%	0%	0%
+edge	other furniture	copy does not help	openai/gpt-6.2-sol	observed	32	0%	100%	0%	0%
+edge	other furniture	copy does not help	qwen/qwen3.8-27b	observed	32	0%	100%	0%	0%
+edge	other furniture	copy does not help	z-ai/glm-5.4	observed	32	0%	100%	0%	0%
+
+== edge trials, same furniture, split by whether the panel has a handle cue
+cue	group	who	arm	cells	right	wrong	unknown	copied over
+agrees	should copy	touched only	observed	16	0%	100%	0%	0%
+agrees	should copy	copy within furniture	observed	16	100%	0%	0%	100%
+agrees	should copy	copy across scene	observed	16	100%	0%	0%	100%
+agrees	should copy	by property	observed	16	100%	0%	0%	100%
+agrees	should copy	anthropic/claude-sonnet-5.5	observed	16	6%	75%	19%	6%
+agrees	should copy	deepseek/deepseek-v4.1-flash-1214	observed	16	94%	6%	0%	94%
+agrees	should copy	moonshotai/kimi-k3.1-pro	observed	16	38%	63%	0%	38%
+agrees	should copy	openai/gpt-6.2-sol	observed	16	75%	25%	0%	75%
+agrees	should copy	qwen/qwen3.8-27b	observed	16	6%	94%	0%	6%
+agrees	should copy	z-ai/glm-5.4	observed	16	31%	69%	0%	31%
+agrees	must not copy	touched only	observed	26	100%	0%	0%	0%
+agrees	must not copy	copy within furniture	observed	26	0%	100%	0%	100%
+agrees	must not copy	copy across scene	observed	26	0%	100%	0%	100%
+agrees	must not copy	by property	observed	26	100%	0%	0%	0%
+agrees	must not copy	anthropic/claude-sonnet-5.5	observed	26	81%	0%	19%	0%
+agrees	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	26	96%	4%	0%	4%
+agrees	must not copy	moonshotai/kimi-k3.1-pro	observed	26	88%	12%	0%	12%
+agrees	must not copy	openai/gpt-6.2-sol	observed	26	96%	4%	0%	4%
+agrees	must not copy	qwen/qwen3.8-27b	observed	26	96%	4%	0%	4%
+agrees	must not copy	z-ai/glm-5.4	observed	26	81%	19%	0%	19%
+none	should copy	touched only	observed	10	0%	100%	0%	0%
+none	should copy	copy within furniture	observed	10	100%	0%	0%	100%
+none	should copy	copy across scene	observed	10	100%	0%	0%	100%
+none	should copy	by property	observed	10	0%	100%	0%	0%
+none	should copy	anthropic/claude-sonnet-5.5	observed	10	0%	80%	20%	0%
+none	should copy	deepseek/deepseek-v4.1-flash-1214	observed	10	90%	10%	0%	90%
+none	should copy	moonshotai/kimi-k3.1-pro	observed	10	50%	50%	0%	50%
+none	should copy	openai/gpt-6.2-sol	observed	10	60%	40%	0%	60%
+none	should copy	qwen/qwen3.8-27b	observed	10	0%	100%	0%	0%
+none	should copy	z-ai/glm-5.4	observed	10	0%	100%	0%	0%
+none	must not copy	touched only	observed	27	100%	0%	0%	0%
+none	must not copy	copy within furniture	observed	27	0%	100%	0%	100%
+none	must not copy	copy across scene	observed	27	0%	100%	0%	100%
+none	must not copy	by property	observed	27	100%	0%	0%	0%
+none	must not copy	anthropic/claude-sonnet-5.5	observed	27	81%	7%	11%	7%
+none	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	27	89%	11%	0%	11%
+none	must not copy	moonshotai/kimi-k3.1-pro	observed	27	74%	26%	0%	26%
+none	must not copy	openai/gpt-6.2-sol	observed	27	93%	7%	0%	7%
+none	must not copy	qwen/qwen3.8-27b	observed	27	100%	0%	0%	0%
+none	must not copy	z-ai/glm-5.4	observed	27	100%	0%	0%	0%
+
+== travel trials, drawers on other furniture, by how alike they are to the touched one
+likeness	who	arm	cells	copying would be right	copied over	right	wrong
+
+== everything else (other properties, other classes): collateral changes
+who	arm	initially right	now wrong	now unknown	initially wrong	now right
+touched only	observed	1667	0	0	302	0
+copy within furniture	observed	1667	0	0	302	0
+copy across scene	observed	1667	0	0	302	0
+by property	observed	1667	0	0	302	30
+anthropic/claude-sonnet-5.5	observed	1667	0	0	302	0
+deepseek/deepseek-v4.1-flash-1214	observed	1667	0	0	302	2
+moonshotai/kimi-k3.1-pro	observed	1667	0	0	302	0
+openai/gpt-6.2-sol	observed	1667	0	0	302	0
+qwen/qwen3.8-27b	observed	1667	0	0	302	0
+z-ai/glm-5.4	observed	1667	0	0	302	0

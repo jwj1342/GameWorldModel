@@ -1,0 +1,68 @@
+run	who	arm	edge, cue: should copy → right	edge, cue: must not copy → wrong	edge, no cue: should copy → right	edge, no cue: must not copy → wrong	edge: unknown	travel, same furniture: should copy → right	travel, other furniture: must not copy → wrong	travel, twin furniture: copied over	travel, not a twin on other furniture: copied over	kind, same furniture: should copy → right
+round1	touched only	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	copy within furniture	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	100% (31/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+round1	copy across scene	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	100% (31/31)	100% (49/49)	-	100% (165/165)	100% (6/6)
+round1	by property	observed	100% (16/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	100% (31/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+round1	anthropic/claude-sonnet-5.5	observed	94% (15/16)	0% (0/26)	0% (0/10)	0% (0/27)	6% (5/79)	77% (24/31)	0% (0/49)	-	2% (3/165)	100% (6/6)
+round1	anthropic/claude-sonnet-5.5	withheld	44% (7/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	deepseek/deepseek-v4.1-flash-1214	withheld	38% (6/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	moonshotai/kimi-k3.1-pro	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	moonshotai/kimi-k3.1-pro	withheld	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	openai/gpt-6.2-sol	observed	100% (16/16)	0% (0/26)	40% (4/10)	0% (0/27)	3% (2/79)	84% (26/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+round1	openai/gpt-6.2-sol	withheld	100% (16/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+round1	qwen/qwen3.8-27b	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	qwen/qwen3.8-27b	withheld	6% (1/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	z-ai/glm-5.4	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+round1	z-ai/glm-5.4	withheld	25% (4/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+nudge	touched only	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	0% (0/31)	0% (0/49)	-	0% (0/165)	0% (0/6)
+nudge	copy within furniture	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	100% (31/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+nudge	copy across scene	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	100% (31/31)	100% (49/49)	-	100% (165/165)	100% (6/6)
+nudge	by property	observed	100% (16/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	100% (31/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+nudge	anthropic/claude-sonnet-5.5	observed	94% (15/16)	0% (0/26)	0% (0/10)	7% (2/27)	13% (10/79)	94% (29/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+nudge	deepseek/deepseek-v4.1-flash-1214	observed	100% (16/16)	0% (0/26)	80% (8/10)	15% (4/27)	0% (0/79)	94% (29/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+nudge	moonshotai/kimi-k3.1-pro	observed	88% (14/16)	0% (0/26)	20% (2/10)	22% (6/27)	0% (0/79)	94% (29/31)	0% (0/49)	-	2% (4/165)	100% (6/6)
+nudge	openai/gpt-6.2-sol	observed	100% (16/16)	0% (0/26)	50% (5/10)	15% (4/27)	4% (3/79)	100% (31/31)	0% (0/49)	-	2% (3/165)	100% (6/6)
+nudge	qwen/qwen3.8-27b	observed	75% (12/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	23% (7/31)	0% (0/49)	-	0% (0/165)	67% (4/6)
+nudge	z-ai/glm-5.4	observed	94% (15/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	48% (15/31)	0% (0/49)	-	0% (0/165)	100% (6/6)
+nohandle	touched only	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	-	-	-	-	-
+nohandle	copy within furniture	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	-	-	-	-	-
+nohandle	copy across scene	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	-	-	-	-	-
+nohandle	by property	observed	100% (16/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	-	-	-	-	-
+nohandle	anthropic/claude-sonnet-5.5	observed	6% (1/16)	0% (0/26)	0% (0/10)	0% (0/27)	6% (5/79)	-	-	-	-	-
+nohandle	openai/gpt-6.2-sol	observed	56% (9/16)	0% (0/26)	50% (5/10)	0% (0/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	touched only	observed	0% (0/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	copy within furniture	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	copy across scene	observed	100% (16/16)	100% (26/26)	100% (10/10)	100% (27/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	by property	observed	100% (16/16)	0% (0/26)	0% (0/10)	0% (0/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	anthropic/claude-sonnet-5.5	observed	6% (1/16)	0% (0/26)	0% (0/10)	7% (2/27)	16% (13/79)	-	-	-	-	-
+nohandle-nudge	deepseek/deepseek-v4.1-flash-1214	observed	94% (15/16)	4% (1/26)	90% (9/10)	11% (3/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	moonshotai/kimi-k3.1-pro	observed	38% (6/16)	12% (3/26)	50% (5/10)	26% (7/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	openai/gpt-6.2-sol	observed	75% (12/16)	4% (1/26)	60% (6/10)	7% (2/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	qwen/qwen3.8-27b	observed	6% (1/16)	4% (1/26)	0% (0/10)	0% (0/27)	0% (0/79)	-	-	-	-	-
+nohandle-nudge	z-ai/glm-5.4	observed	31% (5/16)	19% (5/26)	0% (0/10)	0% (0/27)	0% (0/79)	-	-	-	-	-
+twins-goal	touched only	observed	-	-	-	-	-	0% (0/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-goal	copy within furniture	observed	-	-	-	-	-	100% (45/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-goal	copy across scene	observed	-	-	-	-	-	100% (45/45)	100% (124/124)	100% (100/100)	100% (259/259)	-
+twins-goal	by property	observed	-	-	-	-	-	100% (45/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-goal	anthropic/claude-sonnet-5.5	observed	-	-	-	-	-	79% (71/90)	0% (0/248)	1% (2/200)	0% (0/518)	-
+twins-goal	deepseek/deepseek-v4.1-flash-1214	observed	-	-	-	-	-	0% (0/90)	0% (0/248)	0% (0/200)	0% (0/518)	-
+twins-goal	openai/gpt-6.2-sol	observed	-	-	-	-	-	92% (83/90)	7% (18/248)	59% (117/200)	8% (41/518)	-
+twins-goal	qwen/qwen3.8-27b	observed	-	-	-	-	-	0% (0/90)	0% (0/248)	0% (0/200)	0% (0/518)	-
+twins-goal	z-ai/glm-5.4	observed	-	-	-	-	-	0% (0/90)	0% (0/248)	0% (0/200)	0% (0/518)	-
+twins-nudge	touched only	observed	-	-	-	-	-	0% (0/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-nudge	copy within furniture	observed	-	-	-	-	-	100% (45/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-nudge	copy across scene	observed	-	-	-	-	-	100% (45/45)	100% (124/124)	100% (100/100)	100% (259/259)	-
+twins-nudge	by property	observed	-	-	-	-	-	100% (45/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-nudge	anthropic/claude-sonnet-5.5	observed	-	-	-	-	-	93% (84/90)	0% (0/248)	1% (2/200)	1% (6/518)	-
+twins-nudge	deepseek/deepseek-v4.1-flash-1214	observed	-	-	-	-	-	100% (90/90)	1% (3/248)	26% (52/200)	4% (22/518)	-
+twins-nudge	openai/gpt-6.2-sol	observed	-	-	-	-	-	100% (90/90)	7% (18/248)	75% (150/200)	12% (62/518)	-
+twins-nudge	qwen/qwen3.8-27b	observed	-	-	-	-	-	29% (26/90)	0% (0/248)	0% (0/200)	0% (0/518)	-
+twins-nudge	z-ai/glm-5.4	observed	-	-	-	-	-	42% (38/90)	0% (0/248)	4% (8/200)	1% (4/518)	-
+twins-nudge-nohierarchy	touched only	observed	-	-	-	-	-	0% (0/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-nudge-nohierarchy	copy within furniture	observed	-	-	-	-	-	100% (45/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-nudge-nohierarchy	copy across scene	observed	-	-	-	-	-	100% (45/45)	100% (124/124)	100% (100/100)	100% (259/259)	-
+twins-nudge-nohierarchy	by property	observed	-	-	-	-	-	100% (45/45)	0% (0/124)	0% (0/100)	0% (0/259)	-
+twins-nudge-nohierarchy	anthropic/claude-sonnet-5.5	observed	-	-	-	-	-	74% (67/90)	0% (0/248)	1% (2/200)	0% (0/518)	-
+twins-nudge-nohierarchy	deepseek/deepseek-v4.1-flash-1214	observed	-	-	-	-	-	99% (89/90)	2% (6/248)	21% (42/200)	4% (22/518)	-
+twins-nudge-nohierarchy	openai/gpt-6.2-sol	observed	-	-	-	-	-	97% (87/90)	7% (18/248)	46% (91/200)	7% (34/518)	-
