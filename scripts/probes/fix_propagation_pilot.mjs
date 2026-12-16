@@ -7,6 +7,7 @@
 //   style    flat | shared；prior typical | handle；handles true | false | 'world'；framing goal | plain | nudge（多一句「这条报告可能也说明了别的面板」）
 //   types    只跑哪几种试次（edge、travel、kind），不写就是全部
 //   hierarchy false 时不告诉哪块面板属于哪件家具（编号不带家具名、顺序打乱）
+//   mixed    true 时 travel 试次只挑组内行程不一致的抽屉组，见 chooseTouched
 //   twins    true 时 travel 试次只挑别的家具上有同款的那些，见 chooseTouched
 //   budget   这次运行最多花多少美元，花到了就不再开新的
 // 每个（试次、模型、臂、第几次）写一个目录：改完的 scene.js、result.json（说明、步数、花费）、对话记录。已有 result.json 的跳过。
@@ -35,8 +36,10 @@ export function loadTable(scene) {
  *   kind    两块以上叫门或窗、其实是滑动的兄弟
  * twins = true 时，travel 试次换一种挑法：两块以上的抽屉兄弟，而且别的家具上有同款家具上的同款抽屉（twin）。
  * 这样「该推到别的家具上」的格子才存在；只是面板一样大的抽屉（same face）有多少算多少。
+ * mixed = true 时，travel 试次只挑组内行程不一致的抽屉组：三块以上，被碰的那块至少有一个兄弟行程和它一样、至少有一个明显不一样（差 8 厘米以上）。
+ * 这样同一件家具里「该推」和「不该推」的格子同时都有。
  */
-export function chooseTouched(table, initial, { perScene, types = ['edge', 'travel', 'kind'], twins = false }) {
+export function chooseTouched(table, initial, { perScene, types = ['edge', 'travel', 'kind'], twins = false, mixed = false }) {
   const wrong = (p, property) => grade(initial.get(p.id), p.truth, property) !== 'right';
   const picks = { edge: [], travel: [], kind: [] };
   for (const g of siblingGroups(table.panels)) {
@@ -46,6 +49,13 @@ export function chooseTouched(table, initial, { perScene, types = ['edge', 'trav
     } else if (g[0].cls !== 'drawer' && g.length >= 3 && kinds.size === 1 && new Set(g.map(p => p.truth.edge)).size > 1) {
       const candidates = g.filter(p => wrong(p, 'side'));
       if (candidates.length) picks.edge.push(candidates.find(handleCue) ?? candidates[0]);
+    } else if (mixed && g[0].cls === 'drawer') {
+      if (g.length < 3 || !g.every(p => p.truth.kind === 'sliding' && p.truth.direction === 'out')) continue;
+      // 标注里有不少只有一两厘米的行程，彼此差几毫米也会被算成「不一样」。只要例外是明摆着的：差两成以上，而且差 8 厘米以上。
+      const same = (p, q) => grade(p.truth, q.truth, 'extent') === 'right';
+      const clearlyDifferent = (p, q) => !same(p, q) && Math.abs(p.truth.travel - q.truth.travel) >= 0.08;
+      const pick = g.find(p => p.truth.travel >= 0.07 && wrong(p, 'extent') && g.some(q => q !== p && same(p, q)) && g.some(q => clearlyDifferent(p, q)));
+      if (pick) picks.travel.push(pick);
     } else if (g[0].cls === 'drawer' && g.length >= (twins ? 2 : 3) && g.every(p => p.truth.direction === 'out' && grade(g[0].truth, p.truth, 'extent') === 'right') && wrong(g[0], 'extent')) {
       const others = table.panels.filter(p => p.cls === 'drawer' && p.parentId !== g[0].parentId).map(p => likeness(table, g[0], p));
       if (!twins || others.includes('twin')) picks.travel.push(g[0]);

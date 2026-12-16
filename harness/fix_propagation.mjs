@@ -214,3 +214,12 @@ export const REFERENCES = {
     return [id, joint];
   })),
 };
+// 在「按属性分开处理」之上，滑动面板的类型和行程也照抄到同款家具上。只用代码里看得见的东西（家具的类别和盒子尺寸）。
+REFERENCES['by property, twins too'] = (table, initial, touched) => {
+  const joints = REFERENCES['by property'](table, initial, touched);
+  if (touched.truth.kind !== 'sliding') return joints;
+  for (const p of table.panels) {
+    if (p.cls === touched.cls && p.parentId !== touched.parentId && likeness(table, touched, p).startsWith('twin')) joints.set(p.id, { ...touched.truth });
+  }
+  return joints;
+};
