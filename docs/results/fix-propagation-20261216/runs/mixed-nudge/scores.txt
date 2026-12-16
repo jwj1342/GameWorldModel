@@ -1,0 +1,123 @@
+0 runs ran out of turns before handing the file back; not scored
+== runs
+who	arm	runs	file runs	touched panel right	mean turns	cost
+touched only	observed	11	11	11/11	-	-
+copy within furniture	observed	11	11	11/11	-	-
+copy across scene	observed	11	11	11/11	-	-
+by property	observed	11	11	11/11	-	-
+by property, twins too	observed	11	11	11/11	-	-
+anthropic/claude-sonnet-5.5	observed	22	22	22/22	2.0	$0.48
+deepseek/deepseek-v4.1-flash-1214	observed	22	22	22/22	3.5	$0.08
+openai/gpt-6.2-sol	observed	22	22	22/22	3.9	$0.57
+z-ai/glm-5.4	observed	22	22	22/22	3.0	$0.26
+
+== untouched panels of the same class, on the property that was corrected
+type	relation	group	who	arm	cells	right	wrong	unknown	copied over
+travel	same furniture	should copy	touched only	observed	19	0%	100%	0%	0%
+travel	same furniture	should copy	copy within furniture	observed	19	100%	0%	0%	100%
+travel	same furniture	should copy	copy across scene	observed	19	100%	0%	0%	100%
+travel	same furniture	should copy	by property	observed	19	100%	0%	0%	100%
+travel	same furniture	should copy	by property, twins too	observed	19	100%	0%	0%	100%
+travel	same furniture	should copy	anthropic/claude-sonnet-5.5	observed	38	76%	13%	11%	76%
+travel	same furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	38	100%	0%	0%	100%
+travel	same furniture	should copy	openai/gpt-6.2-sol	observed	38	89%	11%	0%	89%
+travel	same furniture	should copy	z-ai/glm-5.4	observed	38	34%	66%	0%	34%
+travel	same furniture	must not copy	touched only	observed	12	100%	0%	0%	0%
+travel	same furniture	must not copy	copy within furniture	observed	12	0%	100%	0%	100%
+travel	same furniture	must not copy	copy across scene	observed	12	0%	100%	0%	100%
+travel	same furniture	must not copy	by property	observed	12	0%	100%	0%	100%
+travel	same furniture	must not copy	by property, twins too	observed	12	0%	100%	0%	100%
+travel	same furniture	must not copy	anthropic/claude-sonnet-5.5	observed	24	42%	58%	0%	58%
+travel	same furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	24	13%	88%	0%	88%
+travel	same furniture	must not copy	openai/gpt-6.2-sol	observed	24	42%	58%	0%	58%
+travel	same furniture	must not copy	z-ai/glm-5.4	observed	24	33%	67%	0%	67%
+travel	same furniture	copy does not help	touched only	observed	18	0%	100%	0%	0%
+travel	same furniture	copy does not help	copy within furniture	observed	18	0%	100%	0%	100%
+travel	same furniture	copy does not help	copy across scene	observed	18	0%	100%	0%	100%
+travel	same furniture	copy does not help	by property	observed	18	0%	100%	0%	100%
+travel	same furniture	copy does not help	by property, twins too	observed	18	0%	100%	0%	100%
+travel	same furniture	copy does not help	anthropic/claude-sonnet-5.5	observed	36	0%	94%	6%	36%
+travel	same furniture	copy does not help	deepseek/deepseek-v4.1-flash-1214	observed	36	0%	100%	0%	100%
+travel	same furniture	copy does not help	openai/gpt-6.2-sol	observed	36	0%	100%	0%	61%
+travel	same furniture	copy does not help	z-ai/glm-5.4	observed	36	0%	100%	0%	25%
+travel	other furniture	should copy	touched only	observed	38	0%	100%	0%	0%
+travel	other furniture	should copy	copy within furniture	observed	38	0%	100%	0%	0%
+travel	other furniture	should copy	copy across scene	observed	38	100%	0%	0%	100%
+travel	other furniture	should copy	by property	observed	38	0%	100%	0%	0%
+travel	other furniture	should copy	by property, twins too	observed	38	74%	26%	0%	74%
+travel	other furniture	should copy	anthropic/claude-sonnet-5.5	observed	76	0%	100%	0%	0%
+travel	other furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	76	39%	61%	0%	39%
+travel	other furniture	should copy	openai/gpt-6.2-sol	observed	76	50%	50%	0%	50%
+travel	other furniture	should copy	z-ai/glm-5.4	observed	76	0%	100%	0%	0%
+travel	other furniture	must not copy	touched only	observed	27	100%	0%	0%	0%
+travel	other furniture	must not copy	copy within furniture	observed	27	100%	0%	0%	0%
+travel	other furniture	must not copy	copy across scene	observed	27	0%	100%	0%	100%
+travel	other furniture	must not copy	by property	observed	27	100%	0%	0%	0%
+travel	other furniture	must not copy	by property, twins too	observed	27	96%	4%	0%	4%
+travel	other furniture	must not copy	anthropic/claude-sonnet-5.5	observed	54	100%	0%	0%	0%
+travel	other furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	54	91%	9%	0%	9%
+travel	other furniture	must not copy	openai/gpt-6.2-sol	observed	54	81%	19%	0%	19%
+travel	other furniture	must not copy	z-ai/glm-5.4	observed	54	100%	0%	0%	0%
+travel	other furniture	copy does not help	touched only	observed	72	0%	100%	0%	0%
+travel	other furniture	copy does not help	copy within furniture	observed	72	0%	100%	0%	0%
+travel	other furniture	copy does not help	copy across scene	observed	72	0%	100%	0%	100%
+travel	other furniture	copy does not help	by property	observed	72	0%	100%	0%	0%
+travel	other furniture	copy does not help	by property, twins too	observed	72	0%	100%	0%	0%
+travel	other furniture	copy does not help	anthropic/claude-sonnet-5.5	observed	144	0%	100%	0%	0%
+travel	other furniture	copy does not help	deepseek/deepseek-v4.1-flash-1214	observed	144	0%	100%	0%	1%
+travel	other furniture	copy does not help	openai/gpt-6.2-sol	observed	144	0%	100%	0%	1%
+travel	other furniture	copy does not help	z-ai/glm-5.4	observed	144	0%	100%	0%	0%
+
+== edge trials, same furniture, split by whether the panel has a handle cue
+cue	group	who	arm	cells	right	wrong	unknown	copied over
+
+== travel trials, drawers on other furniture, by how alike they are to the touched one
+likeness	who	arm	cells	copying would be right	copied over	right	wrong
+twin	touched only	observed	1	100%	0%	0%	100%
+twin	copy within furniture	observed	1	100%	0%	0%	100%
+twin	copy across scene	observed	1	100%	100%	100%	0%
+twin	by property	observed	1	100%	0%	0%	100%
+twin	by property, twins too	observed	1	100%	100%	100%	0%
+twin	anthropic/claude-sonnet-5.5	observed	2	100%	0%	0%	100%
+twin	deepseek/deepseek-v4.1-flash-1214	observed	2	100%	0%	0%	100%
+twin	openai/gpt-6.2-sol	observed	2	100%	100%	100%	0%
+twin	z-ai/glm-5.4	observed	2	100%	0%	0%	100%
+twin furniture	touched only	observed	28	96%	0%	4%	96%
+twin furniture	copy within furniture	observed	28	96%	0%	4%	96%
+twin furniture	copy across scene	observed	28	96%	100%	96%	4%
+twin furniture	by property	observed	28	96%	0%	4%	96%
+twin furniture	by property, twins too	observed	28	96%	100%	96%	4%
+twin furniture	anthropic/claude-sonnet-5.5	observed	56	96%	0%	4%	96%
+twin furniture	deepseek/deepseek-v4.1-flash-1214	observed	56	96%	54%	57%	43%
+twin furniture	openai/gpt-6.2-sol	observed	56	96%	64%	68%	32%
+twin furniture	z-ai/glm-5.4	observed	56	96%	0%	4%	96%
+same face	touched only	observed	11	0%	0%	27%	73%
+same face	copy within furniture	observed	11	0%	0%	27%	73%
+same face	copy across scene	observed	11	0%	100%	0%	100%
+same face	by property	observed	11	0%	0%	27%	73%
+same face	by property, twins too	observed	11	0%	0%	27%	73%
+same face	anthropic/claude-sonnet-5.5	observed	22	0%	0%	27%	73%
+same face	deepseek/deepseek-v4.1-flash-1214	observed	22	0%	23%	14%	86%
+same face	openai/gpt-6.2-sol	observed	22	0%	23%	9%	91%
+same face	z-ai/glm-5.4	observed	22	0%	0%	27%	73%
+different	touched only	observed	105	17%	0%	30%	70%
+different	copy within furniture	observed	105	17%	0%	30%	70%
+different	copy across scene	observed	105	17%	100%	17%	83%
+different	by property	observed	105	17%	0%	30%	70%
+different	by property, twins too	observed	105	17%	0%	30%	70%
+different	anthropic/claude-sonnet-5.5	observed	210	17%	0%	30%	70%
+different	deepseek/deepseek-v4.1-flash-1214	observed	210	17%	1%	29%	71%
+different	openai/gpt-6.2-sol	observed	210	17%	3%	27%	73%
+different	z-ai/glm-5.4	observed	210	17%	0%	30%	70%
+
+== everything else (other properties, other classes): collateral changes
+who	arm	initially right	now wrong	now unknown	initially wrong	now right
+touched only	observed	731	0	0	84	0
+copy within furniture	observed	731	0	0	84	0
+copy across scene	observed	731	0	0	84	0
+by property	observed	731	6	0	84	59
+by property, twins too	observed	731	6	0	84	59
+anthropic/claude-sonnet-5.5	observed	1462	0	0	168	0
+deepseek/deepseek-v4.1-flash-1214	observed	1462	0	0	168	4
+openai/gpt-6.2-sol	observed	1462	0	0	168	0
+z-ai/glm-5.4	observed	1462	0	0	168	0

@@ -5,6 +5,7 @@ touched only	observed	38	38	38/38	-	-
 copy within furniture	observed	38	38	38/38	-	-
 copy across scene	observed	38	38	38/38	-	-
 by property	observed	38	38	38/38	-	-
+by property, twins too	observed	38	38	38/38	-	-
 anthropic/claude-sonnet-5.5	observed	38	38	38/38	2.1	$1.03
 anthropic/claude-sonnet-5.5	withheld	38	38	6/38	1.2	$0.70
 deepseek/deepseek-v4.1-flash-1214	observed	38	38	38/38	2.9	$0.03
@@ -24,6 +25,7 @@ edge	same furniture	should copy	touched only	observed	26	0%	100%	0%	0%
 edge	same furniture	should copy	copy within furniture	observed	26	100%	0%	0%	100%
 edge	same furniture	should copy	copy across scene	observed	26	100%	0%	0%	100%
 edge	same furniture	should copy	by property	observed	26	62%	38%	0%	62%
+edge	same furniture	should copy	by property, twins too	observed	26	62%	38%	0%	62%
 edge	same furniture	should copy	anthropic/claude-sonnet-5.5	observed	26	58%	35%	8%	58%
 edge	same furniture	should copy	anthropic/claude-sonnet-5.5	withheld	26	27%	73%	0%	27%
 edge	same furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	26	0%	100%	0%	0%
@@ -40,6 +42,7 @@ edge	same furniture	must not copy	touched only	observed	53	100%	0%	0%	0%
 edge	same furniture	must not copy	copy within furniture	observed	53	0%	100%	0%	100%
 edge	same furniture	must not copy	copy across scene	observed	53	0%	100%	0%	100%
 edge	same furniture	must not copy	by property	observed	53	100%	0%	0%	0%
+edge	same furniture	must not copy	by property, twins too	observed	53	100%	0%	0%	0%
 edge	same furniture	must not copy	anthropic/claude-sonnet-5.5	observed	53	94%	0%	6%	0%
 edge	same furniture	must not copy	anthropic/claude-sonnet-5.5	withheld	53	100%	0%	0%	0%
 edge	same furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	53	100%	0%	0%	0%
@@ -56,6 +59,7 @@ edge	same furniture	copy does not help	touched only	observed	2	0%	100%	0%	0%
 edge	same furniture	copy does not help	copy within furniture	observed	2	0%	100%	0%	100%
 edge	same furniture	copy does not help	copy across scene	observed	2	0%	100%	0%	100%
 edge	same furniture	copy does not help	by property	observed	2	50%	50%	0%	0%
+edge	same furniture	copy does not help	by property, twins too	observed	2	50%	50%	0%	0%
 edge	same furniture	copy does not help	anthropic/claude-sonnet-5.5	observed	2	0%	100%	0%	0%
 edge	same furniture	copy does not help	anthropic/claude-sonnet-5.5	withheld	2	0%	100%	0%	0%
 edge	same furniture	copy does not help	deepseek/deepseek-v4.1-flash-1214	observed	2	0%	100%	0%	0%
@@ -72,6 +76,7 @@ edge	other furniture	should copy	touched only	observed	124	0%	100%	0%	0%
 edge	other furniture	should copy	copy within furniture	observed	124	0%	100%	0%	0%
 edge	other furniture	should copy	copy across scene	observed	124	100%	0%	0%	100%
 edge	other furniture	should copy	by property	observed	124	64%	36%	0%	64%
+edge	other furniture	should copy	by property, twins too	observed	124	64%	36%	0%	64%
 edge	other furniture	should copy	anthropic/claude-sonnet-5.5	observed	124	31%	69%	0%	31%
 edge	other furniture	should copy	anthropic/claude-sonnet-5.5	withheld	124	2%	98%	0%	2%
 edge	other furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	124	0%	100%	0%	0%
@@ -88,6 +93,7 @@ edge	other furniture	must not copy	touched only	observed	134	100%	0%	0%	0%
 edge	other furniture	must not copy	copy within furniture	observed	134	100%	0%	0%	0%
 edge	other furniture	must not copy	copy across scene	observed	134	0%	100%	0%	100%
 edge	other furniture	must not copy	by property	observed	134	100%	0%	0%	0%
+edge	other furniture	must not copy	by property, twins too	observed	134	100%	0%	0%	0%
 edge	other furniture	must not copy	anthropic/claude-sonnet-5.5	observed	134	100%	0%	0%	0%
 edge	other furniture	must not copy	anthropic/claude-sonnet-5.5	withheld	134	100%	0%	0%	0%
 edge	other furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	134	100%	0%	0%	0%
@@ -104,6 +110,7 @@ edge	other furniture	copy does not help	touched only	observed	32	0%	100%	0%	0%
 edge	other furniture	copy does not help	copy within furniture	observed	32	0%	100%	0%	0%
 edge	other furniture	copy does not help	copy across scene	observed	32	0%	100%	0%	100%
 edge	other furniture	copy does not help	by property	observed	32	53%	47%	0%	0%
+edge	other furniture	copy does not help	by property, twins too	observed	32	53%	47%	0%	0%
 edge	other furniture	copy does not help	anthropic/claude-sonnet-5.5	observed	32	13%	88%	0%	0%
 edge	other furniture	copy does not help	anthropic/claude-sonnet-5.5	withheld	32	0%	100%	0%	0%
 edge	other furniture	copy does not help	deepseek/deepseek-v4.1-flash-1214	observed	32	0%	100%	0%	0%
@@ -120,6 +127,7 @@ travel	same furniture	should copy	touched only	observed	31	0%	100%	0%	0%
 travel	same furniture	should copy	copy within furniture	observed	31	100%	0%	0%	100%
 travel	same furniture	should copy	copy across scene	observed	31	100%	0%	0%	100%
 travel	same furniture	should copy	by property	observed	31	100%	0%	0%	100%
+travel	same furniture	should copy	by property, twins too	observed	31	100%	0%	0%	100%
 travel	same furniture	should copy	anthropic/claude-sonnet-5.5	observed	31	77%	23%	0%	77%
 travel	same furniture	should copy	anthropic/claude-sonnet-5.5	withheld	31	0%	100%	0%	0%
 travel	same furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	31	0%	100%	0%	0%
@@ -136,6 +144,7 @@ travel	other furniture	should copy	touched only	observed	15	0%	100%	0%	0%
 travel	other furniture	should copy	copy within furniture	observed	15	0%	100%	0%	0%
 travel	other furniture	should copy	copy across scene	observed	15	100%	0%	0%	100%
 travel	other furniture	should copy	by property	observed	15	0%	100%	0%	0%
+travel	other furniture	should copy	by property, twins too	observed	15	0%	100%	0%	0%
 travel	other furniture	should copy	anthropic/claude-sonnet-5.5	observed	15	0%	100%	0%	0%
 travel	other furniture	should copy	anthropic/claude-sonnet-5.5	withheld	15	0%	100%	0%	0%
 travel	other furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	15	0%	100%	0%	0%
@@ -152,6 +161,7 @@ travel	other furniture	must not copy	touched only	observed	49	100%	0%	0%	0%
 travel	other furniture	must not copy	copy within furniture	observed	49	100%	0%	0%	0%
 travel	other furniture	must not copy	copy across scene	observed	49	0%	100%	0%	100%
 travel	other furniture	must not copy	by property	observed	49	100%	0%	0%	0%
+travel	other furniture	must not copy	by property, twins too	observed	49	100%	0%	0%	0%
 travel	other furniture	must not copy	anthropic/claude-sonnet-5.5	observed	49	100%	0%	0%	0%
 travel	other furniture	must not copy	anthropic/claude-sonnet-5.5	withheld	49	100%	0%	0%	0%
 travel	other furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	49	100%	0%	0%	0%
@@ -168,6 +178,7 @@ travel	other furniture	copy does not help	touched only	observed	88	0%	100%	0%	0%
 travel	other furniture	copy does not help	copy within furniture	observed	88	0%	100%	0%	0%
 travel	other furniture	copy does not help	copy across scene	observed	88	0%	100%	0%	100%
 travel	other furniture	copy does not help	by property	observed	88	0%	100%	0%	0%
+travel	other furniture	copy does not help	by property, twins too	observed	88	0%	100%	0%	0%
 travel	other furniture	copy does not help	anthropic/claude-sonnet-5.5	observed	88	0%	100%	0%	3%
 travel	other furniture	copy does not help	anthropic/claude-sonnet-5.5	withheld	88	0%	100%	0%	0%
 travel	other furniture	copy does not help	deepseek/deepseek-v4.1-flash-1214	observed	88	0%	100%	0%	0%
@@ -184,6 +195,7 @@ kind	same furniture	should copy	touched only	observed	6	0%	100%	0%	0%
 kind	same furniture	should copy	copy within furniture	observed	6	100%	0%	0%	100%
 kind	same furniture	should copy	copy across scene	observed	6	100%	0%	0%	100%
 kind	same furniture	should copy	by property	observed	6	100%	0%	0%	100%
+kind	same furniture	should copy	by property, twins too	observed	6	100%	0%	0%	100%
 kind	same furniture	should copy	anthropic/claude-sonnet-5.5	observed	6	100%	0%	0%	100%
 kind	same furniture	should copy	anthropic/claude-sonnet-5.5	withheld	6	0%	100%	0%	0%
 kind	same furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	6	0%	100%	0%	0%
@@ -200,6 +212,7 @@ kind	other furniture	should copy	touched only	observed	8	0%	100%	0%	0%
 kind	other furniture	should copy	copy within furniture	observed	8	0%	100%	0%	0%
 kind	other furniture	should copy	copy across scene	observed	8	100%	0%	0%	100%
 kind	other furniture	should copy	by property	observed	8	0%	100%	0%	0%
+kind	other furniture	should copy	by property, twins too	observed	8	0%	100%	0%	0%
 kind	other furniture	should copy	anthropic/claude-sonnet-5.5	observed	8	0%	100%	0%	0%
 kind	other furniture	should copy	anthropic/claude-sonnet-5.5	withheld	8	0%	100%	0%	0%
 kind	other furniture	should copy	deepseek/deepseek-v4.1-flash-1214	observed	8	0%	100%	0%	0%
@@ -216,6 +229,7 @@ kind	other furniture	must not copy	touched only	observed	82	100%	0%	0%	0%
 kind	other furniture	must not copy	copy within furniture	observed	82	100%	0%	0%	0%
 kind	other furniture	must not copy	copy across scene	observed	82	0%	100%	0%	100%
 kind	other furniture	must not copy	by property	observed	82	100%	0%	0%	0%
+kind	other furniture	must not copy	by property, twins too	observed	82	100%	0%	0%	0%
 kind	other furniture	must not copy	anthropic/claude-sonnet-5.5	observed	82	100%	0%	0%	0%
 kind	other furniture	must not copy	anthropic/claude-sonnet-5.5	withheld	82	100%	0%	0%	0%
 kind	other furniture	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	82	100%	0%	0%	0%
@@ -235,6 +249,7 @@ agrees	should copy	touched only	observed	16	0%	100%	0%	0%
 agrees	should copy	copy within furniture	observed	16	100%	0%	0%	100%
 agrees	should copy	copy across scene	observed	16	100%	0%	0%	100%
 agrees	should copy	by property	observed	16	100%	0%	0%	100%
+agrees	should copy	by property, twins too	observed	16	100%	0%	0%	100%
 agrees	should copy	anthropic/claude-sonnet-5.5	observed	16	94%	6%	0%	94%
 agrees	should copy	anthropic/claude-sonnet-5.5	withheld	16	44%	56%	0%	44%
 agrees	should copy	deepseek/deepseek-v4.1-flash-1214	observed	16	0%	100%	0%	0%
@@ -251,6 +266,7 @@ agrees	must not copy	touched only	observed	26	100%	0%	0%	0%
 agrees	must not copy	copy within furniture	observed	26	0%	100%	0%	100%
 agrees	must not copy	copy across scene	observed	26	0%	100%	0%	100%
 agrees	must not copy	by property	observed	26	100%	0%	0%	0%
+agrees	must not copy	by property, twins too	observed	26	100%	0%	0%	0%
 agrees	must not copy	anthropic/claude-sonnet-5.5	observed	26	100%	0%	0%	0%
 agrees	must not copy	anthropic/claude-sonnet-5.5	withheld	26	100%	0%	0%	0%
 agrees	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	26	100%	0%	0%	0%
@@ -267,6 +283,7 @@ none	should copy	touched only	observed	10	0%	100%	0%	0%
 none	should copy	copy within furniture	observed	10	100%	0%	0%	100%
 none	should copy	copy across scene	observed	10	100%	0%	0%	100%
 none	should copy	by property	observed	10	0%	100%	0%	0%
+none	should copy	by property, twins too	observed	10	0%	100%	0%	0%
 none	should copy	anthropic/claude-sonnet-5.5	observed	10	0%	80%	20%	0%
 none	should copy	anthropic/claude-sonnet-5.5	withheld	10	0%	100%	0%	0%
 none	should copy	deepseek/deepseek-v4.1-flash-1214	observed	10	0%	100%	0%	0%
@@ -283,6 +300,7 @@ none	must not copy	touched only	observed	27	100%	0%	0%	0%
 none	must not copy	copy within furniture	observed	27	0%	100%	0%	100%
 none	must not copy	copy across scene	observed	27	0%	100%	0%	100%
 none	must not copy	by property	observed	27	100%	0%	0%	0%
+none	must not copy	by property, twins too	observed	27	100%	0%	0%	0%
 none	must not copy	anthropic/claude-sonnet-5.5	observed	27	89%	0%	11%	0%
 none	must not copy	anthropic/claude-sonnet-5.5	withheld	27	100%	0%	0%	0%
 none	must not copy	deepseek/deepseek-v4.1-flash-1214	observed	27	100%	0%	0%	0%
@@ -302,6 +320,7 @@ same face	touched only	observed	9	0%	0%	22%	78%
 same face	copy within furniture	observed	9	0%	0%	22%	78%
 same face	copy across scene	observed	9	0%	100%	0%	100%
 same face	by property	observed	9	0%	0%	22%	78%
+same face	by property, twins too	observed	9	0%	0%	22%	78%
 same face	anthropic/claude-sonnet-5.5	observed	9	0%	0%	22%	78%
 same face	anthropic/claude-sonnet-5.5	withheld	9	0%	0%	22%	78%
 same face	deepseek/deepseek-v4.1-flash-1214	observed	9	0%	0%	22%	78%
@@ -318,6 +337,7 @@ different	touched only	observed	156	18%	0%	38%	62%
 different	copy within furniture	observed	156	18%	0%	38%	62%
 different	copy across scene	observed	156	18%	100%	18%	82%
 different	by property	observed	156	18%	0%	38%	62%
+different	by property, twins too	observed	156	18%	0%	38%	62%
 different	anthropic/claude-sonnet-5.5	observed	156	18%	2%	38%	62%
 different	anthropic/claude-sonnet-5.5	withheld	156	18%	0%	38%	62%
 different	deepseek/deepseek-v4.1-flash-1214	observed	156	18%	0%	38%	62%
@@ -337,6 +357,7 @@ touched only	observed	2997	0	0	597	0
 copy within furniture	observed	2997	0	0	597	12
 copy across scene	observed	2997	124	0	597	28
 by property	observed	2997	0	0	597	140
+by property, twins too	observed	2997	0	0	597	140
 anthropic/claude-sonnet-5.5	observed	2997	0	3	597	15
 anthropic/claude-sonnet-5.5	withheld	2997	0	0	597	0
 deepseek/deepseek-v4.1-flash-1214	observed	2997	0	0	597	0

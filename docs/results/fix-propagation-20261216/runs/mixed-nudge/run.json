@@ -1,0 +1,42 @@
+{
+  "commit": "ae20aded486dc30d28031e522d9d90e268921cd3",
+  "started": "2026-12-16T16:15:55.482Z",
+  "node": "compute1",
+  "job": "3065915",
+  "config": {
+    "scenes": [
+      "0e75f3c4d9",
+      "2a496183e1",
+      "4c5c60fa76",
+      "578511c8a9",
+      "61adeff7d5",
+      "7cd2ac43b4",
+      "e050c15a8d",
+      "e1b1d9de55",
+      "e7af285f7d",
+      "fe1733741f"
+    ],
+    "models": [
+      "anthropic/claude-sonnet-5.5",
+      "openai/gpt-6.2-sol",
+      "deepseek/deepseek-v4.1-flash-1214",
+      "z-ai/glm-5.4"
+    ],
+    "arms": [
+      "observed"
+    ],
+    "repeats": 2,
+    "style": "flat",
+    "prior": "typical",
+    "handles": true,
+    "framing": "nudge",
+    "effort": "medium",
+    "concurrency": 8,
+    "budget": 2.5,
+    "perScene": 2,
+    "types": [
+      "travel"
+    ],
+    "mixed": true
+  }
+}

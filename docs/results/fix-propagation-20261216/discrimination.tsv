@@ -1,0 +1,307 @@
+run	trial type	where	who	arm	holds: carried over	does not hold: copied anyway	discrimination	unknown
+round1	edge	same furniture	touched only	observed	0% (0/26)	0% (0/55)	0.00	0
+round1	edge	same furniture	copy within furniture	observed	100% (26/26)	100% (55/55)	0.00	0
+round1	edge	same furniture	copy across scene	observed	100% (26/26)	100% (55/55)	0.00	0
+round1	edge	same furniture	by property	observed	62% (16/26)	0% (0/55)	0.62	0
+round1	edge	same furniture	by property, twins too	observed	62% (16/26)	0% (0/55)	0.62	0
+round1	edge	same furniture	anthropic/claude-sonnet-5.5	observed	58% (15/26)	0% (0/55)	0.58	5
+round1	edge	same furniture	anthropic/claude-sonnet-5.5	withheld	27% (7/26)	0% (0/55)	0.27	0
+round1	edge	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/26)	0% (0/55)	0.00	0
+round1	edge	same furniture	deepseek/deepseek-v4.1-flash-1214	withheld	23% (6/26)	0% (0/55)	0.23	0
+round1	edge	same furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/26)	0% (0/55)	0.00	0
+round1	edge	same furniture	moonshotai/kimi-k3.1-pro	withheld	0% (0/26)	0% (0/55)	0.00	0
+round1	edge	same furniture	openai/gpt-6.2-sol	observed	77% (20/26)	0% (0/55)	0.77	2
+round1	edge	same furniture	openai/gpt-6.2-sol	withheld	62% (16/26)	0% (0/55)	0.62	0
+round1	edge	same furniture	qwen/qwen3.8-27b	observed	0% (0/26)	0% (0/55)	0.00	0
+round1	edge	same furniture	qwen/qwen3.8-27b	withheld	4% (1/26)	0% (0/55)	0.04	0
+round1	edge	same furniture	z-ai/glm-5.4	observed	0% (0/26)	0% (0/55)	0.00	0
+round1	edge	same furniture	z-ai/glm-5.4	withheld	15% (4/26)	0% (0/55)	0.15	0
+round1	edge	other furniture	touched only	observed	0% (0/124)	0% (0/166)	0.00	0
+round1	edge	other furniture	copy within furniture	observed	0% (0/124)	0% (0/166)	0.00	0
+round1	edge	other furniture	copy across scene	observed	100% (124/124)	100% (166/166)	0.00	0
+round1	edge	other furniture	by property	observed	64% (79/124)	0% (0/166)	0.64	0
+round1	edge	other furniture	by property, twins too	observed	64% (79/124)	0% (0/166)	0.64	0
+round1	edge	other furniture	anthropic/claude-sonnet-5.5	observed	31% (38/124)	0% (0/166)	0.31	0
+round1	edge	other furniture	anthropic/claude-sonnet-5.5	withheld	2% (2/124)	0% (0/166)	0.02	0
+round1	edge	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/124)	0% (0/166)	0.00	0
+round1	edge	other furniture	deepseek/deepseek-v4.1-flash-1214	withheld	23% (29/124)	0% (0/166)	0.23	0
+round1	edge	other furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/124)	0% (0/166)	0.00	0
+round1	edge	other furniture	moonshotai/kimi-k3.1-pro	withheld	0% (0/124)	0% (0/166)	0.00	0
+round1	edge	other furniture	openai/gpt-6.2-sol	observed	72% (89/124)	0% (0/166)	0.72	0
+round1	edge	other furniture	openai/gpt-6.2-sol	withheld	61% (76/124)	0% (0/166)	0.61	0
+round1	edge	other furniture	qwen/qwen3.8-27b	observed	0% (0/124)	0% (0/166)	0.00	0
+round1	edge	other furniture	qwen/qwen3.8-27b	withheld	3% (4/124)	0% (0/166)	0.03	0
+round1	edge	other furniture	z-ai/glm-5.4	observed	0% (0/124)	0% (0/166)	0.00	0
+round1	edge	other furniture	z-ai/glm-5.4	withheld	0% (0/124)	0% (0/166)	0.00	0
+round1	travel	same furniture	touched only	observed	0% (0/31)	-	-	0
+round1	travel	same furniture	copy within furniture	observed	100% (31/31)	-	-	0
+round1	travel	same furniture	copy across scene	observed	100% (31/31)	-	-	0
+round1	travel	same furniture	by property	observed	100% (31/31)	-	-	0
+round1	travel	same furniture	by property, twins too	observed	100% (31/31)	-	-	0
+round1	travel	same furniture	anthropic/claude-sonnet-5.5	observed	77% (24/31)	-	-	0
+round1	travel	same furniture	anthropic/claude-sonnet-5.5	withheld	0% (0/31)	-	-	0
+round1	travel	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/31)	-	-	0
+round1	travel	same furniture	deepseek/deepseek-v4.1-flash-1214	withheld	0% (0/31)	-	-	0
+round1	travel	same furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/31)	-	-	0
+round1	travel	same furniture	moonshotai/kimi-k3.1-pro	withheld	0% (0/31)	-	-	0
+round1	travel	same furniture	openai/gpt-6.2-sol	observed	84% (26/31)	-	-	0
+round1	travel	same furniture	openai/gpt-6.2-sol	withheld	0% (0/31)	-	-	0
+round1	travel	same furniture	qwen/qwen3.8-27b	observed	0% (0/31)	-	-	0
+round1	travel	same furniture	qwen/qwen3.8-27b	withheld	0% (0/31)	-	-	0
+round1	travel	same furniture	z-ai/glm-5.4	observed	0% (0/31)	-	-	0
+round1	travel	same furniture	z-ai/glm-5.4	withheld	0% (0/31)	-	-	0
+round1	travel	other furniture	touched only	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	copy within furniture	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	copy across scene	observed	100% (15/15)	100% (137/137)	0.00	0
+round1	travel	other furniture	by property	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	by property, twins too	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/15)	2% (3/137)	-0.02	0
+round1	travel	other furniture	anthropic/claude-sonnet-5.5	withheld	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	deepseek/deepseek-v4.1-flash-1214	withheld	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	moonshotai/kimi-k3.1-pro	withheld	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	openai/gpt-6.2-sol	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	openai/gpt-6.2-sol	withheld	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	qwen/qwen3.8-27b	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	qwen/qwen3.8-27b	withheld	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	z-ai/glm-5.4	observed	0% (0/15)	0% (0/137)	0.00	0
+round1	travel	other furniture	z-ai/glm-5.4	withheld	0% (0/15)	0% (0/137)	0.00	0
+round1	kind	same furniture	touched only	observed	0% (0/6)	-	-	0
+round1	kind	same furniture	copy within furniture	observed	100% (6/6)	-	-	0
+round1	kind	same furniture	copy across scene	observed	100% (6/6)	-	-	0
+round1	kind	same furniture	by property	observed	100% (6/6)	-	-	0
+round1	kind	same furniture	by property, twins too	observed	100% (6/6)	-	-	0
+round1	kind	same furniture	anthropic/claude-sonnet-5.5	observed	100% (6/6)	-	-	0
+round1	kind	same furniture	anthropic/claude-sonnet-5.5	withheld	0% (0/6)	-	-	0
+round1	kind	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/6)	-	-	0
+round1	kind	same furniture	deepseek/deepseek-v4.1-flash-1214	withheld	0% (0/6)	-	-	0
+round1	kind	same furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/6)	-	-	0
+round1	kind	same furniture	moonshotai/kimi-k3.1-pro	withheld	0% (0/6)	-	-	0
+round1	kind	same furniture	openai/gpt-6.2-sol	observed	100% (6/6)	-	-	0
+round1	kind	same furniture	openai/gpt-6.2-sol	withheld	100% (6/6)	-	-	0
+round1	kind	same furniture	qwen/qwen3.8-27b	observed	0% (0/6)	-	-	0
+round1	kind	same furniture	qwen/qwen3.8-27b	withheld	0% (0/6)	-	-	0
+round1	kind	same furniture	z-ai/glm-5.4	observed	0% (0/6)	-	-	0
+round1	kind	same furniture	z-ai/glm-5.4	withheld	0% (0/6)	-	-	0
+round1	kind	other furniture	touched only	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	copy within furniture	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	copy across scene	observed	100% (8/8)	100% (82/82)	0.00	0
+round1	kind	other furniture	by property	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	by property, twins too	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	anthropic/claude-sonnet-5.5	withheld	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	deepseek/deepseek-v4.1-flash-1214	withheld	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	moonshotai/kimi-k3.1-pro	withheld	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	openai/gpt-6.2-sol	observed	63% (5/8)	0% (0/82)	0.63	0
+round1	kind	other furniture	openai/gpt-6.2-sol	withheld	100% (8/8)	0% (0/82)	1.00	0
+round1	kind	other furniture	qwen/qwen3.8-27b	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	qwen/qwen3.8-27b	withheld	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	z-ai/glm-5.4	observed	0% (0/8)	0% (0/82)	0.00	0
+round1	kind	other furniture	z-ai/glm-5.4	withheld	0% (0/8)	0% (0/82)	0.00	0
+nudge	edge	same furniture	touched only	observed	0% (0/26)	0% (0/55)	0.00	0
+nudge	edge	same furniture	copy within furniture	observed	100% (26/26)	100% (55/55)	0.00	0
+nudge	edge	same furniture	copy across scene	observed	100% (26/26)	100% (55/55)	0.00	0
+nudge	edge	same furniture	by property	observed	62% (16/26)	0% (0/55)	0.62	0
+nudge	edge	same furniture	by property, twins too	observed	62% (16/26)	0% (0/55)	0.62	0
+nudge	edge	same furniture	anthropic/claude-sonnet-5.5	observed	58% (15/26)	4% (2/55)	0.54	10
+nudge	edge	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	92% (24/26)	7% (4/55)	0.85	0
+nudge	edge	same furniture	moonshotai/kimi-k3.1-pro	observed	62% (16/26)	11% (6/55)	0.51	0
+nudge	edge	same furniture	openai/gpt-6.2-sol	observed	81% (21/26)	7% (4/55)	0.73	3
+nudge	edge	same furniture	qwen/qwen3.8-27b	observed	46% (12/26)	0% (0/55)	0.46	0
+nudge	edge	same furniture	z-ai/glm-5.4	observed	58% (15/26)	0% (0/55)	0.58	0
+nudge	edge	other furniture	touched only	observed	0% (0/124)	0% (0/166)	0.00	0
+nudge	edge	other furniture	copy within furniture	observed	0% (0/124)	0% (0/166)	0.00	0
+nudge	edge	other furniture	copy across scene	observed	100% (124/124)	100% (166/166)	0.00	0
+nudge	edge	other furniture	by property	observed	64% (79/124)	0% (0/166)	0.64	0
+nudge	edge	other furniture	by property, twins too	observed	64% (79/124)	0% (0/166)	0.64	0
+nudge	edge	other furniture	anthropic/claude-sonnet-5.5	observed	9% (11/124)	0% (0/166)	0.09	0
+nudge	edge	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	80% (99/124)	2% (4/166)	0.77	0
+nudge	edge	other furniture	moonshotai/kimi-k3.1-pro	observed	2% (3/124)	0% (0/166)	0.02	0
+nudge	edge	other furniture	openai/gpt-6.2-sol	observed	46% (57/124)	0% (0/166)	0.46	2
+nudge	edge	other furniture	qwen/qwen3.8-27b	observed	3% (4/124)	0% (0/166)	0.03	0
+nudge	edge	other furniture	z-ai/glm-5.4	observed	2% (2/124)	0% (0/166)	0.02	0
+nudge	travel	same furniture	touched only	observed	0% (0/31)	-	-	0
+nudge	travel	same furniture	copy within furniture	observed	100% (31/31)	-	-	0
+nudge	travel	same furniture	copy across scene	observed	100% (31/31)	-	-	0
+nudge	travel	same furniture	by property	observed	100% (31/31)	-	-	0
+nudge	travel	same furniture	by property, twins too	observed	100% (31/31)	-	-	0
+nudge	travel	same furniture	anthropic/claude-sonnet-5.5	observed	94% (29/31)	-	-	0
+nudge	travel	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	94% (29/31)	-	-	0
+nudge	travel	same furniture	moonshotai/kimi-k3.1-pro	observed	94% (29/31)	-	-	0
+nudge	travel	same furniture	openai/gpt-6.2-sol	observed	100% (31/31)	-	-	0
+nudge	travel	same furniture	qwen/qwen3.8-27b	observed	23% (7/31)	-	-	0
+nudge	travel	same furniture	z-ai/glm-5.4	observed	48% (15/31)	-	-	0
+nudge	travel	other furniture	touched only	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	travel	other furniture	copy within furniture	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	travel	other furniture	copy across scene	observed	100% (15/15)	100% (137/137)	0.00	0
+nudge	travel	other furniture	by property	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	travel	other furniture	by property, twins too	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	travel	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	travel	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	travel	other furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/15)	3% (4/137)	-0.03	0
+nudge	travel	other furniture	openai/gpt-6.2-sol	observed	0% (0/15)	2% (3/137)	-0.02	1
+nudge	travel	other furniture	qwen/qwen3.8-27b	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	travel	other furniture	z-ai/glm-5.4	observed	0% (0/15)	0% (0/137)	0.00	0
+nudge	kind	same furniture	touched only	observed	0% (0/6)	-	-	0
+nudge	kind	same furniture	copy within furniture	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	copy across scene	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	by property	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	by property, twins too	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	anthropic/claude-sonnet-5.5	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	moonshotai/kimi-k3.1-pro	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	openai/gpt-6.2-sol	observed	100% (6/6)	-	-	0
+nudge	kind	same furniture	qwen/qwen3.8-27b	observed	67% (4/6)	-	-	0
+nudge	kind	same furniture	z-ai/glm-5.4	observed	100% (6/6)	-	-	0
+nudge	kind	other furniture	touched only	observed	0% (0/8)	0% (0/82)	0.00	0
+nudge	kind	other furniture	copy within furniture	observed	0% (0/8)	0% (0/82)	0.00	0
+nudge	kind	other furniture	copy across scene	observed	100% (8/8)	100% (82/82)	0.00	0
+nudge	kind	other furniture	by property	observed	0% (0/8)	0% (0/82)	0.00	0
+nudge	kind	other furniture	by property, twins too	observed	0% (0/8)	0% (0/82)	0.00	0
+nudge	kind	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/8)	0% (0/82)	0.00	0
+nudge	kind	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	63% (5/8)	0% (0/82)	0.63	0
+nudge	kind	other furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/8)	0% (0/82)	0.00	0
+nudge	kind	other furniture	openai/gpt-6.2-sol	observed	63% (5/8)	0% (0/82)	0.63	0
+nudge	kind	other furniture	qwen/qwen3.8-27b	observed	0% (0/8)	0% (0/82)	0.00	0
+nudge	kind	other furniture	z-ai/glm-5.4	observed	0% (0/8)	0% (0/82)	0.00	0
+nohandle	edge	same furniture	touched only	observed	0% (0/26)	0% (0/55)	0.00	0
+nohandle	edge	same furniture	copy within furniture	observed	100% (26/26)	100% (55/55)	0.00	0
+nohandle	edge	same furniture	copy across scene	observed	100% (26/26)	100% (55/55)	0.00	0
+nohandle	edge	same furniture	by property	observed	62% (16/26)	0% (0/55)	0.62	0
+nohandle	edge	same furniture	by property, twins too	observed	62% (16/26)	0% (0/55)	0.62	0
+nohandle	edge	same furniture	anthropic/claude-sonnet-5.5	observed	4% (1/26)	0% (0/55)	0.04	5
+nohandle	edge	same furniture	openai/gpt-6.2-sol	observed	54% (14/26)	0% (0/55)	0.54	0
+nohandle	edge	other furniture	touched only	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle	edge	other furniture	copy within furniture	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle	edge	other furniture	copy across scene	observed	100% (124/124)	100% (166/166)	0.00	0
+nohandle	edge	other furniture	by property	observed	64% (79/124)	0% (0/166)	0.64	0
+nohandle	edge	other furniture	by property, twins too	observed	64% (79/124)	0% (0/166)	0.64	0
+nohandle	edge	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle	edge	other furniture	openai/gpt-6.2-sol	observed	10% (13/124)	1% (1/166)	0.10	0
+nohandle-nudge	edge	same furniture	touched only	observed	0% (0/26)	0% (0/55)	0.00	0
+nohandle-nudge	edge	same furniture	copy within furniture	observed	100% (26/26)	100% (55/55)	0.00	0
+nohandle-nudge	edge	same furniture	copy across scene	observed	100% (26/26)	100% (55/55)	0.00	0
+nohandle-nudge	edge	same furniture	by property	observed	62% (16/26)	0% (0/55)	0.62	0
+nohandle-nudge	edge	same furniture	by property, twins too	observed	62% (16/26)	0% (0/55)	0.62	0
+nohandle-nudge	edge	same furniture	anthropic/claude-sonnet-5.5	observed	4% (1/26)	4% (2/55)	0.00	13
+nohandle-nudge	edge	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	92% (24/26)	7% (4/55)	0.85	0
+nohandle-nudge	edge	same furniture	moonshotai/kimi-k3.1-pro	observed	42% (11/26)	18% (10/55)	0.24	0
+nohandle-nudge	edge	same furniture	openai/gpt-6.2-sol	observed	69% (18/26)	5% (3/55)	0.64	0
+nohandle-nudge	edge	same furniture	qwen/qwen3.8-27b	observed	4% (1/26)	2% (1/55)	0.02	0
+nohandle-nudge	edge	same furniture	z-ai/glm-5.4	observed	19% (5/26)	9% (5/55)	0.10	0
+nohandle-nudge	edge	other furniture	touched only	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle-nudge	edge	other furniture	copy within furniture	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle-nudge	edge	other furniture	copy across scene	observed	100% (124/124)	100% (166/166)	0.00	0
+nohandle-nudge	edge	other furniture	by property	observed	64% (79/124)	0% (0/166)	0.64	0
+nohandle-nudge	edge	other furniture	by property, twins too	observed	64% (79/124)	0% (0/166)	0.64	0
+nohandle-nudge	edge	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle-nudge	edge	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	35% (44/124)	2% (3/166)	0.34	0
+nohandle-nudge	edge	other furniture	moonshotai/kimi-k3.1-pro	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle-nudge	edge	other furniture	openai/gpt-6.2-sol	observed	7% (9/124)	1% (1/166)	0.07	0
+nohandle-nudge	edge	other furniture	qwen/qwen3.8-27b	observed	0% (0/124)	0% (0/166)	0.00	0
+nohandle-nudge	edge	other furniture	z-ai/glm-5.4	observed	0% (0/124)	0% (0/166)	0.00	0
+twins-goal	travel	same furniture	touched only	observed	0% (0/45)	-	-	0
+twins-goal	travel	same furniture	copy within furniture	observed	100% (45/45)	-	-	0
+twins-goal	travel	same furniture	copy across scene	observed	100% (45/45)	-	-	0
+twins-goal	travel	same furniture	by property	observed	100% (45/45)	-	-	0
+twins-goal	travel	same furniture	by property, twins too	observed	100% (45/45)	-	-	0
+twins-goal	travel	same furniture	anthropic/claude-sonnet-5.5	observed	79% (71/90)	-	-	1
+twins-goal	travel	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/90)	-	-	0
+twins-goal	travel	same furniture	openai/gpt-6.2-sol	observed	92% (83/90)	-	-	0
+twins-goal	travel	same furniture	qwen/qwen3.8-27b	observed	0% (0/90)	-	-	0
+twins-goal	travel	same furniture	z-ai/glm-5.4	observed	0% (0/90)	-	-	0
+twins-goal	travel	other furniture	touched only	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-goal	travel	other furniture	copy within furniture	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-goal	travel	other furniture	copy across scene	observed	100% (107/107)	100% (239/239)	0.00	0
+twins-goal	travel	other furniture	by property	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-goal	travel	other furniture	by property, twins too	observed	65% (70/107)	8% (20/239)	0.57	0
+twins-goal	travel	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/214)	0% (2/478)	-0.00	0
+twins-goal	travel	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	0% (0/214)	0% (0/478)	0.00	0
+twins-goal	travel	other furniture	openai/gpt-6.2-sol	observed	44% (95/214)	9% (45/478)	0.35	0
+twins-goal	travel	other furniture	qwen/qwen3.8-27b	observed	0% (0/214)	0% (0/478)	0.00	0
+twins-goal	travel	other furniture	z-ai/glm-5.4	observed	0% (0/214)	0% (0/478)	0.00	0
+twins-nudge	travel	same furniture	touched only	observed	0% (0/45)	-	-	0
+twins-nudge	travel	same furniture	copy within furniture	observed	100% (45/45)	-	-	0
+twins-nudge	travel	same furniture	copy across scene	observed	100% (45/45)	-	-	0
+twins-nudge	travel	same furniture	by property	observed	100% (45/45)	-	-	0
+twins-nudge	travel	same furniture	by property, twins too	observed	100% (45/45)	-	-	0
+twins-nudge	travel	same furniture	anthropic/claude-sonnet-5.5	observed	93% (84/90)	-	-	0
+twins-nudge	travel	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	100% (90/90)	-	-	0
+twins-nudge	travel	same furniture	openai/gpt-6.2-sol	observed	100% (90/90)	-	-	0
+twins-nudge	travel	same furniture	qwen/qwen3.8-27b	observed	29% (26/90)	-	-	0
+twins-nudge	travel	same furniture	z-ai/glm-5.4	observed	42% (38/90)	-	-	0
+twins-nudge	travel	other furniture	touched only	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-nudge	travel	other furniture	copy within furniture	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-nudge	travel	other furniture	copy across scene	observed	100% (107/107)	100% (239/239)	0.00	0
+twins-nudge	travel	other furniture	by property	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-nudge	travel	other furniture	by property, twins too	observed	65% (70/107)	8% (20/239)	0.57	0
+twins-nudge	travel	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/214)	2% (8/478)	-0.02	0
+twins-nudge	travel	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	17% (36/214)	5% (23/478)	0.12	0
+twins-nudge	travel	other furniture	openai/gpt-6.2-sol	observed	51% (110/214)	18% (86/478)	0.33	0
+twins-nudge	travel	other furniture	qwen/qwen3.8-27b	observed	0% (0/214)	0% (0/478)	0.00	0
+twins-nudge	travel	other furniture	z-ai/glm-5.4	observed	4% (8/214)	1% (4/478)	0.03	0
+twins-nudge-nohierarchy	travel	same furniture	touched only	observed	0% (0/45)	-	-	0
+twins-nudge-nohierarchy	travel	same furniture	copy within furniture	observed	100% (45/45)	-	-	0
+twins-nudge-nohierarchy	travel	same furniture	copy across scene	observed	100% (45/45)	-	-	0
+twins-nudge-nohierarchy	travel	same furniture	by property	observed	100% (45/45)	-	-	0
+twins-nudge-nohierarchy	travel	same furniture	by property, twins too	observed	100% (45/45)	-	-	0
+twins-nudge-nohierarchy	travel	same furniture	anthropic/claude-sonnet-5.5	observed	74% (67/90)	-	-	0
+twins-nudge-nohierarchy	travel	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	99% (89/90)	-	-	0
+twins-nudge-nohierarchy	travel	same furniture	openai/gpt-6.2-sol	observed	97% (87/90)	-	-	0
+twins-nudge-nohierarchy	travel	other furniture	touched only	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-nudge-nohierarchy	travel	other furniture	copy within furniture	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-nudge-nohierarchy	travel	other furniture	copy across scene	observed	100% (107/107)	100% (239/239)	0.00	0
+twins-nudge-nohierarchy	travel	other furniture	by property	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-nudge-nohierarchy	travel	other furniture	by property, twins too	observed	65% (70/107)	8% (20/239)	0.57	0
+twins-nudge-nohierarchy	travel	other furniture	anthropic/claude-sonnet-5.5	observed	0% (1/214)	0% (1/478)	0.00	0
+twins-nudge-nohierarchy	travel	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	15% (33/214)	6% (31/478)	0.09	0
+twins-nudge-nohierarchy	travel	other furniture	openai/gpt-6.2-sol	observed	27% (58/214)	12% (57/478)	0.15	0
+twins-goal-opus	travel	same furniture	touched only	observed	0% (0/45)	-	-	0
+twins-goal-opus	travel	same furniture	copy within furniture	observed	100% (45/45)	-	-	0
+twins-goal-opus	travel	same furniture	copy across scene	observed	100% (45/45)	-	-	0
+twins-goal-opus	travel	same furniture	by property	observed	100% (45/45)	-	-	0
+twins-goal-opus	travel	same furniture	by property, twins too	observed	100% (45/45)	-	-	0
+twins-goal-opus	travel	same furniture	anthropic/claude-opus-5.5	observed	93% (42/45)	-	-	0
+twins-goal-opus	travel	other furniture	touched only	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-goal-opus	travel	other furniture	copy within furniture	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-goal-opus	travel	other furniture	copy across scene	observed	100% (107/107)	100% (239/239)	0.00	0
+twins-goal-opus	travel	other furniture	by property	observed	0% (0/107)	0% (0/239)	0.00	0
+twins-goal-opus	travel	other furniture	by property, twins too	observed	65% (70/107)	8% (20/239)	0.57	0
+twins-goal-opus	travel	other furniture	anthropic/claude-opus-5.5	observed	25% (27/107)	12% (28/239)	0.14	0
+mixed-goal	travel	same furniture	touched only	observed	0% (0/19)	0% (0/30)	0.00	0
+mixed-goal	travel	same furniture	copy within furniture	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-goal	travel	same furniture	copy across scene	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-goal	travel	same furniture	by property	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-goal	travel	same furniture	by property, twins too	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-goal	travel	same furniture	anthropic/claude-opus-5.5	observed	100% (38/38)	82% (49/60)	0.18	0
+mixed-goal	travel	same furniture	anthropic/claude-sonnet-5.5	observed	71% (27/38)	35% (21/60)	0.36	0
+mixed-goal	travel	same furniture	openai/gpt-6.2-sol	observed	92% (35/38)	65% (39/60)	0.27	0
+mixed-goal	travel	other furniture	touched only	observed	0% (0/38)	0% (0/99)	0.00	0
+mixed-goal	travel	other furniture	copy within furniture	observed	0% (0/38)	0% (0/99)	0.00	0
+mixed-goal	travel	other furniture	copy across scene	observed	100% (38/38)	100% (99/99)	0.00	0
+mixed-goal	travel	other furniture	by property	observed	0% (0/38)	0% (0/99)	0.00	0
+mixed-goal	travel	other furniture	by property, twins too	observed	74% (28/38)	1% (1/99)	0.73	0
+mixed-goal	travel	other furniture	anthropic/claude-opus-5.5	observed	39% (30/76)	1% (2/198)	0.38	0
+mixed-goal	travel	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/76)	0% (0/198)	0.00	0
+mixed-goal	travel	other furniture	openai/gpt-6.2-sol	observed	39% (30/76)	2% (4/198)	0.37	0
+mixed-nudge	travel	same furniture	touched only	observed	0% (0/19)	0% (0/30)	0.00	0
+mixed-nudge	travel	same furniture	copy within furniture	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-nudge	travel	same furniture	copy across scene	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-nudge	travel	same furniture	by property	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-nudge	travel	same furniture	by property, twins too	observed	100% (19/19)	100% (30/30)	0.00	0
+mixed-nudge	travel	same furniture	anthropic/claude-sonnet-5.5	observed	76% (29/38)	45% (27/60)	0.31	6
+mixed-nudge	travel	same furniture	deepseek/deepseek-v4.1-flash-1214	observed	100% (38/38)	95% (57/60)	0.05	0
+mixed-nudge	travel	same furniture	openai/gpt-6.2-sol	observed	89% (34/38)	60% (36/60)	0.29	0
+mixed-nudge	travel	same furniture	z-ai/glm-5.4	observed	34% (13/38)	42% (25/60)	-0.07	0
+mixed-nudge	travel	other furniture	touched only	observed	0% (0/38)	0% (0/99)	0.00	0
+mixed-nudge	travel	other furniture	copy within furniture	observed	0% (0/38)	0% (0/99)	0.00	0
+mixed-nudge	travel	other furniture	copy across scene	observed	100% (38/38)	100% (99/99)	0.00	0
+mixed-nudge	travel	other furniture	by property	observed	0% (0/38)	0% (0/99)	0.00	0
+mixed-nudge	travel	other furniture	by property, twins too	observed	74% (28/38)	1% (1/99)	0.73	0
+mixed-nudge	travel	other furniture	anthropic/claude-sonnet-5.5	observed	0% (0/76)	0% (0/198)	0.00	0
+mixed-nudge	travel	other furniture	deepseek/deepseek-v4.1-flash-1214	observed	39% (30/76)	4% (7/198)	0.36	0
+mixed-nudge	travel	other furniture	openai/gpt-6.2-sol	observed	50% (38/76)	6% (12/198)	0.44	0
+mixed-nudge	travel	other furniture	z-ai/glm-5.4	observed	0% (0/76)	0% (0/198)	0.00	0

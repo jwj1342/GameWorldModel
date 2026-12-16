@@ -1,0 +1,41 @@
+{
+  "commit": "ae20aded486dc30d28031e522d9d90e268921cd3",
+  "started": "2026-12-16T16:15:55.668Z",
+  "node": "compute1",
+  "job": "3065916",
+  "config": {
+    "scenes": [
+      "88627b561e",
+      "c545851c4f",
+      "355e5e32db",
+      "7cd2ac43b4",
+      "2970e95b65",
+      "a1d9da703c",
+      "fe1733741f",
+      "0e75f3c4d9",
+      "824d9cfa6e",
+      "8b2c0938d6",
+      "eb4bc76767",
+      "acd69a1746"
+    ],
+    "models": [
+      "anthropic/claude-opus-5.5"
+    ],
+    "arms": [
+      "observed"
+    ],
+    "repeats": 1,
+    "style": "flat",
+    "prior": "typical",
+    "handles": true,
+    "framing": "goal",
+    "effort": "medium",
+    "concurrency": 8,
+    "budget": 1.5,
+    "perScene": 2,
+    "types": [
+      "travel"
+    ],
+    "twins": true
+  }
+}

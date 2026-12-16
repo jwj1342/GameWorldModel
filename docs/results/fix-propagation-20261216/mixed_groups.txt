@@ -1,0 +1,17 @@
+35 of 210 drawer groups (3 or more drawers on one piece of furniture) do not share one travel
+inside those groups, pairs whose fronts are the same size: travel agrees in 52.0% (103/198)
+inside those groups, pairs whose fronts are the different size: travel agrees in 38.6% (190/492)
+
+11 trials in 10 scenes
+scene	touched	its travel	siblings	holds for	does not hold for
+0e75f3c4d9	cabinet_25/drawer_7	0.34	0.24 0.24 0.24 0.24 0.24 0.24 0.34	1	6
+2a496183e1	cabinet_4/drawer_2	0.07	0.17 0.07 0.07	2	1
+4c5c60fa76	cabinet_17/drawer_1	0.38	0.38 0.38 0 0.02 0.02	2	3
+578511c8a9	cabinet_18/drawer_1	0.08	0.34 0.34 0.1	1	2
+61adeff7d5	cabinet_16/drawer_3	0.2	0.09 0.16 0.19 0.14 0.16	1	4
+7cd2ac43b4	cabinet_10/drawer_1	0.36	0.36 0.42 0.36 0.35 0.42 0.45 0.43	6	1
+e050c15a8d	cabinet_31/drawer_2	0.2	0.21 0.2 0.31 0.3	2	2
+e050c15a8d	cabinet_30/drawer_4	0.14	0.3 0.3 0.29 0.15	1	3
+e1b1d9de55	cabinet_4/drawer_1	0.07	0.08 0.07 0.23	2	1
+e7af285f7d	cabinet_6/drawer_4	0.32	0.02 0.02 0.03 0.29 0.18 0.04 0.05	1	6
+fe1733741f	cabinet_38/drawer_1	0.4	0.02 0.41 0.41	2	1

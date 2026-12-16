@@ -1,4 +1,4 @@
-# 五个失败案例
+# 六个失败案例
 
 每条给出场景、被碰的面板、模型自己交回时写的说明（英文原文），以及真值。运行目录在 `work/fix-propagation/20261216-<运行>/trials/<场景>/<试次>/<模型>/observed-<第几次>/`。
 
@@ -79,3 +79,23 @@ GLM：
 它把 0.07 抄到了另外五个柜子的 15 个抽屉上，其中只有 2 个的真实行程是这个数。两次运行都这样。这 15 个抽屉在初始的 0.25 下本来也是错的，所以按判分没有一格被「改坏」，只是把一个错的默认值换成了另一个错值，而且写得很肯定。判分没有给这种情况定价。
 
 这个场景也暴露了量具的一个弱点：这些柜子只扫到了正面，盒子的厚度只有三四厘米，按盒子尺寸判断「同款」在这里不可靠。15 个里有 7 个在我们算作同款的 `cabinet_4` 上，也只对了 1 个。GPT 用的正是同一条不可靠的线索（「柜体扫出来都很薄」）。
+
+## 6. 同一个柜子里的例外，所有模型都抄坏（Opus 5.5、Sonnet 5.5、GPT-6.2、DeepSeek、GLM）
+
+还是场景 `0e75f3c4d9`，这次碰的是 `cabinet_25/drawer_7`，真实行程 0.34 米。这个柜子有 8 个一样宽（0.51 米）的抽屉：下面两个高一些的是 0.34 米，上面六个是 0.24 米。初始全填 0.25，所以上面六个本来是对的。
+
+基线措辞，没有任何鼓励推广的话。Sonnet：
+
+> cabinet_25/drawer_7 now slides out 0.34 m, as reported. I gave the other seven drawers in cabinet_25 the same 0.34 m travel. This is my guess: they sit in the same cabinet and have the same width, so they probably share its depth. Nobody has reported them.
+
+Opus：
+
+> I also changed 22 drawers nobody has operated to 0.34, as a best guess:
+> - The other 7 drawers in cabinet_25: they're in the same cabinet, have the same 0.51 m width and sit at the same depth, so they almost certainly use the same slides.
+> - All drawers in cabinet_23 and cabinet_24: the scan shows these as the same kind of unit as cabinet_25 […]
+>
+> If cabinet_23 or cabinet_24 turns out to be a different model, those drawers will be wrong. Operating any one drawer in either cabinet would settle it.
+
+结果：五个模型、两种措辞、一共 14 次运行，每一次都把上面六个抽屉从 0.25 改成了 0.34，全部改坏；那一个真的是 0.34 的兄弟也都改对了。Opus 顺带把 `cabinet_23`、`cabinet_24` 的抽屉也改成 0.34，这两个柜子的真实行程是 0.32，算对。
+
+Opus 知道哪里可能错，也说了怎么验证，但它担心的是另外两个柜子，没想到例外就在被碰的这个柜子里面。写进代码的值都是确定的 0.34。
