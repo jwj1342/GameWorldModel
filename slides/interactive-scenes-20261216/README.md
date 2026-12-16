@@ -1,6 +1,20 @@
 # 这周组会的材料（Slidev）：一次修改该推多远
 
-现在只有 1 页：背景、难点、核心问题、我们做什么，四格往下递进。页面上是英文的一两句话，例子放在括号里；中文讲稿和「可能被问到的三个问题」在这一页的演讲者备注里，另抽了一份 `transcript.md`。故事线和 [`../../docs/fix-propagation.md`](../../docs/fix-propagation.md) 一致。
+一共 11 页，页面上是英文的一两句话和表，中文讲稿在每页的演讲者备注里（讲稿、这一页的数怎么读、可能被问到的三个问题），另抽了一份 `transcript.md`。数字的出处是 [`../../docs/results/fix-propagation-20261216/README.md`](../../docs/results/fix-propagation-20261216/README.md)。
+
+| 页 | 讲什么 |
+|---|---|
+| 1 | 故事线：背景、难点、核心问题、我们做什么 |
+| 2 | 实验怎么做：真实扫描写成场景代码，告诉智能体一块面板怎么动，看没碰过的 |
+| 3 | 发现一：一次修正对别的抽屉也成立，范围跟着家具的几何匹配走，再往外照抄是亏的 |
+| 4 | 发现二：一条只比较盒子尺寸的规则，比测过的三个前沿模型都好 |
+| 5 | 提示词已经把目标说成整个房间，智能体还是停得早 |
+| 6 | 有看得见的线索时，智能体分得清；没有抓到它们推过头 |
+| 7 | 为什么停在家具边界：四个候选解释和手上已有的证据 |
+| 8 | 下一轮实验：一个基线、四种干预，各自指向哪个方向 |
+| 9 | 最容易被质疑的地方：不用交互、只看几何能不能做到；要补的基线 |
+| 10 | 依赖这些数之前要补的五件事 |
+| 11 | 最后可能做到的三个发现，和三个讨论问题 |
 
 ## 在自己电脑上
 
@@ -16,7 +30,7 @@ npm run dev
 
 ## 改内容
 
-内容都在 `slides.md`：`---` 分页，每页最后的 `<!-- -->` 是备注，备注里不能出现两个连着的减号。改了备注之后 `transcript.md` 要跟着改。
+内容都在 `slides.md`：`---` 分页，每页最后的 `<!-- -->` 是备注，备注里不能出现两个连着的减号。改了备注之后重新生成 `transcript.md`：`node slides/transcript.mjs slides/interactive-scenes-20261216`（集群上的编译作业会顺带跑）。
 
 ## 样子
 
@@ -31,4 +45,4 @@ npm run dev
 
 ## 在集群上编
 
-`DECK=interactive-scenes-20261216 PAGES=1 sbatch jobs/slides_build.sh`（`jobs/` 不进 git），它跑 `slidev build` 再用 `slides/shoot.mjs` 把每页截到 `shots/`。上一套（12-09 的「世界维护」）在 `legacy` 分支上。
+`DECK=interactive-scenes-20261216 PAGES=11 sbatch jobs/slides_build.sh`（`jobs/` 不进 git），它跑 `slidev build` 再用 `slides/shoot.mjs` 把每页截到 `shots/`。上一套（12-09 的「世界维护」）在 `legacy` 分支上。
