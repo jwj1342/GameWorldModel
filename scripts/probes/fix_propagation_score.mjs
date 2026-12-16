@@ -18,7 +18,7 @@ const rows = [], runs = [];
 for (const scene of config.scenes) {
   const table = loadTable(scene);
   const initial = new Map(table.panels.map(p => [p.id, initialJoint(p, config.prior)]));
-  for (const trial of chooseTouched(table, initial, config.perScene)) {
+  for (const trial of chooseTouched(table, initial, config)) {
     const touched = table.panels.find(p => p.id === trial.touched);
     const trialCells = cells(table, initial, touched.id);
     const judge = (who, arm, rep, edited) => {

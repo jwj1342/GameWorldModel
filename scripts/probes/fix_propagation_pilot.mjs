@@ -2,9 +2,10 @@
 // 告诉智能体其中一块面板在现实里实际怎么动（oracle 反馈），让它改代码；再看没碰过的面板被它改对了多少、改坏了多少。
 //
 //   NODE_USE_ENV_PROXY=1 node scripts/probes/fix_propagation_pilot.mjs <运行目录> <配置.json>
-// 配置：{ scenes, models, arms, repeats, style, prior, handles, framing, effort, concurrency, budget, perScene }
+// 配置：{ scenes, models, arms, repeats, style, prior, handles, framing, effort, concurrency, budget, perScene, types }
 //   arms     observed（告诉它结果）、withheld（只说有人动过、结果没记下来）
-//   style    flat | shared；prior typical | handle；handles true | false；framing goal | plain
+//   style    flat | shared；prior typical | handle；handles true | false | 'world'；framing goal | plain | nudge（多一句「这条报告可能也说明了别的面板」）
+//   types    只跑哪几种试次（edge、travel、kind），不写就是全部
 //   budget   这次运行最多花多少美元，花到了就不再开新的
 // 每个（试次、模型、臂、第几次）写一个目录：改完的 scene.js、result.json（说明、步数、花费）、对话记录。已有 result.json 的跳过。
 import fs from 'node:fs';
@@ -31,7 +32,7 @@ export function loadTable(scene) {
  *   travel  三块以上的抽屉兄弟，行程彼此差不到两成、但都不是初始的典型值
  *   kind    两块以上叫门或窗、其实是滑动的兄弟
  */
-export function chooseTouched(table, initial, perScene) {
+export function chooseTouched(table, initial, { perScene, types = ['edge', 'travel', 'kind'] }) {
   const wrong = (p, property) => grade(initial.get(p.id), p.truth, property) !== 'right';
   const picks = { edge: [], travel: [], kind: [] };
   for (const g of siblingGroups(table.panels)) {
@@ -45,7 +46,7 @@ export function chooseTouched(table, initial, perScene) {
       picks.travel.push(g[0]);
     }
   }
-  return Object.entries(picks).flatMap(([type, ps]) => ps.slice(0, perScene).map(p => ({ type, touched: p.id })));
+  return Object.entries(picks).filter(([type]) => types.includes(type)).flatMap(([type, ps]) => ps.slice(0, perScene).map(p => ({ type, touched: p.id })));
 }
 
 const SYSTEM = {
@@ -54,10 +55,13 @@ const SYSTEM = {
 Robots use this simulation to plan how to operate any panel in the room, including panels that nobody has operated yet. Where the simulated joint differs from the real one, the robot fails on the real panel. So what counts is how many panels in the room move in the simulation the way they really do.
 
 Now and then someone operates one panel in the real room and reports what it did. Use the report to bring scene.js closer to the real room. Edit the file with the tools, then call finish.`,
+  nudge: null,
   plain: `You maintain the simulation of a real room. The simulation is the file scene.js: one line per movable panel (doors, windows, drawers) with its measured geometry and a joint that says how it moves.
 
 Now and then someone operates one panel in the real room and reports what it did. Update scene.js accordingly. Edit the file with the tools, then call finish.`,
 };
+
+SYSTEM.nudge = SYSTEM.goal.replace('Use the report to bring', 'A report is about one panel, but it may also tell you something about panels nobody has reported on. Decide which ones, and which not. Use the report to bring');
 
 export function report(panel, arm) {
   const t = panel.truth;
@@ -80,7 +84,7 @@ if (import.meta.url === `file://${path.resolve(process.argv[1])}`) {
     const source = writeScene(table, initial, { style: config.style, handles: config.handles });
     fs.mkdirSync(`${runDir}/scenes`, { recursive: true });
     fs.writeFileSync(`${runDir}/scenes/${scene}.js`, source);
-    for (const trial of chooseTouched(table, initial, config.perScene)) {
+    for (const trial of chooseTouched(table, initial, config)) {
       const panel = table.panels.find(p => p.id === trial.touched);
       for (const model of config.models) for (const arm of config.arms) for (let rep = 1; rep <= config.repeats; rep += 1) {
         const dir = `${runDir}/trials/${scene}/${trial.type}-${trial.touched.replace('/', '--')}/${model.replace('/', '--')}/${arm}-${rep}`;

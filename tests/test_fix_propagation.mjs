@@ -119,3 +119,12 @@ test('最小智能体：按剧本改一处、跑一下、交回；改不到的�
   assert.equal(runScene(session.source).get('cabinet_1/door_2').edge, 'right');
   assert.equal(runScene(session.source).get('cabinet_1/door_1').edge, 'left');
 });
+
+test('把手写成房间坐标：面板中心沿右手方向走偏移；关节读回来不变', () => {
+  const source = writeScene(table, initial, { handles: 'world' });
+  assert.match(source, /handleAt: \[-0\.05, 0, 0\.5\]/);      // 左门中心 x = -0.25，把手往右 0.2
+  assert.match(source, /geometry\.handleAt/);
+  assert.doesNotMatch(source, /geometry\.handle /);
+  assert.deepEqual(runScene(source), initial);
+  assert.doesNotMatch(writeScene(table, initial, { handles: false }), /geometry\.handle/);
+});

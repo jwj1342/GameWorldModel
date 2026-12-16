@@ -17,7 +17,15 @@ export function handleCue(panel) {
   return Math.abs(r) >= 0.3 ? (r > 0 ? 'left' : 'right') : Math.abs(u) >= 0.3 ? (u > 0 ? 'bottom' : 'top') : null;
 }
 
-const HEADER = `// scene.js: the movable panels (doors, windows, drawers) of one scanned room. Metres and degrees; z is up.
+const HANDLE_DOC = {
+  true: `//   geometry.handle  where its handle is, as an offset from the middle of the panel [to the right, up],
+//                    as seen by a person facing the front. Absent when the scan shows no handle.
+`,
+  world: `//   geometry.handleAt  position of its handle in the room, [x, y, z]. Absent when the scan shows no handle.
+`,
+  false: "",
+};
+const header = handles => `// scene.js: the movable panels (doors, windows, drawers) of one scanned room. Metres and degrees; z is up.
 //
 // Reliable: every position, size and handle location below was measured from a 3D scan of the real room.
 // Not reliable: the joints. They were filled in with typical values before anyone operated anything in the room.
@@ -26,9 +34,7 @@ const HEADER = `// scene.js: the movable panels (doors, windows, drawers) of one
 //   geometry.center  middle of the panel when it is closed, [x, y, z]
 //   geometry.size    [width, height] of the panel
 //   geometry.facing  horizontal direction [x, y] that its front faces; a person using it stands on that side
-//   geometry.handle  where its handle is, as an offset from the middle of the panel [to the right, up],
-//                    as seen by a person facing the front. Absent when the scan shows no handle.
-//   joint            hinged(edge, maxAngle): swings toward the person about a hinge along that edge of the panel.
+${HANDLE_DOC[handles]}//   joint            hinged(edge, maxAngle): swings toward the person about a hinge along that edge of the panel.
 //                      edge is 'left' | 'right' | 'top' | 'bottom' as seen by a person facing the front; maxAngle in degrees.
 //                    sliding(direction, travel): moves without turning.
 //                      direction is 'out' (toward the person) | 'left' | 'right' | 'up' | 'down'; travel in metres.
@@ -41,14 +47,21 @@ const sliding = (direction, travel) => ({ kind: 'sliding', direction, travel });
 const panel = (id, geometry, joint) => parts.push({ id, ...geometry, joint });
 `;
 
+/** 把手在房间里的位置：面板中心，沿面板往右、往上各走把手的偏移。 */
+function handleInRoom(p) {
+  const [fx, fy] = p.facing, right = [-fy, fx, 0];        // 人面对正面时的右手边 = (-facing) × 上
+  return [p.center[0] + right[0] * p.handle[0], p.center[1] + right[1] * p.handle[0], p.center[2] + p.handle[1]].map(v => Math.round(v * 100) / 100);
+}
+
 const call = j => j.kind === 'hinged' ? `hinged('${j.edge}', ${j.maxAngle})` : `sliding('${j.direction}', ${j.travel})`;
 
 /**
  * 场景代码。joints 是 id → 关节。style = 'flat' 每块面板把关节写在自己那一行；
- * 'shared' 每一类有一个带默认关节的函数，和默认值一样的面板不写关节。handles = false 时不写把手位置。
+ * 'shared' 每一类有一个带默认关节的函数，和默认值一样的面板不写关节。
+ * handles：true 把手写成面板上的偏移（往右、往上）；'world' 写成房间里的坐标，要自己换算；false 不写。
  */
 export function writeScene(table, joints, { style = 'flat', handles = true } = {}) {
-  const lines = [HEADER];
+  const lines = [header(handles)];
   const helper = cls => cls.replace(/ (\w)/g, (_, c) => c.toUpperCase());
   const classes = [...new Set(table.panels.map(p => p.cls))];
   if (style === 'shared') {
@@ -61,7 +74,7 @@ export function writeScene(table, joints, { style = 'flat', handles = true } = {
     const f = table.furniture.find(f => f.id === parentId);
     lines.push(f ? `// ${parentId}: ${f.cls}, box centre [${f.center.join(', ')}], box edge lengths [${f.size.join(', ')}]` : `// ${parentId}`);
     for (const p of panels) {
-      const geometry = `{ center: [${p.center.join(', ')}], size: [${p.size.join(', ')}], facing: [${p.facing.slice(0, 2).join(', ')}]${handles && p.handle ? `, handle: [${p.handle.join(', ')}]` : ''} }`;
+      const geometry = `{ center: [${p.center.join(', ')}], size: [${p.size.join(', ')}], facing: [${p.facing.slice(0, 2).join(', ')}]${handles && p.handle ? (handles === 'world' ? `, handleAt: [${handleInRoom(p).join(', ')}]` : `, handle: [${p.handle.join(', ')}]`) : ''} }`;
       const joint = joints.get(p.id);
       if (style === 'shared') {
         const same = call(joint) === call(initialJoint({ cls: p.cls }));
