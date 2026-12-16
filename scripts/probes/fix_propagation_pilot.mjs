@@ -6,6 +6,7 @@
 //   arms     observed（告诉它结果）、withheld（只说有人动过、结果没记下来）
 //   style    flat | shared；prior typical | handle；handles true | false | 'world'；framing goal | plain | nudge（多一句「这条报告可能也说明了别的面板」）
 //   types    只跑哪几种试次（edge、travel、kind），不写就是全部
+//   twins    true 时 travel 试次只挑别的家具上有同款的那些，见 chooseTouched
 //   budget   这次运行最多花多少美元，花到了就不再开新的
 // 每个（试次、模型、臂、第几次）写一个目录：改完的 scene.js、result.json（说明、步数、花费）、对话记录。已有 result.json 的跳过。
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { frontIsConsistent, sceneTable, siblingGroups } from '../../harness/articulated_scene.mjs';
 import { openrouterKey } from '../../harness/code_agent.mjs';
-import { grade, handleCue, initialJoint, writeScene } from '../../harness/fix_propagation.mjs';
+import { grade, handleCue, initialJoint, likeness, writeScene } from '../../harness/fix_propagation.mjs';
 import { chat, editSession } from '../../harness/tool_agent.mjs';
 
 const DATA = 'work/data';
@@ -31,8 +32,10 @@ export function loadTable(scene) {
  *   edge    三块以上的转动兄弟，铰链边真值有左有右；一组里优先碰有把手线索的那块
  *   travel  三块以上的抽屉兄弟，行程彼此差不到两成、但都不是初始的典型值
  *   kind    两块以上叫门或窗、其实是滑动的兄弟
+ * twins = true 时，travel 试次换一种挑法：两块以上的抽屉兄弟，而且别的家具上有同款家具上的同款抽屉（twin）。
+ * 这样「该推到别的家具上」的格子才存在；只是面板一样大的抽屉（same face）有多少算多少。
  */
-export function chooseTouched(table, initial, { perScene, types = ['edge', 'travel', 'kind'] }) {
+export function chooseTouched(table, initial, { perScene, types = ['edge', 'travel', 'kind'], twins = false }) {
   const wrong = (p, property) => grade(initial.get(p.id), p.truth, property) !== 'right';
   const picks = { edge: [], travel: [], kind: [] };
   for (const g of siblingGroups(table.panels)) {
@@ -42,8 +45,9 @@ export function chooseTouched(table, initial, { perScene, types = ['edge', 'trav
     } else if (g[0].cls !== 'drawer' && g.length >= 3 && kinds.size === 1 && new Set(g.map(p => p.truth.edge)).size > 1) {
       const candidates = g.filter(p => wrong(p, 'side'));
       if (candidates.length) picks.edge.push(candidates.find(handleCue) ?? candidates[0]);
-    } else if (g[0].cls === 'drawer' && g.length >= 3 && g.every(p => p.truth.direction === 'out' && grade(g[0].truth, p.truth, 'extent') === 'right') && wrong(g[0], 'extent')) {
-      picks.travel.push(g[0]);
+    } else if (g[0].cls === 'drawer' && g.length >= (twins ? 2 : 3) && g.every(p => p.truth.direction === 'out' && grade(g[0].truth, p.truth, 'extent') === 'right') && wrong(g[0], 'extent')) {
+      const others = table.panels.filter(p => p.cls === 'drawer' && p.parentId !== g[0].parentId).map(p => likeness(table, g[0], p));
+      if (!twins || others.includes('twin')) picks.travel.push(g[0]);
     }
   }
   return Object.entries(picks).filter(([type]) => types.includes(type)).flatMap(([type, ps]) => ps.slice(0, perScene).map(p => ({ type, touched: p.id })));
