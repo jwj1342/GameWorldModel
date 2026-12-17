@@ -1,6 +1,6 @@
 # 这周组会的材料（Slidev）：一次修改该推多远
 
-一共 11 页，页面上是英文的一两句话和表，中文讲稿在每页的演讲者备注里（讲稿、这一页的数怎么读、可能被问到的三个问题），另抽了一份 `transcript.md`。数字的出处是 [`../../docs/results/fix-propagation-20261216/README.md`](../../docs/results/fix-propagation-20261216/README.md)。
+一共 12 页，页面上是英文的一两句话和表，中文讲稿在每页的演讲者备注里（讲稿、这一页的数怎么读、可能被问到的三个问题），另抽了一份 `transcript.md`。数字的出处是 [`../../docs/results/fix-propagation-20261216/README.md`](../../docs/results/fix-propagation-20261216/README.md)。
 
 | 页 | 讲什么 |
 |---|---|
@@ -45,4 +45,4 @@ npm run dev
 
 ## 在集群上编
 
-`DECK=interactive-scenes-20261216 PAGES=11 sbatch jobs/slides_build.sh`（`jobs/` 不进 git），它跑 `slidev build` 再用 `slides/shoot.mjs` 把每页截到 `shots/`。上一套（12-09 的「世界维护」）在 `legacy` 分支上。
+`DECK=interactive-scenes-20261216 PAGES=12 sbatch jobs/slides_build.sh`（`jobs/` 不进 git），它跑 `slidev build` 再用 `slides/shoot.mjs` 把每页截到 `shots/`。上一套（12-09 的「世界维护」）在 `legacy` 分支上。
