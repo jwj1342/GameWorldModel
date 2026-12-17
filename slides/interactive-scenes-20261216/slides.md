@@ -289,9 +289,9 @@ Opus 和 GPT 会跨到别的家具，分别推了 25% 和 44%。
 
 # One report, two matching cabinets, in Isaac Sim
 
-<img src="/twin-cabinets.gif" class="pic" style="width: 100%" />
+<img src="/twin-cabinets.gif" class="pic" style="width: 90%; margin: 0 auto" />
 
-<p class="caption">Left: the real room. Right: the simulation after Sonnet's edit. Green: moves as in the real room. Red: does not. Orange edge: the reported drawer.</p>
+<p class="caption">Left: real room. Right: after Sonnet's edit. Green matches the real room, red does not.</p>
 
 <!--
 这一页是上一页那个现象的一个具体例子，在 Isaac Sim 里录的。
